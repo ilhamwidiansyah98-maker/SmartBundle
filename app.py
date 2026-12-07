@@ -639,7 +639,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         )
         return fig
 
-    nodes = sorted(set(pair_rules["Produk Awal"]).union(set(pair_rules["Produk Rekomendasi"])))
+    nodes = sorted(str(x) for x in set(pair_rules["Produk Awal"]).union(set(pair_rules["Produk Rekomendasi"])))
     n_nodes = len(nodes)
     pos = {
         node: (
@@ -807,7 +807,7 @@ def render_bundle_simulator(
     )
 
     candidate_anchors = sorted(
-        {item for tup in rules_df["antecedents_set"] for item in tup}
+        {str(item) for tup in rules_df["antecedents_set"] for item in tup}
     )
     if not candidate_anchors:
         st.info("Belum ada produk utama dengan aturan asosiasi aktif.")
@@ -1135,7 +1135,7 @@ def main() -> None:
             value=True,
             help="Menghindari aturan bolak-balik (A->B dan B->A) agar daftar paket bundling lebih ringkas.",
         )
-        available_products = sorted(clean_df["Product"].unique().tolist())
+        available_products = sorted(str(p) for p in clean_df["Product"].dropna().unique())
         selected_products = st.multiselect(
             "Fokus Produk Tertentu",
             options=available_products,

@@ -147,7 +147,8 @@ def preprocess_transactions(
     if has_price:
         cleaned_price = (
             raw_df[mapping.unit_price]
-            .astype(str)
+            .fillna("")
+            .map(str)
             .str.replace(r"[^\d.,-]", "", regex=True)
             .str.replace(",", "", regex=False)
         )
@@ -156,13 +157,17 @@ def preprocess_transactions(
     if has_date:
         work["InvoiceDate"] = pd.to_datetime(raw_df[mapping.invoice_date], errors="coerce")
 
-    # 1. Remove missing or whitespace-only InvoiceNo / Product
-    work["InvoiceNo"] = work["InvoiceNo"].astype(str).str.strip()
-    work["Product"] = work["Product"].astype(str).str.strip()
+    # 1. Remove missing or whitespace-only InvoiceNo / Product (safe for both pandas 2.x and 3.x)
+    invoice_not_na = work["InvoiceNo"].notna()
+    product_not_na = work["Product"].notna()
+    work["InvoiceNo"] = work["InvoiceNo"].where(invoice_not_na, "").map(str).str.strip()
+    work["Product"] = work["Product"].where(product_not_na, "").map(str).str.strip()
 
-    invalid_strings = {"", "nan", "none", "null", "na"}
+    invalid_strings = {"", "nan", "none", "null", "na", "<na>"}
     valid_mask = (
-        ~work["InvoiceNo"].str.lower().isin(invalid_strings)
+        invoice_not_na
+        & product_not_na
+        & ~work["InvoiceNo"].str.lower().isin(invalid_strings)
         & ~work["Product"].str.lower().isin(invalid_strings)
     )
     if has_quantity:
@@ -176,7 +181,7 @@ def preprocess_transactions(
     # 2. Filter cancelled invoices (commonly prefixed with 'C' in retail datasets)
     dropped_cancelled = 0
     if remove_cancelled and not work.empty:
-        cancelled_mask = work["InvoiceNo"].str.upper().str.startswith("C")
+        cancelled_mask = work["InvoiceNo"].str.upper().str.startswith("C", na=False)
         dropped_cancelled = int(cancelled_mask.sum())
         work = work.loc[~cancelled_mask].copy()
 

@@ -235,12 +235,12 @@ def mine_association_rules(
             aov_uplift_amt = np.nan
             aov_uplift_pct = np.nan
 
-        pair_signature = tuple(sorted(set(ant_set) | set(cons_set)))
+        pair_signature = tuple(sorted(str(x) for x in (set(ant_set) | set(cons_set))))
 
         records.append(
             {
-                "antecedents_set": tuple(sorted(ant_set)),
-                "consequents_set": tuple(sorted(cons_set)),
+                "antecedents_set": tuple(sorted(str(x) for x in ant_set)),
+                "consequents_set": tuple(sorted(str(x) for x in cons_set)),
                 "_pair_signature": pair_signature,
                 "Produk Awal": ant_str,
                 "Produk Rekomendasi": cons_str,
