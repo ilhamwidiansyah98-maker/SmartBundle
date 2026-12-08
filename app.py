@@ -6,12 +6,14 @@ import base64
 import html
 import math
 from pathlib import Path
+from typing import Any
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from chatbot_assistant import generate_chat_reply, get_configured_gemini_key
 from data_loader import (
     NONE_OPTION,
     ColumnMapping,
@@ -926,6 +928,99 @@ def render_dm2_metric_guide() -> None:
                 )
 
 
+def render_chatbot_tab(
+    source_label: str,
+    stats: Any,
+    basket_profile: dict[str, Any],
+    product_stats: pd.DataFrame,
+    rules_df: pd.DataFrame,
+    min_support: float,
+    min_confidence: float,
+    min_lift: float,
+    use_idr: bool,
+    avg_order_value: float,
+    api_key: str,
+) -> None:
+    """Render the interactive SmartBundle AI & Data-Aware Chatbot tab."""
+    st.markdown("<div class='section-heading'>Asisten Analitik SmartBundle (Chatbot)</div>", unsafe_allow_html=True)
+    mode_label = (
+        "✨ Mode Gemini AI (gemini-2.5-flash) — Terhubung ke data aktif Anda"
+        if api_key
+        else "🧠 Mode Analis Lokal SmartBundle — Langsung jalan tanpa API Key (isi Gemini API Key di sidebar untuk mode AI generatif)"
+    )
+    st.markdown(f"<div class='section-caption'>{html.escape(mode_label)}</div>", unsafe_allow_html=True)
+
+    st.session_state.setdefault(
+        "smartbundle_chat_history",
+        [
+            {
+                "role": "assistant",
+                "content": (
+                    "Halo! Saya **Asisten SmartBundle**. Saya sudah membaca data transaksi dan aturan bundling "
+                    "yang sedang aktif. Pilih salah satu pertanyaan cepat di bawah atau ketik pertanyaan Anda sendiri."
+                ),
+            }
+        ],
+    )
+
+    qp_cols = st.columns([1, 1, 1, 1, 0.55])
+    quick_prompts = [
+        ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
+        ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
+        ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
+        ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
+    ]
+    triggered_prompt: str | None = None
+    for col, (btn_label, prompt_text) in zip(qp_cols[:4], quick_prompts):
+        if col.button(btn_label, width="stretch", key=f"qp_{btn_label}"):
+            triggered_prompt = prompt_text
+
+    if qp_cols[4].button("Reset", width="stretch", key="reset_chat_btn", help="Bersihkan riwayat chat"):
+        st.session_state["smartbundle_chat_history"] = [
+            {
+                "role": "assistant",
+                "content": "Riwayat percakapan direset. Silakan ajukan pertanyaan baru tentang data atau strategi bundling Anda.",
+            }
+        ]
+
+    for msg in st.session_state["smartbundle_chat_history"]:
+        with st.chat_message(msg["role"]):
+            st.markdown(msg["content"])
+
+    user_typed = st.chat_input(
+        "Tanyakan rekomendasi bundle, produk spesifik, atau metrik FP-Growth...",
+        key="smartbundle_chat_input",
+    )
+    active_question = triggered_prompt or user_typed
+
+    if active_question:
+        st.session_state["smartbundle_chat_history"].append({"role": "user", "content": active_question})
+        with st.chat_message("user"):
+            st.markdown(active_question)
+
+        with st.chat_message("assistant"):
+            with st.spinner("Menganalisis data transaksi & menyiapkan jawaban..."):
+                reply_text, used_mode = generate_chat_reply(
+                    question=active_question,
+                    history=st.session_state["smartbundle_chat_history"][:-1],
+                    source_label=source_label,
+                    stats=stats,
+                    basket_profile=basket_profile,
+                    product_stats=product_stats,
+                    rules_df=rules_df,
+                    min_support=min_support,
+                    min_confidence=min_confidence,
+                    min_lift=min_lift,
+                    use_idr=use_idr,
+                    avg_order_value=avg_order_value,
+                    api_key=api_key,
+                )
+            full_reply = f"{reply_text}\n\n<span style='font-size:0.74rem; color:#6B7280;'>Sumber jawaban: {html.escape(used_mode)}</span>"
+            st.markdown(full_reply, unsafe_allow_html=True)
+
+        st.session_state["smartbundle_chat_history"].append({"role": "assistant", "content": full_reply})
+
+
 def _init_threshold_state() -> None:
     st.session_state.setdefault("min_support_val", 0.020)
     st.session_state.setdefault("min_confidence_val", 0.30)
@@ -1151,6 +1246,21 @@ def main() -> None:
             index=0,
         )
 
+        st.divider()
+        with st.expander("5. Pengaturan AI Chatbot (Opsional)", expanded=False):
+            user_gemini_key = st.text_input(
+                "Google Gemini API Key",
+                type="password",
+                placeholder="AIza... (opsional)",
+                help="Kosongkan untuk menggunakan Analis Lokal gratis. Isi API Key Gemini (aistudio.google.com) untuk jawaban AI generatif.",
+            )
+            secrets_obj = st.secrets if hasattr(st, "secrets") else None
+            resolved_gemini_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
+            if resolved_gemini_key:
+                st.caption("Status: Gemini API Key aktif.")
+            else:
+                st.caption("Status: Mode Analis Lokal aktif (tanpa API Key).")
+
     # Apply deduplication & business filters
     filtered_rules = deduplicate_symmetric_rules(rules_df) if (dedup_pairs and not rules_df.empty) else rules_df.copy()
     if not filtered_rules.empty:
@@ -1296,12 +1406,13 @@ def main() -> None:
     # ------------------------------------------------------------------
     # 4-Tab Structured Dashboard
     # ------------------------------------------------------------------
-    tab_bundle, tab_visual, tab_eda, tab_rules = st.tabs(
+    tab_bundle, tab_visual, tab_eda, tab_rules, tab_chat = st.tabs(
         [
             "🎁 Rekomendasi & Simulator Bundle",
             "📊 Peta Asosiasi & Jaringan Produk",
             "🔍 Eksplorasi Pola Keranjang (EDA)",
             "📋 Tabel Aturan & Panduan DM2",
+            "💬 Asisten AI SmartBundle",
         ]
     )
 
@@ -1456,7 +1567,7 @@ def main() -> None:
                     width="stretch",
                 )
 
-            col_config = {
+            col_config: dict[str, Any] = {
                 "Produk Awal": st.column_config.TextColumn("Produk Awal (Jika Beli)", width="medium"),
                 "Produk Rekomendasi": st.column_config.TextColumn("Produk Rekomendasi (Maka Beli)", width="medium"),
                 "Kategori Strategi": st.column_config.TextColumn("Tujuan Strategi", width="medium"),
@@ -1485,6 +1596,21 @@ def main() -> None:
 
         st.divider()
         render_dm2_metric_guide()
+
+    with tab_chat:
+        render_chatbot_tab(
+            source_label=source_label,
+            stats=stats,
+            basket_profile=basket_profile,
+            product_stats=product_stats,
+            rules_df=filtered_rules,
+            min_support=min_support,
+            min_confidence=min_confidence,
+            min_lift=min_lift,
+            use_idr=use_idr,
+            avg_order_value=avg_order_value,
+            api_key=resolved_gemini_key,
+        )
 
 
 if __name__ == "__main__":

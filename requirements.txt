@@ -7,3 +7,4 @@ mlxtend>=0.23.0; sys_platform != "win32"
 plotly>=5.20.0
 openpyxl>=3.1.0
 pillow>=10.0.0
+requests>=2.31.0

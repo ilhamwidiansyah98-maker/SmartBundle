@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+from typing import Any
 import numpy as np
 import pandas as pd
 from mlxtend.frequent_patterns import association_rules, fpgrowth
@@ -53,7 +54,7 @@ def compute_product_stats(clean_df: pd.DataFrame) -> pd.DataFrame:
     return stats.sort_values("tx_count", ascending=False).reset_index(drop=True)
 
 
-def compute_basket_profile(basket_df: pd.DataFrame, clean_df: pd.DataFrame) -> dict[str, object]:
+def compute_basket_profile(basket_df: pd.DataFrame, clean_df: pd.DataFrame) -> dict[str, Any]:
     """Compute basket-size distribution and optional daily transaction trend for EDA."""
     if basket_df.empty:
         return {

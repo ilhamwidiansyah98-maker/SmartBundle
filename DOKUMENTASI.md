@@ -61,7 +61,7 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
 
 ---
 
-## 5. Struktur Tampilan Utama (4 Tab)
+## 5. Struktur Tampilan Utama (5 Tab)
 
 1. **Header, KPI Summary & Insight Otomatis**
    - Menampilkan ringkasan **Total Transaksi (`InvoiceNo`)**, **Produk Unik Dianalisis**, **Aturan Asosiasi**, **Rata-rata Lift**, **Rata-rata AOV Keranjang**, serta **Insight Otomatis** yang merangkum rasio keranjang multi-item dan pasangan produk terkuat.
@@ -76,6 +76,8 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
    - Menampilkan rata-rata item per keranjang, persentase transaksi multi-item ($\ge 2$ produk), grafik distribusi ukuran keranjang (*Basket Size*), **Top 12 Produk Terlaris**, **Tren Transaksi Harian** (jika kolom tanggal tersedia), serta log pembersihan data.
 5. **Tab 4 — Tabel Aturan & Panduan DM2**
    - Tabel interaktif yang dapat diurutkan berdasarkan seluruh metrik Data Mining 2, disertai tombol **Unduh Aturan (.csv)** dan kartu panduan metrik.
+6. **Tab 5 — Asisten AI SmartBundle (Chatbot)**
+   - Chatbot interaktif untuk bertanya seputar rekomendasi bundling, produk tertentu, dan metrik Data Mining 2 menggunakan data aktif. Berjalan langsung dengan **Analis Lokal** (tanpa API key) dan mendukung **Google Gemini API (`gemini-2.5-flash`)** secara opsional melalui sidebar atau *Streamlit Secrets*.
 
 ---
 
@@ -83,7 +85,8 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
 
 | File / Folder | Peran |
 | :--- | :--- |
-| `app.py` | Antarmuka utama Streamlit, styling tema, tab, grafik Plotly, dan simulator bundling. |
+| `app.py` | Antarmuka utama Streamlit, styling tema, tab, grafik Plotly, simulator bundling, dan tab chatbot. |
+| `chatbot_assistant.py` | Mesin chatbot analitik (Analis Lokal berbasis data aktif + integrasi opsional Google Gemini API). |
 | `data_loader.py` | Pembaca file CSV/Excel, deteksi kolom otomatis, pembersihan data, pembentuk matriks basket, dan generator template CSV. |
 | `fpgrowth_engine.py` | Implementasi FP-Growth, perhitungan metrik Data Mining 2, klasifikasi strategi, profil EDA, dan matriks afinitas. |
 | `sample_data.py` | Generator dataset e-commerce bawaan (~3.462 baris transaksi lintas 5 kategori produk). |
