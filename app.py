@@ -40,23 +40,23 @@ LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Deep Midnight Navy + Cobalt/Sky + Emerald Mint brand palette
-BG_CANVAS = "#0B1526"
-SURFACE_CARD = "#132238"
-SURFACE_ELEVATED = "#182B47"
-BORDER_SUBTLE = "#243B5E"
-TEXT_PRIMARY = "#F1F5F9"
-TEXT_MUTED = "#94A3B8"
-SKY_ACCENT = "#38BDF8"
-COBALT_ACCENT = "#3B82F6"
+# Light Lavender + Royal Purple + Orchid Violet brand palette
+BG_CANVAS = "#F4F0FD"
+SURFACE_CARD = "#FFFFFF"
+SURFACE_ELEVATED = "#FAF8FF"
+BORDER_SUBTLE = "#DDD6FE"
+TEXT_PRIMARY = "#1E1B4B"
+TEXT_MUTED = "#6B7280"
+VIOLET_ACCENT = "#7C3AED"
+PURPLE_DEEP = "#5B21B6"
 EMERALD = "#10B981"
-EMERALD_BRIGHT = "#34D399"
+ORCHID_BRIGHT = "#A855F7"
 
 BRAND_COLORSCALE = [
-    [0.0, "#1D4ED8"],
-    [0.45, "#0EA5E9"],
-    [0.75, "#10B981"],
-    [1.0, "#34D399"],
+    [0.0, "#DDD6FE"],
+    [0.35, "#A78BFA"],
+    [0.70, "#7C3AED"],
+    [1.0, "#4C1D95"],
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -77,7 +77,7 @@ def _load_logo_base64(path_str: str) -> str:
 
 
 def inject_custom_styles() -> None:
-    """Apply rich Deep Midnight Navy + Emerald Mint SaaS analytics styling."""
+    """Apply fresh Light Lavender + Royal Purple SaaS analytics styling."""
     st.markdown(
         """
         <style>
@@ -87,8 +87,8 @@ def inject_custom_styles() -> None:
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .stApp {
-            background: radial-gradient(circle at 15% 0%, #13294B 0%, #0B1526 52%, #08101E 100%);
-            color: #F1F5F9;
+            background: radial-gradient(circle at 12% 0%, #EDE7FE 0%, #F4F0FD 52%, #EFEAFC 100%);
+            color: #1E1B4B;
         }
         .main .block-container {
             padding-top: 1.2rem;
@@ -97,18 +97,18 @@ def inject_custom_styles() -> None:
         }
         /* Sidebar surface & logo showcase */
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0E1B31 0%, #11213B 100%);
-            border-right: 1px solid #22385C;
+            background: linear-gradient(180deg, #ECE5FD 0%, #E4DBFA 100%);
+            border-right: 1px solid #D4C8FA;
         }
         .sb-sidebar-brand {
-            background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FA 100%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-bottom: 3px solid #10B981;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+            border: 1px solid #DDD6FE;
+            border-bottom: 3px solid #7C3AED;
             border-radius: 14px;
             padding: 0.8rem 0.75rem 0.65rem 0.75rem;
             text-align: center;
             margin-bottom: 0.85rem;
-            box-shadow: 0 8px 22px rgba(2, 8, 23, 0.45);
+            box-shadow: 0 6px 18px rgba(91, 33, 182, 0.08);
         }
         .sb-sidebar-brand img {
             max-width: 185px;
@@ -119,19 +119,19 @@ def inject_custom_styles() -> None:
         }
         .sb-sidebar-caption {
             font-size: 0.72rem;
-            color: #334155;
+            color: #5B21B6;
             font-weight: 700;
             margin: 0;
             letter-spacing: 0.01em;
         }
         /* Hero header card */
         .sb-hero {
-            background: linear-gradient(125deg, #132542 0%, #172E52 55%, #0D353C 100%);
-            border: 1px solid #28426B;
+            background: linear-gradient(125deg, #FFFFFF 0%, #F7F4FF 55%, #EDE9FE 100%);
+            border: 1px solid #DDD6FE;
             border-radius: 16px;
             padding: 1.15rem 1.45rem;
             margin-bottom: 1rem;
-            box-shadow: 0 10px 30px rgba(2, 8, 23, 0.42);
+            box-shadow: 0 8px 26px rgba(91, 33, 182, 0.08);
             position: relative;
             overflow: hidden;
         }
@@ -140,7 +140,7 @@ def inject_custom_styles() -> None:
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #38BDF8 0%, #3B82F6 42%, #10B981 100%);
+            background: linear-gradient(90deg, #5B21B6 0%, #7C3AED 48%, #10B981 100%);
         }
         .sb-hero-grid {
             display: flex;
@@ -156,14 +156,14 @@ def inject_custom_styles() -> None:
             flex-wrap: wrap;
         }
         .sb-hero-logo-wrap {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: #FFFFFF;
+            border: 1px solid #E5DEFF;
             border-radius: 13px;
             padding: 0.5rem 0.95rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.22);
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
         }
         .sb-hero-logo-wrap img {
             height: 62px;
@@ -173,13 +173,13 @@ def inject_custom_styles() -> None:
         .sb-hero-title {
             font-size: 1.38rem;
             font-weight: 800;
-            color: #F8FAFC;
+            color: #2E1065;
             margin: 0 0 0.25rem 0;
             letter-spacing: -0.02em;
         }
         .sb-hero-sub {
             font-size: 0.89rem;
-            color: #CBD5E1;
+            color: #4C1D95;
             margin: 0;
             line-height: 1.48;
             max-width: 660px;
@@ -198,9 +198,9 @@ def inject_custom_styles() -> None:
             font-weight: 700;
             padding: 0.28rem 0.8rem;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(52, 211, 153, 0.45);
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
         }
         .pill-navy {
             display: inline-flex;
@@ -209,109 +209,111 @@ def inject_custom_styles() -> None:
             font-weight: 600;
             padding: 0.26rem 0.8rem;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.14);
-            color: #7DD3FC;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: #EDE9FE;
+            color: #5B21B6;
+            border: 1px solid #C4B5FD;
         }
         /* KPI cards */
         div[data-testid="stMetric"] {
-            background: linear-gradient(180deg, #162947 0%, #122139 100%);
-            border: 1px solid #253E66;
-            border-top: 3px solid #10B981;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+            border: 1px solid #DDD6FE;
+            border-top: 3px solid #7C3AED;
             border-radius: 14px;
             padding: 0.88rem 1rem;
-            box-shadow: 0 6px 18px rgba(2, 8, 23, 0.32);
+            box-shadow: 0 4px 16px rgba(91, 33, 182, 0.06);
         }
         div[data-testid="stMetricLabel"] {
             font-size: 0.75rem;
-            color: #94A3B8;
+            color: #6D28D9;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
         div[data-testid="stMetricValue"] {
             font-size: 1.52rem;
-            color: #FFFFFF;
+            color: #1E1B4B;
             font-weight: 800;
         }
         /* Executive insight banner */
         .insight-banner {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(30, 58, 138, 0.28) 100%);
-            border: 1px solid rgba(52, 211, 153, 0.38);
-            border-left: 4px solid #10B981;
+            background: linear-gradient(90deg, #EDE9FE 0%, #F5F3FF 58%, #ECFDF5 100%);
+            border: 1px solid #C4B5FD;
+            border-left: 4px solid #7C3AED;
             border-radius: 12px;
             padding: 0.9rem 1.2rem;
             margin: 0.75rem 0 1.05rem 0;
-            color: #E2E8F0;
+            color: #2E1065;
             font-size: 0.89rem;
             line-height: 1.55;
+            box-shadow: 0 3px 12px rgba(91, 33, 182, 0.06);
         }
         .insight-pill {
             display: inline-block;
-            background: #10B981;
-            color: #06281E;
+            background: #7C3AED;
+            color: #FFFFFF;
             font-weight: 800;
             font-size: 0.72rem;
-            padding: 0.14rem 0.55rem;
+            padding: 0.16rem 0.58rem;
             border-radius: 999px;
             margin-right: 0.5rem;
             letter-spacing: 0.03em;
         }
         /* Pill Tabs */
         div[data-testid="stTabs"] [role="tablist"] {
-            background: #0F1D33;
+            background: #E9E2FC;
             padding: 0.35rem;
             border-radius: 12px;
-            border: 1px solid #22385C;
+            border: 1px solid #D4C8FA;
             gap: 0.35rem;
         }
         div[data-testid="stTabs"] button[role="tab"] {
             border-radius: 9px;
             padding: 0.5rem 1rem;
             font-weight: 600;
-            color: #94A3B8;
+            color: #5B21B6;
             background: transparent;
             border: none;
         }
         div[data-testid="stTabs"] button[role="tab"]:hover {
-            color: #E2E8F0;
-            background: rgba(255, 255, 255, 0.05);
+            color: #2E1065;
+            background: rgba(255, 255, 255, 0.55);
         }
         div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
             color: #FFFFFF;
             font-weight: 700;
-            background: linear-gradient(90deg, #1D4ED8 0%, #0D9488 100%);
-            box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25);
+            background: linear-gradient(90deg, #6D28D9 0%, #8B5CF6 100%);
+            box-shadow: 0 3px 12px rgba(109, 40, 217, 0.25);
         }
         /* Actionable Bundle Cards */
         .bundle-card {
-            background: linear-gradient(180deg, #162947 0%, #112038 100%);
-            border: 1px solid #264069;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+            border: 1px solid #DDD6FE;
             border-radius: 14px;
             padding: 1.05rem 1.15rem;
             height: 100%;
-            box-shadow: 0 8px 22px rgba(2, 8, 23, 0.35);
+            box-shadow: 0 5px 18px rgba(91, 33, 182, 0.06);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             margin-bottom: 0.85rem;
             position: relative;
             overflow: hidden;
-            transition: transform 0.16s ease, border-color 0.16s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
         .bundle-card:hover {
             transform: translateY(-2px);
-            border-color: #10B981;
+            border-color: #7C3AED;
+            box-shadow: 0 8px 24px rgba(109, 40, 217, 0.12);
         }
         .bundle-accent-flagship {
             position: absolute;
             top: 0; left: 0; right: 0; height: 4px;
-            background: linear-gradient(90deg, #38BDF8, #10B981);
+            background: linear-gradient(90deg, #6D28D9, #A855F7, #10B981);
         }
         .bundle-accent-companion {
             position: absolute;
             top: 0; left: 0; right: 0; height: 4px;
-            background: linear-gradient(90deg, #F59E0B, #FB923C);
+            background: linear-gradient(90deg, #D97706, #F59E0B);
         }
         .badge-row {
             display: flex;
@@ -326,25 +328,25 @@ def inject_custom_styles() -> None:
             font-weight: 700;
             padding: 0.18rem 0.58rem;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(52, 211, 153, 0.42);
+            background: #F3E8FF;
+            color: #6B21A8;
+            border: 1px solid #D8B4FE;
         }
         .bundle-tag-companion {
             font-size: 0.71rem;
             font-weight: 700;
             padding: 0.18rem 0.58rem;
             border-radius: 999px;
-            background: rgba(245, 158, 11, 0.16);
-            color: #FBBF24;
-            border: 1px solid rgba(251, 191, 36, 0.42);
+            background: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FDE68A;
         }
         .strength-pill {
             font-size: 0.7rem;
             font-weight: 700;
-            color: #7DD3FC;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #047857;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
             padding: 0.16rem 0.5rem;
             border-radius: 6px;
         }
@@ -355,17 +357,17 @@ def inject_custom_styles() -> None:
             gap: 0.32rem;
         }
         .prod-anchor {
-            background: rgba(59, 130, 246, 0.14);
-            color: #E0F2FE;
+            background: #F5F3FF;
+            color: #2E1065;
             font-size: 0.85rem;
             font-weight: 700;
             padding: 0.34rem 0.65rem;
             border-radius: 8px;
-            border-left: 3px solid #38BDF8;
+            border-left: 3px solid #7C3AED;
         }
         .prod-target {
-            background: rgba(16, 185, 129, 0.16);
-            color: #D1FAE5;
+            background: #ECFDF5;
+            color: #065F46;
             font-size: 0.85rem;
             font-weight: 700;
             padding: 0.34rem 0.65rem;
@@ -380,19 +382,19 @@ def inject_custom_styles() -> None:
             justify-content: space-between;
             font-size: 0.74rem;
             font-weight: 600;
-            color: #CBD5E1;
+            color: #4C1D95;
             margin-bottom: 0.22rem;
         }
         .conf-bar-track {
             width: 100%;
             height: 6px;
-            background: #0B1526;
+            background: #EDE9FE;
             border-radius: 999px;
             overflow: hidden;
         }
         .conf-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #38BDF8, #10B981);
+            background: linear-gradient(90deg, #6D28D9, #A855F7, #10B981);
             border-radius: 999px;
         }
         .bundle-metrics {
@@ -404,59 +406,59 @@ def inject_custom_styles() -> None:
         .metric-chip {
             font-size: 0.72rem;
             font-weight: 700;
-            color: #E2E8F0;
-            background: #0D1A2F;
-            border: 1px solid #28426B;
+            color: #3B0764;
+            background: #F5F3FF;
+            border: 1px solid #DDD6FE;
             border-radius: 6px;
             padding: 0.16rem 0.48rem;
         }
         .bundle-price-box {
-            background: rgba(16, 185, 129, 0.11);
-            border: 1px solid rgba(52, 211, 153, 0.35);
+            background: linear-gradient(90deg, #FAF5FF 0%, #ECFDF5 100%);
+            border: 1px solid #C4B5FD;
             border-radius: 9px;
             padding: 0.52rem 0.75rem;
             margin-bottom: 0.55rem;
             font-size: 0.8rem;
-            color: #F1F5F9;
+            color: #1E1B4B;
         }
         .bundle-tip {
             font-size: 0.81rem;
-            color: #94A3B8;
+            color: #4B5563;
             line-height: 1.48;
             margin: 0;
         }
         .guide-card {
-            background: linear-gradient(180deg, #162947 0%, #122139 100%);
-            border: 1px solid #253E66;
-            border-left: 4px solid #10B981;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+            border: 1px solid #DDD6FE;
+            border-left: 4px solid #7C3AED;
             border-radius: 12px;
             padding: 0.95rem 1.05rem;
             height: 100%;
             margin-bottom: 0.65rem;
-            box-shadow: 0 4px 14px rgba(2, 8, 23, 0.25);
+            box-shadow: 0 3px 12px rgba(91, 33, 182, 0.05);
         }
         .guide-title {
             font-size: 0.93rem;
             font-weight: 700;
-            color: #34D399;
+            color: #5B21B6;
             margin-bottom: 0.28rem;
         }
         .guide-desc {
             font-size: 0.82rem;
-            color: #CBD5E1;
+            color: #374151;
             line-height: 1.48;
             margin: 0;
         }
         .section-heading {
             font-size: 1.14rem;
             font-weight: 800;
-            color: #F8FAFC;
+            color: #2E1065;
             margin: 0.3rem 0 0.15rem 0;
             letter-spacing: -0.01em;
         }
         .section-caption {
             font-size: 0.85rem;
-            color: #94A3B8;
+            color: #6B7280;
             margin-bottom: 0.8rem;
         }
         </style>
@@ -536,15 +538,15 @@ def run_cached_fpgrowth(
 
 def _apply_chart_theme(fig: go.Figure, height: int = 395) -> go.Figure:
     fig.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         height=height,
         font=dict(family="Plus Jakarta Sans, sans-serif", color=TEXT_PRIMARY, size=12),
-        title_font=dict(size=14, color="#F8FAFC"),
+        title_font=dict(size=14, color="#2E1065"),
         paper_bgcolor=SURFACE_CARD,
-        plot_bgcolor=SURFACE_CARD,
+        plot_bgcolor=SURFACE_ELEVATED,
         margin=dict(l=18, r=18, t=52, b=18),
-        xaxis=dict(gridcolor="#1F3454", zerolinecolor="#2A446B", tickfont=dict(color="#CBD5E1")),
-        yaxis=dict(gridcolor="#1F3454", zerolinecolor="#2A446B", tickfont=dict(color="#CBD5E1")),
+        xaxis=dict(gridcolor="#EDE9FE", zerolinecolor="#DDD6FE", tickfont=dict(color="#4C1D95")),
+        yaxis=dict(gridcolor="#EDE9FE", zerolinecolor="#DDD6FE", tickfont=dict(color="#4C1D95")),
     )
     return fig
 
@@ -576,7 +578,7 @@ def build_scatter_chart(rules_df: pd.DataFrame) -> go.Figure:
             "Lift: %{customdata[1]:.2f}x<br>"
             "Zhang's Metric: %{customdata[4]:.2f}<extra></extra>"
         ),
-        marker=dict(line=dict(width=1.1, color="#FFFFFF"), opacity=0.90),
+        marker=dict(line=dict(width=1.1, color="#2E1065"), opacity=0.88),
     )
     _apply_chart_theme(fig, height=395)
     fig.update_layout(
@@ -658,7 +660,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         x1, y1 = pos[dst]
         lift_val = float(r["Lift"])
         width = min(max(1.5, lift_val * 0.45), 5.5)
-        edge_color = "rgba(52, 211, 153, 0.65)" if lift_val >= 3.0 else "rgba(56, 189, 248, 0.42)"
+        edge_color = "rgba(16, 185, 129, 0.58)" if lift_val >= 3.0 else "rgba(124, 58, 237, 0.36)"
         fig.add_trace(
             go.Scatter(
                 x=[x0, x1, None],
@@ -675,7 +677,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     node_y = [pos[n][1] for n in nodes]
     node_sizes = [18 + degree[n] * 4 for n in nodes]
     max_deg = max(degree.values()) if degree else 1
-    node_colors = [EMERALD_BRIGHT if degree[n] >= max_deg * 0.65 else SKY_ACCENT for n in nodes]
+    node_colors = [EMERALD if degree[n] >= max_deg * 0.65 else VIOLET_ACCENT for n in nodes]
     short_labels = [n if len(n) <= 20 else f"{n[:18]}.." for n in nodes]
     hover_texts = [f"<b>{n}</b><br>Terhubung ke {degree[n]} aturan utama" for n in nodes]
 
@@ -686,13 +688,13 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
             mode="markers+text",
             text=short_labels,
             textposition="top center",
-            textfont=dict(size=10, color="#E2E8F0"),
+            textfont=dict(size=10, color="#2E1065"),
             hovertext=hover_texts,
             hoverinfo="text",
             marker=dict(
                 size=node_sizes,
                 color=node_colors,
-                line=dict(width=2, color=BG_CANVAS),
+                line=dict(width=2, color="#FFFFFF"),
             ),
             showlegend=False,
         )
@@ -750,8 +752,8 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
                 price_html = (
                     f"<div class='bundle-price-box'>"
                     f"<b>Harga Paket (-8%):</b> {bundle_txt} "
-                    f"<span style='color:#94A3B8; text-decoration:line-through;'>{normal_txt}</span><br>"
-                    f"<b>Dampak AOV:</b> <span style='color:#34D399; font-weight:800;'>{uplift_txt}</span>"
+                    f"<span style='color:#6B7280; text-decoration:line-through;'>{normal_txt}</span><br>"
+                    f"<b>Dampak AOV:</b> <span style='color:#059669; font-weight:800;'>{uplift_txt}</span>"
                     f"</div>"
                 )
 
@@ -1366,7 +1368,7 @@ def main() -> None:
                     x="Ukuran Keranjang",
                     y="Jumlah Transaksi",
                     text="Jumlah Transaksi",
-                    color_discrete_sequence=[SKY_ACCENT],
+                    color_discrete_sequence=[VIOLET_ACCENT],
                     title="Distribusi Jumlah Produk per Transaksi (Basket Size)",
                 )
                 fig_size.update_traces(textposition="outside", marker_line_width=0)
