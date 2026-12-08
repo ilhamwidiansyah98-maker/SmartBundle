@@ -92,5 +92,5 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
 | `sample_data.py` | Generator dataset e-commerce bawaan (~3.462 baris transaksi lintas 5 kategori produk). |
 | `dataset.xlsx` | Dataset transaksi lokal opsional. |
 | `assets/` | Logo (`smartbundle_logo.png`) dan ikon tab (`smartbundle_icon.png`). |
-| `.streamlit/config.toml` | Konfigurasi tema terang (*Light Lavender & Royal Purple*). |
+| `.streamlit/config.toml` | Konfigurasi tema terang analitik bersih (*Light Navy & Emerald*). |
 | `requirements.txt` | Daftar pustaka Python untuk dijalankan secara lokal maupun di Streamlit Community Cloud. |
