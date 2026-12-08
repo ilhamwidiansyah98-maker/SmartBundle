@@ -9,3 +9,4 @@ env/
 Thumbs.db
 *.log
 .vscode/
+pyrightconfig.json

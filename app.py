@@ -42,23 +42,23 @@ LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Light Lavender + Royal Purple + Orchid Violet brand palette
-BG_CANVAS = "#F4F0FD"
+# Vibrant Light Pearl-Lilac + Royal Indigo + Orchid + Emerald palette
+BG_CANVAS = "#F6F3FF"
 SURFACE_CARD = "#FFFFFF"
 SURFACE_ELEVATED = "#FAF8FF"
 BORDER_SUBTLE = "#DDD6FE"
 TEXT_PRIMARY = "#1E1B4B"
 TEXT_MUTED = "#6B7280"
 VIOLET_ACCENT = "#7C3AED"
-PURPLE_DEEP = "#5B21B6"
+PURPLE_DEEP = "#4338CA"
 EMERALD = "#10B981"
-ORCHID_BRIGHT = "#A855F7"
+ORCHID_BRIGHT = "#C026D3"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
     (0.0, "#DDD6FE"),
-    (0.35, "#A78BFA"),
-    (0.70, "#7C3AED"),
-    (1.0, "#4C1D95"),
+    (0.32, "#8B5CF6"),
+    (0.68, "#C026D3"),
+    (1.0, "#4338CA"),
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -89,7 +89,7 @@ def inject_custom_styles() -> None:
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
         .stApp {
-            background: radial-gradient(circle at 12% 0%, #EDE7FE 0%, #F4F0FD 52%, #EFEAFC 100%);
+            background: radial-gradient(circle at 10% 0%, #EDE9FE 0%, #F6F3FF 50%, #F3E8FF 100%);
             color: #1E1B4B;
         }
         .main .block-container {
@@ -99,18 +99,18 @@ def inject_custom_styles() -> None:
         }
         /* Sidebar surface & logo showcase */
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #ECE5FD 0%, #E4DBFA 100%);
-            border-right: 1px solid #D4C8FA;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
+            border-right: 1px solid #DDD6FE;
         }
         .sb-sidebar-brand {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+            background: #FFFFFF;
             border: 1px solid #DDD6FE;
             border-bottom: 3px solid #7C3AED;
             border-radius: 14px;
             padding: 0.8rem 0.75rem 0.65rem 0.75rem;
             text-align: center;
             margin-bottom: 0.85rem;
-            box-shadow: 0 6px 18px rgba(91, 33, 182, 0.08);
+            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.08);
         }
         .sb-sidebar-brand img {
             max-width: 185px;
@@ -121,28 +121,19 @@ def inject_custom_styles() -> None:
         }
         .sb-sidebar-caption {
             font-size: 0.72rem;
-            color: #5B21B6;
+            color: #6D28D9;
             font-weight: 700;
             margin: 0;
-            letter-spacing: 0.01em;
         }
-        /* Hero header card */
+        /* Vibrant Indigo-Violet-Orchid Hero Banner */
         .sb-hero {
-            background: linear-gradient(125deg, #FFFFFF 0%, #F7F4FF 55%, #EDE9FE 100%);
-            border: 1px solid #DDD6FE;
-            border-radius: 16px;
-            padding: 1.15rem 1.45rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 8px 26px rgba(91, 33, 182, 0.08);
-            position: relative;
-            overflow: hidden;
-        }
-        .sb-hero::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #5B21B6 0%, #7C3AED 48%, #10B981 100%);
+            background: linear-gradient(120deg, #4338CA 0%, #6D28D9 52%, #9333EA 100%);
+            border: none;
+            border-radius: 18px;
+            padding: 1.2rem 1.55rem;
+            margin-bottom: 1.05rem;
+            box-shadow: 0 12px 30px rgba(91, 33, 182, 0.22);
+            color: #FFFFFF;
         }
         .sb-hero-grid {
             display: flex;
@@ -159,32 +150,31 @@ def inject_custom_styles() -> None:
         }
         .sb-hero-logo-wrap {
             background: #FFFFFF;
-            border: 1px solid #E5DEFF;
-            border-radius: 13px;
+            border-radius: 14px;
             padding: 0.5rem 0.95rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
+            box-shadow: 0 6px 18px rgba(17, 24, 39, 0.16);
         }
         .sb-hero-logo-wrap img {
-            height: 62px;
+            height: 60px;
             width: auto;
             display: block;
         }
         .sb-hero-title {
             font-size: 1.38rem;
             font-weight: 800;
-            color: #2E1065;
-            margin: 0 0 0.25rem 0;
+            color: #FFFFFF;
+            margin: 0 0 0.22rem 0;
             letter-spacing: -0.02em;
         }
         .sb-hero-sub {
             font-size: 0.89rem;
-            color: #4C1D95;
+            color: #EDE9FE;
             margin: 0;
-            line-height: 1.48;
-            max-width: 660px;
+            line-height: 1.45;
+            max-width: 620px;
         }
         .sb-hero-badges {
             display: flex;
@@ -198,78 +188,93 @@ def inject_custom_styles() -> None:
             gap: 0.35rem;
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.28rem 0.8rem;
+            padding: 0.28rem 0.82rem;
             border-radius: 999px;
-            background: #ECFDF5;
-            color: #047857;
-            border: 1px solid #A7F3D0;
+            background: #10B981;
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
         }
         .pill-navy {
             display: inline-flex;
             align-items: center;
             font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.26rem 0.8rem;
+            padding: 0.26rem 0.82rem;
             border-radius: 999px;
-            background: #EDE9FE;
-            color: #5B21B6;
-            border: 1px solid #C4B5FD;
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.32);
         }
-        /* KPI cards */
+        /* Multi-accent KPI cards */
+        div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(1) div[data-testid="stMetric"] {
+            border-top: 4px solid #4F46E5;
+        }
+        div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(2) div[data-testid="stMetric"] {
+            border-top: 4px solid #7C3AED;
+        }
+        div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(3) div[data-testid="stMetric"] {
+            border-top: 4px solid #C026D3;
+        }
+        div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(4) div[data-testid="stMetric"] {
+            border-top: 4px solid #10B981;
+        }
+        div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(5) div[data-testid="stMetric"] {
+            border-top: 4px solid #0EA5E9;
+        }
         div[data-testid="stMetric"] {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
-            border: 1px solid #DDD6FE;
-            border-top: 3px solid #7C3AED;
+            background: #FFFFFF;
+            border: 1px solid #E9D5FF;
+            border-top: 4px solid #7C3AED;
             border-radius: 14px;
-            padding: 0.88rem 1rem;
-            box-shadow: 0 4px 16px rgba(91, 33, 182, 0.06);
+            padding: 0.85rem 1rem;
+            box-shadow: 0 4px 16px rgba(109, 40, 217, 0.06);
         }
         div[data-testid="stMetricLabel"] {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #6D28D9;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
         div[data-testid="stMetricValue"] {
-            font-size: 1.52rem;
+            font-size: 1.5rem;
             color: #1E1B4B;
             font-weight: 800;
         }
-        /* Executive insight banner */
+        /* Compact insight banner */
         .insight-banner {
-            background: linear-gradient(90deg, #EDE9FE 0%, #F5F3FF 58%, #ECFDF5 100%);
-            border: 1px solid #C4B5FD;
-            border-left: 4px solid #7C3AED;
+            background: linear-gradient(90deg, #FFFFFF 0%, #F5F3FF 60%, #FAF5FF 100%);
+            border: 1px solid #DDD6FE;
+            border-left: 5px solid #7C3AED;
             border-radius: 12px;
-            padding: 0.9rem 1.2rem;
-            margin: 0.75rem 0 1.05rem 0;
+            padding: 0.78rem 1.1rem;
+            margin: 0.7rem 0 1rem 0;
             color: #2E1065;
-            font-size: 0.89rem;
-            line-height: 1.55;
-            box-shadow: 0 3px 12px rgba(91, 33, 182, 0.06);
+            font-size: 0.88rem;
+            line-height: 1.45;
+            box-shadow: 0 3px 12px rgba(109, 40, 217, 0.05);
         }
         .insight-pill {
             display: inline-block;
-            background: #7C3AED;
+            background: linear-gradient(90deg, #4F46E5, #9333EA);
             color: #FFFFFF;
             font-weight: 800;
-            font-size: 0.72rem;
-            padding: 0.16rem 0.58rem;
+            font-size: 0.71rem;
+            padding: 0.14rem 0.55rem;
             border-radius: 999px;
             margin-right: 0.5rem;
             letter-spacing: 0.03em;
         }
         /* Pill Tabs */
         div[data-testid="stTabs"] [role="tablist"] {
-            background: #E9E2FC;
+            background: #EDE9FE;
             padding: 0.35rem;
-            border-radius: 12px;
-            border: 1px solid #D4C8FA;
+            border-radius: 13px;
+            border: 1px solid #DDD6FE;
             gap: 0.35rem;
         }
         div[data-testid="stTabs"] button[role="tab"] {
-            border-radius: 9px;
+            border-radius: 10px;
             padding: 0.5rem 1rem;
             font-weight: 600;
             color: #5B21B6;
@@ -278,13 +283,13 @@ def inject_custom_styles() -> None:
         }
         div[data-testid="stTabs"] button[role="tab"]:hover {
             color: #2E1065;
-            background: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.7);
         }
         div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
             color: #FFFFFF;
             font-weight: 700;
-            background: linear-gradient(90deg, #6D28D9 0%, #8B5CF6 100%);
-            box-shadow: 0 3px 12px rgba(109, 40, 217, 0.25);
+            background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 55%, #A855F7 100%);
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
         }
         /* Actionable Bundle Cards */
         .bundle-card {
@@ -765,7 +770,7 @@ def build_affinity_heatmap(matrix: pd.DataFrame) -> go.Figure:
 
 
 def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: bool) -> None:
-    """Render top actionable product bundle cards in a responsive 3-column grid."""
+    """Render clean, scannable bundle cards without text clutter."""
     top_bundles = filtered_rules.head(6)
     cols_per_row = 3
 
@@ -774,29 +779,29 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
         cols = st.columns(cols_per_row)
         for col, (_, row) in zip(cols, chunk.iterrows()):
             goal = str(row["Kategori Strategi"])
-            strength = str(row["Kekuatan"])
             is_flagship = goal == GOAL_FLAGSHIP
+            short_goal = "Produk Unggulan" if is_flagship else "Perputaran Stok"
             tag_cls = "bundle-tag-flagship" if is_flagship else "bundle-tag-companion"
             accent_cls = "bundle-accent-flagship" if is_flagship else "bundle-accent-companion"
 
             ant_safe = html.escape(str(row["Produk Awal"]))
             cons_safe = html.escape(str(row["Produk Rekomendasi"]))
-            tip_safe = html.escape(str(row["Strategi Eksekusi"]))
             conf_pct = float(row["Confidence"]) * 100
-            conv_val = row["Conviction"]
-            conv_txt = "∞" if pd.notna(conv_val) and conv_val >= 99.0 else f"{conv_val:.2f}"
+            action_cue = (
+                "Jadikan SKU Paket Hemat utama"
+                if is_flagship
+                else "Pasang sebagai add-on di checkout"
+            )
 
             price_html = ""
             if has_price and pd.notna(row["Saran Harga Bundle"]):
-                normal_txt = format_currency(row["Harga Normal Paket"], use_idr)
                 bundle_txt = format_currency(row["Saran Harga Bundle"], use_idr)
                 uplift_pct = row["Potensi Kenaikan AOV (%)"]
-                uplift_txt = f"+{uplift_pct:.0f}%" if pd.notna(uplift_pct) else "-"
+                uplift_txt = f"+{uplift_pct:.0f}% AOV" if pd.notna(uplift_pct) else ""
                 price_html = (
                     f"<div class='bundle-price-box'>"
-                    f"<b>Harga Paket (-8%):</b> {bundle_txt} "
-                    f"<span style='color:#6B7280; text-decoration:line-through;'>{normal_txt}</span><br>"
-                    f"<b>Dampak AOV:</b> <span style='color:#059669; font-weight:800;'>{uplift_txt}</span>"
+                    f"<b>Paket: {bundle_txt}</b>"
+                    f"<span style='color:#059669; font-weight:800; float:right;'>{uplift_txt}</span>"
                     f"</div>"
                 )
 
@@ -807,31 +812,25 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
                         <div class="{accent_cls}"></div>
                         <div>
                             <div class="badge-row">
-                                <span class="{tag_cls}">{html.escape(goal)}</span>
-                                <span class="strength-pill">{html.escape(strength)}</span>
+                                <span class="{tag_cls}">{short_goal}</span>
+                                <span class="strength-pill">Lift {row['Lift']:.1f}x</span>
                             </div>
                             <div class="bundle-flow">
-                                <div class="prod-anchor">Jika beli: {ant_safe}</div>
-                                <div class="prod-target">Tawarkan: {cons_safe}</div>
+                                <div class="prod-anchor">{ant_safe}</div>
+                                <div class="prod-target">+ {cons_safe}</div>
                             </div>
                             <div class="conf-bar-wrap">
                                 <div class="conf-bar-label">
-                                    <span>Peluang Pembelian Lanjutan (Confidence)</span>
-                                    <span>{conf_pct:.1f}%</span>
+                                    <span>Peluang Beli Bersama</span>
+                                    <span>{conf_pct:.0f}%</span>
                                 </div>
                                 <div class="conf-bar-track">
                                     <div class="conf-bar-fill" style="width:{min(conf_pct, 100.0):.1f}%;"></div>
                                 </div>
                             </div>
-                            <div class="bundle-metrics">
-                                <span class="metric-chip">Lift {row['Lift']:.2f}x</span>
-                                <span class="metric-chip">Supp {row['Support'] * 100:.2f}%</span>
-                                <span class="metric-chip">Conv {conv_txt}</span>
-                                <span class="metric-chip">Zhang {row['Zhang Metric']:.2f}</span>
-                            </div>
                             {price_html}
                         </div>
-                        <p class="bundle-tip">{tip_safe}</p>
+                        <p class="bundle-tip">💡 {action_cue}</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -947,12 +946,12 @@ def render_dm2_metric_guide() -> None:
         unsafe_allow_html=True,
     )
     guides = [
-        ("1. Support", "Seberapa sering pasangan produk muncul bersama di seluruh transaksi. Support 5% berarti 5 dari 100 keranjang belanja membeli keduanya. Nilai terlalu tinggi bisa melewatkan produk niche."),
-        ("2. Confidence", "Peluang pelanggan membeli produk B setelah mereka memasukkan produk A ke keranjang. Ideal untuk menilai keandalan rekomendasi cross-sell (umumnya ≥ 30%)."),
-        ("3. Lift", "Mengukur apakah pembelian bersama terjadi karena ketertarikan nyata atau sekadar kebetulan. Lift > 1.0 berarti asosiasi positif; Lift ≥ 2.0 menandakan daya tarik paket yang kuat."),
-        ("4. Leverage", "Selisih antara frekuensi munculnya A & B bersama dibanding jika keduanya independen (rentang -0.25 s/d +0.25). Nilai positif tinggi berarti kombinasi berdampak besar pada volume transaksi."),
-        ("5. Conviction", "Mengukur ketergantungan arah aturan (A → B) dan seberapa sering aturan ini gagal jika A dan B independen. Conviction > 1.5 menandakan arah rekomendasi yang solid; ∞ berarti Confidence 100%."),
-        ("6. Zhang's Metric", "Metrik seimbang (-1 hingga +1) yang mengoreksi bias produk populer pada Confidence & Lift. Nilai mendekati +1 membuktikan asosiasi positif yang benar-benar kuat dan tidak bias."),
+        ("1. Support", "Seberapa sering dua produk dibeli bersama dari total transaksi."),
+        ("2. Confidence", "Peluang pembeli produk A ikut membeli produk B (ideal ≥ 30%)."),
+        ("3. Lift", "Kekuatan asosiasi dibanding kebetulan (> 1.0 positif, ≥ 2.0 kuat)."),
+        ("4. Leverage", "Selisih frekuensi bersama aktual terhadap kondisi independen."),
+        ("5. Conviction", "Ketergantungan arah A → B (nilai > 1.5 berarti arah rekomendasi solid)."),
+        ("6. Zhang's Metric", "Skor koreksi bias produk populer (-1 s/d +1, makin dekat +1 makin kuat)."),
     ]
     for idx in range(0, len(guides), 3):
         cols = st.columns(3)
@@ -1349,8 +1348,7 @@ def main() -> None:
                     <div>
                         <h1 class="sb-hero-title">Dashboard Strategi Bundling &amp; Optimasi AOV</h1>
                         <p class="sb-hero-sub">
-                            Analisis pola belanja pelanggan berbasis <b>FP-Growth</b> untuk merancang paket produk bernilai tinggi
-                            dan mempercepat perputaran stok toko online Anda.
+                            Rekomendasi paket produk berbasis <b>FP-Growth</b> untuk menaikkan nilai belanja &amp; perputaran stok.
                         </p>
                     </div>
                 </div>
@@ -1428,11 +1426,11 @@ def main() -> None:
         st.markdown(
             f"""
             <div class="insight-banner">
-                <span class="insight-pill">INSIGHT OTOMATIS</span>
-                Sebanyak <b>{basket_profile['multi_item_pct']:.1f}%</b> transaksi berisi 2 produk atau lebih (rata-rata <b>{basket_profile['avg_basket_size']:.2f}</b> item/keranjang).
-                Produk paling populer adalah <b>{html.escape(top_prod_name)}</b> ({top_prod_supp:.1f}% transaksi),
-                dan rekomendasi paket terkuat saat ini adalah <b>{html.escape(str(best_rule['Produk Awal']))} → {html.escape(str(best_rule['Produk Rekomendasi']))}</b>
-                (<b>Lift {best_rule['Lift']:.2f}x</b> &bull; <b>Confidence {best_rule['Confidence']*100:.1f}%</b> &bull; <b>Zhang {best_rule['Zhang Metric']:.2f}</b>).
+                <span class="insight-pill">INSIGHT UTAMA</span>
+                <b>{basket_profile['multi_item_pct']:.0f}%</b> transaksi berisi ≥2 produk &bull;
+                Terlaris: <b>{html.escape(top_prod_name)}</b> ({top_prod_supp:.0f}%) &bull;
+                Paket terkuat: <b>{html.escape(str(best_rule['Produk Awal']))} + {html.escape(str(best_rule['Produk Rekomendasi']))}</b>
+                (<b>Lift {best_rule['Lift']:.1f}x</b>, <b>Conf {best_rule['Confidence']*100:.0f}%</b>).
             </div>
             """,
             unsafe_allow_html=True,
