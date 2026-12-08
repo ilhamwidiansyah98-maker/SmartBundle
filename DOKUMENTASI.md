@@ -61,7 +61,7 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
 
 ---
 
-## 5. Struktur Tampilan Utama (5 Tab)
+## 5. Struktur Tampilan Utama (4 Tab + Floating Nav Bubble Chatbot)
 
 1. **Header, KPI Summary & Insight Otomatis**
    - Menampilkan ringkasan **Total Transaksi (`InvoiceNo`)**, **Produk Unik Dianalisis**, **Aturan Asosiasi**, **Rata-rata Lift**, **Rata-rata AOV Keranjang**, serta **Insight Otomatis** yang merangkum rasio keranjang multi-item dan pasangan produk terkuat.
@@ -76,8 +76,8 @@ Berdasarkan kombinasi **Lift** dan **Zhang's Metric**, setiap aturan diberi labe
    - Menampilkan rata-rata item per keranjang, persentase transaksi multi-item ($\ge 2$ produk), grafik distribusi ukuran keranjang (*Basket Size*), **Top 12 Produk Terlaris**, **Tren Transaksi Harian** (jika kolom tanggal tersedia), serta log pembersihan data.
 5. **Tab 4 — Tabel Aturan & Panduan DM2**
    - Tabel interaktif yang dapat diurutkan berdasarkan seluruh metrik Data Mining 2, disertai tombol **Unduh Aturan (.csv)** dan kartu panduan metrik.
-6. **Tab 5 — Asisten AI SmartBundle (Chatbot)**
-   - Chatbot interaktif untuk bertanya seputar rekomendasi bundling, produk tertentu, dan metrik Data Mining 2 menggunakan data aktif. Berjalan langsung dengan **Analis Lokal** (tanpa API key) dan mendukung **Google Gemini API (`gemini-2.5-flash`)** secara opsional melalui sidebar atau *Streamlit Secrets*.
+6. **Nav Bubble Chatbot — 💬 Tanya AI SmartBundle (Floating di Pojok Kanan Bawah)**
+   - Tombol melayang yang selalu tersedia di seluruh tab untuk bertanya seputar rekomendasi bundling, produk tertentu, dan metrik Data Mining 2 tanpa memindahkan tab aktif. Berjalan langsung dengan **Analis Lokal** (tanpa API key) dan mendukung **Google Gemini API (`gemini-2.5-flash`)** secara opsional melalui sidebar atau *Streamlit Secrets*.
 
 ---
 

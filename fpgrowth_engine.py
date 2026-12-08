@@ -25,7 +25,7 @@ def _call_association_rules(
 ) -> pd.DataFrame:
     """Call mlxtend.association_rules safely across mlxtend versions."""
     sig = inspect.signature(association_rules)
-    kwargs: dict[str, object] = {
+    kwargs: dict[str, Any] = {
         "metric": "confidence",
         "min_threshold": min_confidence,
     }
@@ -221,8 +221,8 @@ def mine_association_rules(
 
         strength_label = _classify_strength(lift_val, zhang_val)
 
-        ant_price = sum(price_map.get(i, np.nan) for i in ant_set) if price_map else np.nan
-        cons_price = sum(price_map.get(i, np.nan) for i in cons_set) if price_map else np.nan
+        ant_price = float(sum(price_map.get(str(i), np.nan) for i in ant_set)) if price_map else np.nan
+        cons_price = float(sum(price_map.get(str(i), np.nan) for i in cons_set)) if price_map else np.nan
         has_valid_price = not (np.isnan(ant_price) or np.isnan(cons_price))
 
         normal_total = (ant_price + cons_price) if has_valid_price else np.nan

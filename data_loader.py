@@ -260,4 +260,5 @@ def generate_csv_template_bytes() -> bytes:
             {"InvoiceNo": "INV-1003", "Description": "Desk Mat Kulit", "Quantity": 1, "UnitPrice": 135000, "InvoiceDate": "2026-11-02 14:20:00"},
         ]
     )
-    return template.to_csv(index=False).encode("utf-8-sig")
+    csv_text = template.to_csv(index=False) or ""
+    return csv_text.encode("utf-8-sig")

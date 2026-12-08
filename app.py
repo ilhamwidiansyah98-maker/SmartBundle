@@ -54,11 +54,11 @@ PURPLE_DEEP = "#5B21B6"
 EMERALD = "#10B981"
 ORCHID_BRIGHT = "#A855F7"
 
-BRAND_COLORSCALE = [
-    [0.0, "#DDD6FE"],
-    [0.35, "#A78BFA"],
-    [0.70, "#7C3AED"],
-    [1.0, "#4C1D95"],
+BRAND_COLORSCALE: list[tuple[float, str]] = [
+    (0.0, "#DDD6FE"),
+    (0.35, "#A78BFA"),
+    (0.70, "#7C3AED"),
+    (1.0, "#4C1D95"),
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -462,6 +462,47 @@ def inject_custom_styles() -> None:
             font-size: 0.85rem;
             color: #6B7280;
             margin-bottom: 0.8rem;
+        }
+        /* Floating Nav Bubble Chatbot */
+        div[data-testid="stPopover"] {
+            position: fixed;
+            bottom: 22px;
+            right: 26px;
+            z-index: 9999;
+            width: auto !important;
+        }
+        div[data-testid="stPopover"] > button {
+            border-radius: 999px !important;
+            padding: 0.65rem 1.25rem !important;
+            background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 62%, #10B981 100%) !important;
+            color: #FFFFFF !important;
+            border: 2px solid #FFFFFF !important;
+            font-weight: 700 !important;
+            font-size: 0.9rem !important;
+            box-shadow: 0 10px 28px rgba(91, 33, 182, 0.34) !important;
+            transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+        }
+        div[data-testid="stPopover"] > button:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 14px 32px rgba(109, 40, 217, 0.44) !important;
+        }
+        div[data-testid="stPopoverBody"] {
+            width: min(415px, 92vw) !important;
+            border-radius: 16px !important;
+            border: 1px solid #DDD6FE !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 18px 46px rgba(46, 16, 101, 0.22) !important;
+        }
+        .bubble-mode-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+            background: #F3E8FF;
+            color: #5B21B6;
+            border: 1px solid #DDD6FE;
+            margin-bottom: 0.45rem;
         }
         </style>
         """,
@@ -928,7 +969,7 @@ def render_dm2_metric_guide() -> None:
                 )
 
 
-def render_chatbot_tab(
+def render_chatbot_bubble(
     source_label: str,
     stats: Any,
     basket_profile: dict[str, Any],
@@ -941,84 +982,92 @@ def render_chatbot_tab(
     avg_order_value: float,
     api_key: str,
 ) -> None:
-    """Render the interactive SmartBundle AI & Data-Aware Chatbot tab."""
-    st.markdown("<div class='section-heading'>Asisten Analitik SmartBundle (Chatbot)</div>", unsafe_allow_html=True)
-    mode_label = (
-        "✨ Mode Gemini AI (gemini-2.5-flash) — Terhubung ke data aktif Anda"
-        if api_key
-        else "🧠 Mode Analis Lokal SmartBundle — Langsung jalan tanpa API Key (isi Gemini API Key di sidebar untuk mode AI generatif)"
-    )
-    st.markdown(f"<div class='section-caption'>{html.escape(mode_label)}</div>", unsafe_allow_html=True)
-
+    """Render a floating Nav Bubble chatbot popover accessible from every tab."""
     st.session_state.setdefault(
         "smartbundle_chat_history",
         [
             {
                 "role": "assistant",
                 "content": (
-                    "Halo! Saya **Asisten SmartBundle**. Saya sudah membaca data transaksi dan aturan bundling "
-                    "yang sedang aktif. Pilih salah satu pertanyaan cepat di bawah atau ketik pertanyaan Anda sendiri."
+                    "Halo! Saya **Asisten SmartBundle**. Tanya rekomendasi bundle, produk terlaris, "
+                    "atau arti metrik FP-Growth langsung dari data aktif Anda."
                 ),
             }
         ],
     )
 
-    qp_cols = st.columns([1, 1, 1, 1, 0.55])
-    quick_prompts = [
-        ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
-        ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
-        ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
-        ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
-    ]
-    triggered_prompt: str | None = None
-    for col, (btn_label, prompt_text) in zip(qp_cols[:4], quick_prompts):
-        if col.button(btn_label, width="stretch", key=f"qp_{btn_label}"):
-            triggered_prompt = prompt_text
+    with st.popover("💬 Tanya AI SmartBundle"):
+        st.markdown("**Asisten Analitik SmartBundle**")
+        mode_badge = (
+            "✨ Gemini AI (gemini-2.5-flash)"
+            if api_key
+            else "🧠 Analis Lokal Aktif (Gratis Tanpa API Key)"
+        )
+        st.markdown(f"<span class='bubble-mode-pill'>{html.escape(mode_badge)}</span>", unsafe_allow_html=True)
 
-    if qp_cols[4].button("Reset", width="stretch", key="reset_chat_btn", help="Bersihkan riwayat chat"):
-        st.session_state["smartbundle_chat_history"] = [
-            {
-                "role": "assistant",
-                "content": "Riwayat percakapan direset. Silakan ajukan pertanyaan baru tentang data atau strategi bundling Anda.",
-            }
+        quick_prompts = [
+            ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
+            ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
+            ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
+            ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
         ]
+        triggered_prompt: str | None = None
+        row1_c1, row1_c2 = st.columns(2)
+        if row1_c1.button(quick_prompts[0][0], width="stretch", key="qp_top_bundle"):
+            triggered_prompt = quick_prompts[0][1]
+        if row1_c2.button(quick_prompts[1][0], width="stretch", key="qp_stok"):
+            triggered_prompt = quick_prompts[1][1]
 
-    for msg in st.session_state["smartbundle_chat_history"]:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+        row2_c1, row2_c2 = st.columns(2)
+        if row2_c1.button(quick_prompts[2][0], width="stretch", key="qp_laris"):
+            triggered_prompt = quick_prompts[2][1]
+        if row2_c2.button(quick_prompts[3][0], width="stretch", key="qp_metrik"):
+            triggered_prompt = quick_prompts[3][1]
 
-    user_typed = st.chat_input(
-        "Tanyakan rekomendasi bundle, produk spesifik, atau metrik FP-Growth...",
-        key="smartbundle_chat_input",
-    )
-    active_question = triggered_prompt or user_typed
+        with st.form("smartbundle_bubble_form", clear_on_submit=True):
+            f_c1, f_c2 = st.columns([0.74, 0.26])
+            typed_question = f_c1.text_input(
+                "Tanya SmartBundle",
+                placeholder="Ketik pertanyaan atau nama produk...",
+                label_visibility="collapsed",
+            )
+            submitted = f_c2.form_submit_button("Kirim", width="stretch")
 
-    if active_question:
-        st.session_state["smartbundle_chat_history"].append({"role": "user", "content": active_question})
-        with st.chat_message("user"):
-            st.markdown(active_question)
+        active_question = triggered_prompt or (typed_question.strip() if submitted and typed_question.strip() else None)
+        if active_question:
+            history_before = list(st.session_state["smartbundle_chat_history"])
+            st.session_state["smartbundle_chat_history"].append({"role": "user", "content": active_question})
+            reply_text, used_mode = generate_chat_reply(
+                question=active_question,
+                history=history_before,
+                source_label=source_label,
+                stats=stats,
+                basket_profile=basket_profile,
+                product_stats=product_stats,
+                rules_df=rules_df,
+                min_support=min_support,
+                min_confidence=min_confidence,
+                min_lift=min_lift,
+                use_idr=use_idr,
+                avg_order_value=avg_order_value,
+                api_key=api_key,
+            )
+            full_reply = f"{reply_text}\n\n*Sumber: {used_mode}*"
+            st.session_state["smartbundle_chat_history"].append({"role": "assistant", "content": full_reply})
 
-        with st.chat_message("assistant"):
-            with st.spinner("Menganalisis data transaksi & menyiapkan jawaban..."):
-                reply_text, used_mode = generate_chat_reply(
-                    question=active_question,
-                    history=st.session_state["smartbundle_chat_history"][:-1],
-                    source_label=source_label,
-                    stats=stats,
-                    basket_profile=basket_profile,
-                    product_stats=product_stats,
-                    rules_df=rules_df,
-                    min_support=min_support,
-                    min_confidence=min_confidence,
-                    min_lift=min_lift,
-                    use_idr=use_idr,
-                    avg_order_value=avg_order_value,
-                    api_key=api_key,
-                )
-            full_reply = f"{reply_text}\n\n<span style='font-size:0.74rem; color:#6B7280;'>Sumber jawaban: {html.escape(used_mode)}</span>"
-            st.markdown(full_reply, unsafe_allow_html=True)
+        with st.container(height=275):
+            for msg in st.session_state["smartbundle_chat_history"]:
+                with st.chat_message(msg["role"]):
+                    st.markdown(msg["content"])
 
-        st.session_state["smartbundle_chat_history"].append({"role": "assistant", "content": full_reply})
+        if st.button("Reset Percakapan", width="stretch", key="reset_bubble_chat_btn"):
+            st.session_state["smartbundle_chat_history"] = [
+                {
+                    "role": "assistant",
+                    "content": "Riwayat percakapan direset. Silakan ajukan pertanyaan baru.",
+                }
+            ]
+            st.rerun()
 
 
 def _init_threshold_state() -> None:
@@ -1406,13 +1455,12 @@ def main() -> None:
     # ------------------------------------------------------------------
     # 4-Tab Structured Dashboard
     # ------------------------------------------------------------------
-    tab_bundle, tab_visual, tab_eda, tab_rules, tab_chat = st.tabs(
+    tab_bundle, tab_visual, tab_eda, tab_rules = st.tabs(
         [
             "🎁 Rekomendasi & Simulator Bundle",
             "📊 Peta Asosiasi & Jaringan Produk",
             "🔍 Eksplorasi Pola Keranjang (EDA)",
             "📋 Tabel Aturan & Panduan DM2",
-            "💬 Asisten AI SmartBundle",
         ]
     )
 
@@ -1558,7 +1606,8 @@ def main() -> None:
 
             with export_col:
                 st.markdown("<div style='height: 0.45rem'></div>", unsafe_allow_html=True)
-                csv_bytes = table_df[ordered_cols].to_csv(index=False).encode("utf-8-sig")
+                csv_text = table_df[ordered_cols].to_csv(index=False) or ""
+                csv_bytes = csv_text.encode("utf-8-sig")
                 st.download_button(
                     label="📥 Unduh Aturan (.csv)",
                     data=csv_bytes,
@@ -1597,20 +1646,20 @@ def main() -> None:
         st.divider()
         render_dm2_metric_guide()
 
-    with tab_chat:
-        render_chatbot_tab(
-            source_label=source_label,
-            stats=stats,
-            basket_profile=basket_profile,
-            product_stats=product_stats,
-            rules_df=filtered_rules,
-            min_support=min_support,
-            min_confidence=min_confidence,
-            min_lift=min_lift,
-            use_idr=use_idr,
-            avg_order_value=avg_order_value,
-            api_key=resolved_gemini_key,
-        )
+    # Floating Nav Bubble Chatbot (selalu tampil di pojok kanan bawah di semua tab)
+    render_chatbot_bubble(
+        source_label=source_label,
+        stats=stats,
+        basket_profile=basket_profile,
+        product_stats=product_stats,
+        rules_df=filtered_rules,
+        min_support=min_support,
+        min_confidence=min_confidence,
+        min_lift=min_lift,
+        use_idr=use_idr,
+        avg_order_value=avg_order_value,
+        api_key=resolved_gemini_key,
+    )
 
 
 if __name__ == "__main__":
