@@ -42,23 +42,22 @@ LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Calm Soft Lavender + Muted Plum + Deep Indigo Palette
-BG_CANVAS = "#F6F3FA"
-SURFACE_CARD = "#FDFBFF"
-SURFACE_PLOT = "#FAF7FE"
-BORDER_SUBTLE = "#DDD6FE"
-TEXT_PRIMARY = "#1E1B4B"
-TEXT_MUTED = "#5B4B7A"
-PLUM_PRIMARY = "#6D28D9"
-VIOLET_SOFT = "#7C3AED"
-ORCHID_MUTED = "#9333EA"
-SAGE_EMERALD = "#059669"
+# Warm, muted surfaces with olive and ochre accents.
+BG_CANVAS = "#F2EEE4"
+SURFACE_CARD = "#F7F3E9"
+SURFACE_PLOT = "#F3EFE5"
+BORDER_SUBTLE = "#D8D0C1"
+TEXT_PRIMARY = "#363B32"
+TEXT_MUTED = "#706F61"
+OLIVE_PRIMARY = "#687653"
+OCHRE_ACCENT = "#A58A54"
+MUTED_GREEN = "#70866A"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
-    (0.0, "#EDE9FE"),
-    (0.38, "#A78BFA"),
-    (0.72, "#7C3AED"),
-    (1.0, "#3B0764"),
+    (0.0, "#EEE6D3"),
+    (0.38, "#D6C79F"),
+    (0.72, "#A69868"),
+    (1.0, "#687653"),
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -79,7 +78,7 @@ def _load_logo_base64(path_str: str) -> str:
 
 
 def inject_custom_styles() -> None:
-    """Apply calm, refined soft-lavender analytical styling with deep-plum contrast."""
+    """Apply a calm neutral dashboard style with teal accents."""
     st.markdown(
         """
         <style>
@@ -456,6 +455,268 @@ def inject_custom_styles() -> None:
             border: 1px solid #D8B4FE;
             margin-bottom: 0.45rem;
         }
+        /* Warm, flat refresh */
+        html, body, [class*="css"] {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .stApp {
+            background: #F2EEE4;
+            color: #363B32;
+        }
+        .main .block-container {
+            padding-top: 1.5rem;
+            padding-bottom: 3rem;
+        }
+        section[data-testid="stSidebar"] {
+            background: #E8E2D6;
+            border-right: 1px solid #D8D0C1;
+        }
+        section[data-testid="stSidebar"] .block-container {
+            padding: 1.25rem 1rem 2rem;
+        }
+        section[data-testid="stSidebar"] h3,
+        section[data-testid="stSidebar"] h4 {
+            color: #363B32;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            margin: 0.45rem 0 0.6rem;
+        }
+        section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        section[data-testid="stSidebar"] label {
+            color: #56584D;
+        }
+        .sb-sidebar-brand {
+            padding: 0.25rem 0.25rem 0.85rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #D0C8B9;
+        }
+        .sb-sidebar-brand img {
+            max-width: 145px;
+        }
+        .sb-sidebar-caption {
+            color: #706F61;
+            letter-spacing: 0;
+        }
+        .sb-header {
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #D8D0C1;
+            border-radius: 0;
+            padding: 0.45rem 0 1.15rem;
+            margin-bottom: 1.15rem;
+            box-shadow: none;
+        }
+        .sb-header-title {
+            color: #363B32;
+            font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+        .sb-header-sub {
+            color: #706F61;
+        }
+        .sb-header-divider {
+            background: #D8D0C1;
+        }
+        .badge-emerald,
+        .badge-plum {
+            padding: 0.25rem 0.55rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        .badge-emerald {
+            color: #536247;
+            background: #E5E3D5;
+            border: 0;
+        }
+        .badge-plum {
+            color: #66583D;
+            background: #EBE2CD;
+            border: 0;
+        }
+        div[data-testid="stMetric"] {
+            background: transparent;
+            border: 0;
+            border-left: 1px solid #D8D0C1;
+            border-radius: 0;
+            padding: 0.65rem 0.8rem;
+            box-shadow: none;
+        }
+        div[data-testid="stMetricLabel"] {
+            color: #706F61;
+            font-size: clamp(0.65rem, 0.75vw, 0.75rem);
+            white-space: normal;
+            line-height: 1.25;
+        }
+        div[data-testid="stMetricValue"] {
+            color: #363B32;
+            font-size: clamp(0.85rem, 1.25vw, 1.2rem);
+        }
+        div[data-testid="stMetricValue"] > div {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            text-overflow: clip;
+        }
+        div[data-testid="stMetricDelta"] {
+            color: #687653;
+        }
+        .insight-bar {
+            background: #E8E2D6;
+            border: 0;
+            border-left: 2px solid #A58A54;
+            border-radius: 0;
+            color: #4F5147;
+            box-shadow: none;
+        }
+        .insight-tag {
+            background: transparent;
+            color: #687653;
+            border: 0;
+            border-radius: 0;
+            padding-left: 0;
+        }
+        div[data-testid="stTabs"] [role="tablist"] {
+            gap: 0.4rem;
+            border-bottom: 1px solid #D8D0C1;
+        }
+        div[data-testid="stTabs"] button[role="tab"] {
+            color: #706F61;
+            border-radius: 0;
+        }
+        div[data-testid="stTabs"] button[role="tab"]:hover {
+            color: #363B32;
+            background: #E8E2D6;
+        }
+        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+            color: #687653;
+            background: transparent;
+            border-bottom-color: #687653;
+        }
+        .bundle-card {
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #D8D0C1;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0.85rem 0.4rem;
+        }
+        .bundle-card.companion {
+            border-top-color: #AEB09A;
+        }
+        .tag-flagship,
+        .lift-badge,
+        .bubble-mode-pill {
+            background: #E7E1D2;
+            color: #5D694C;
+            border: 0;
+            border-radius: 3px;
+        }
+        .tag-companion {
+            background: #E5E5D8;
+            color: #59674D;
+            border: 0;
+            border-radius: 3px;
+        }
+        .item-anchor,
+        .bundle-price-row {
+            background: #EAE5DA;
+            border: 0;
+            border-radius: 2px;
+            color: #363B32;
+        }
+        .item-anchor {
+            border-left: 2px solid #687653;
+        }
+        .item-target {
+            background: #E7E7DA;
+            border: 0;
+            border-left: 2px solid #829071;
+            border-radius: 2px;
+            color: #4F5D46;
+        }
+        .conf-label,
+        .bundle-action,
+        .section-caption,
+        .guide-desc {
+            color: #706F61;
+        }
+        .conf-track {
+            background: #DED8C9;
+        }
+        .conf-fill {
+            background: #87916A;
+        }
+        .guide-card {
+            background: #E8E2D6;
+            border: 0;
+            border-left: 2px solid #A58A54;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .guide-title,
+        .section-heading {
+            color: #363B32;
+        }
+        div[data-testid="stPopover"] > button {
+            background: #687653 !important;
+            border: 0 !important;
+            border-radius: 4px !important;
+            box-shadow: none !important;
+        }
+        div[data-testid="stPopover"] > button:hover {
+            background: #596747 !important;
+        }
+        div[data-testid="stPopoverBody"] {
+            border-color: #D8D0C1 !important;
+            border-radius: 4px !important;
+            background: #F7F3E9 !important;
+            box-shadow: none !important;
+        }
+        .stButton > button,
+        .stDownloadButton > button,
+        [data-testid="stFormSubmitButton"] > button {
+            border-radius: 4px;
+            font-weight: 600;
+            transition: border-color 120ms ease, background-color 120ms ease;
+        }
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {
+            border-color: #687653;
+            color: #596747;
+        }
+        [data-baseweb="select"] > div,
+        [data-baseweb="input"] > div,
+        [data-baseweb="textarea"] > div {
+            border-radius: 4px;
+        }
+        div[data-testid="stDataFrame"],
+        div[data-testid="stTable"] {
+            border: 1px solid #D8D0C1;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        @media (max-width: 768px) {
+            .main .block-container {
+                padding: 1rem 1rem 2rem;
+            }
+            .sb-header {
+                padding: 0.35rem 0 1rem;
+            }
+            .sb-header-left {
+                align-items: flex-start;
+                gap: 0.7rem;
+            }
+            .sb-header-logo {
+                height: 38px;
+            }
+            .sb-header-badges {
+                width: 100%;
+            }
+            div[data-testid="stMetric"] {
+                padding: 0.55rem 0.4rem;
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -540,8 +801,8 @@ def _apply_chart_theme(fig: go.Figure, height: int = 385) -> go.Figure:
         paper_bgcolor=SURFACE_CARD,
         plot_bgcolor=SURFACE_PLOT,
         margin=dict(l=16, r=16, t=48, b=16),
-        xaxis=dict(gridcolor="#EDE9FE", zerolinecolor="#DDD6FE", tickfont=dict(color=TEXT_MUTED)),
-        yaxis=dict(gridcolor="#EDE9FE", zerolinecolor="#DDD6FE", tickfont=dict(color=TEXT_MUTED)),
+        xaxis=dict(gridcolor=BORDER_SUBTLE, zerolinecolor=BORDER_SUBTLE, tickfont=dict(color=TEXT_MUTED)),
+        yaxis=dict(gridcolor=BORDER_SUBTLE, zerolinecolor=BORDER_SUBTLE, tickfont=dict(color=TEXT_MUTED)),
     )
     return fig
 
@@ -655,7 +916,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         x1, y1 = pos[dst]
         lift_val = float(r["Lift"])
         width = min(max(1.4, lift_val * 0.42), 5.0)
-        edge_color = "rgba(5, 150, 105, 0.55)" if lift_val >= 3.0 else "rgba(109, 40, 217, 0.34)"
+        edge_color = "rgba(112, 134, 106, 0.60)" if lift_val >= 3.0 else "rgba(104, 118, 83, 0.38)"
         fig.add_trace(
             go.Scatter(
                 x=[x0, x1, None],
@@ -672,7 +933,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     node_y = [pos[n][1] for n in nodes]
     node_sizes = [18 + degree[n] * 4 for n in nodes]
     max_deg = max(degree.values()) if degree else 1
-    node_colors = [SAGE_EMERALD if degree[n] >= max_deg * 0.65 else PLUM_PRIMARY for n in nodes]
+    node_colors = [MUTED_GREEN if degree[n] >= max_deg * 0.65 else OLIVE_PRIMARY for n in nodes]
     short_labels = [n if len(n) <= 20 else f"{n[:18]}.." for n in nodes]
     hover_texts = [f"<b>{n}</b><br>Terhubung ke {degree[n]} aturan utama" for n in nodes]
 
@@ -689,7 +950,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
             marker=dict(
                 size=node_sizes,
                 color=node_colors,
-                line=dict(width=2, color="#FFFFFF"),
+                line=dict(width=2, color=SURFACE_CARD),
             ),
             showlegend=False,
         )
@@ -748,7 +1009,7 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
                 price_html = (
                     f"<div class='bundle-price-row'>"
                     f"<span><b>Saran Paket:</b> {bundle_txt}</span>"
-                    f"<span style='color:#059669; font-weight:700;'>{uplift_txt}</span>"
+                    f"<span style='color:#687653; font-weight:700;'>{uplift_txt}</span>"
                     f"</div>"
                 )
 
@@ -1044,7 +1305,7 @@ def main() -> None:
         else:
             st.markdown("### 📦 SmartBundle")
 
-        st.markdown("#### 1. Sumber Data Transaksi")
+        st.markdown("#### Sumber Data")
         source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
         if LOCAL_SAMPLE_XLSX.exists():
             source_options.append("Dataset Lokal (dataset.xlsx)")
@@ -1095,7 +1356,7 @@ def main() -> None:
             st.stop()
 
         st.divider()
-        st.markdown("#### 2. Pemetaan Kolom")
+        st.markdown("#### Pemetaan Kolom")
         cols = list(raw_df.columns)
         guessed = guess_column_mapping(raw_df)
         optional_cols = [NONE_OPTION] + cols
@@ -1131,7 +1392,7 @@ def main() -> None:
             remove_non_positive = st.checkbox("Hapus Quantity / Harga <= 0", value=True)
 
         st.divider()
-        st.markdown("#### 3. Parameter FP-Growth")
+        st.markdown("#### Parameter Analisis")
         p1, p2, p3 = st.columns(3)
         if p1.button("Longgar", width="stretch", help="Support 0.010, Conf 0.20, Lift 1.05"):
             st.session_state["min_support_val"] = 0.010
@@ -1216,7 +1477,7 @@ def main() -> None:
     # Sidebar Section 4 & 5: Business Filters & Chatbot Settings
     with st.sidebar:
         st.divider()
-        st.markdown("#### 4. Filter Bisnis & Kualitas")
+        st.markdown("#### Filter Hasil")
         dedup_pairs = st.checkbox(
             "1 arah terbaik per pasangan",
             value=True,
@@ -1236,7 +1497,7 @@ def main() -> None:
         )
 
         st.divider()
-        with st.expander("5. Pengaturan AI Chatbot (Opsional)", expanded=False):
+        with st.expander("Pengaturan AI Chatbot (Opsional)", expanded=False):
             user_gemini_key = st.text_input(
                 "Google Gemini API Key",
                 type="password",
@@ -1459,7 +1720,7 @@ def main() -> None:
                     x="Ukuran Keranjang",
                     y="Jumlah Transaksi",
                     text="Jumlah Transaksi",
-                    color_discrete_sequence=[PLUM_PRIMARY],
+                    color_discrete_sequence=[OLIVE_PRIMARY],
                     title="Distribusi Ukuran Keranjang (Basket Size)",
                 )
                 fig_size.update_traces(textposition="outside", marker_line_width=0)
@@ -1490,7 +1751,7 @@ def main() -> None:
                 daily_trend,
                 x="Tanggal",
                 y="Transaksi",
-                color_discrete_sequence=[VIOLET_SOFT],
+                color_discrete_sequence=[OCHRE_ACCENT],
                 title="Tren Jumlah Transaksi Harian",
             )
             _apply_chart_theme(fig_trend, height=300)
