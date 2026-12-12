@@ -42,10 +42,10 @@ ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
 # Soft rose surfaces with berry and plum accents.
-BG_CANVAS = "#F2E7EB"
-SURFACE_CARD = "#F8EFF2"
-SURFACE_PLOT = "#F5E9ED"
-BORDER_SUBTLE = "#DFC7D0"
+BG_CANVAS = "#E8CDD6"
+SURFACE_CARD = "#F0E0E7"
+SURFACE_PLOT = "#EEDCE3"
+BORDER_SUBTLE = "#D6B6C1"
 TEXT_PRIMARY = "#40313A"
 TEXT_MUTED = "#796771"
 ROSE_PRIMARY = "#A44D6B"
@@ -459,7 +459,7 @@ def inject_custom_styles() -> None:
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
         .stApp {
-            background: #F2E7EB;
+            background: #E8CDD6;
             color: #40313A;
         }
         .main .block-container {
@@ -486,7 +486,7 @@ def inject_custom_styles() -> None:
         }
         .sb-nav-divider {
             height: 1px;
-            background: #DFC7D0;
+            background: #D6B6C1;
             margin: 0.25rem 0 1.1rem;
         }
         div[data-testid="stPopover"] {
@@ -508,7 +508,7 @@ def inject_custom_styles() -> None:
             font-weight: 600 !important;
         }
         div[data-testid="stPopover"] > button:hover {
-            background: #EAD9E0 !important;
+            background: #E1C8D2 !important;
         }
         .sb-header {
             background: linear-gradient(112deg, #674257 0%, #89506A 58%, #A95773 100%);
@@ -534,7 +534,7 @@ def inject_custom_styles() -> None:
             background: rgba(255, 255, 255, 0.35);
         }
         .sb-header-logo {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(241, 222, 230, 0.95);
             padding: 0.2rem;
             border-radius: 4px;
         }
@@ -557,7 +557,7 @@ def inject_custom_styles() -> None:
         div[data-testid="stMetric"] {
             background: transparent;
             border: 0;
-            border-left: 1px solid #DFC7D0;
+            border-left: 1px solid #D6B6C1;
             border-radius: 0;
             padding: 0.65rem 0.8rem;
             box-shadow: none;
@@ -581,7 +581,7 @@ def inject_custom_styles() -> None:
             color: #A44D6B;
         }
         .insight-bar {
-            background: #EAD9E0;
+            background: #E0C6D0;
             border: 0;
             border-left: 2px solid #E8B89A;
             border-radius: 0;
@@ -597,7 +597,7 @@ def inject_custom_styles() -> None:
         }
         div[data-testid="stTabs"] [role="tablist"] {
             gap: 0.4rem;
-            border-bottom: 1px solid #DFC7D0;
+            border-bottom: 1px solid #D6B6C1;
         }
         div[data-testid="stTabs"] button[role="tab"] {
             color: #796771;
@@ -605,7 +605,7 @@ def inject_custom_styles() -> None:
         }
         div[data-testid="stTabs"] button[role="tab"]:hover {
             color: #674257;
-            background: #EAD9E0;
+            background: #E1C8D2;
         }
         div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
             color: #A44D6B;
@@ -615,7 +615,7 @@ def inject_custom_styles() -> None:
         .bundle-card {
             background: transparent;
             border: 0;
-            border-top: 1px solid #DFC7D0;
+            border-top: 1px solid #D6B6C1;
             border-radius: 0;
             box-shadow: none;
             padding: 0.85rem 0.4rem;
@@ -626,7 +626,7 @@ def inject_custom_styles() -> None:
         .tag-flagship,
         .lift-badge,
         .bubble-mode-pill {
-            background: #EAD9E0;
+            background: #E1C8D2;
             color: #674257;
             border: 0;
             border-radius: 3px;
@@ -639,7 +639,7 @@ def inject_custom_styles() -> None:
         }
         .item-anchor,
         .bundle-price-row {
-            background: #F0E2E7;
+            background: #EAD5DE;
             border: 0;
             border-radius: 2px;
             color: #674257;
@@ -648,7 +648,7 @@ def inject_custom_styles() -> None:
             border-left: 2px solid #A44D6B;
         }
         .item-target {
-            background: #F3E2E7;
+            background: #EAD2DC;
             border: 0;
             border-left: 2px solid #D7839C;
             border-radius: 2px;
@@ -667,7 +667,7 @@ def inject_custom_styles() -> None:
             background: #D7839C;
         }
         .guide-card {
-            background: #F0E2E7;
+            background: #EAD5DE;
             border: 0;
             border-left: 2px solid #E8B89A;
             border-radius: 0;
@@ -685,12 +685,12 @@ def inject_custom_styles() -> None:
             box-shadow: none !important;
         }
         div[data-testid="stPopover"] > button:hover {
-            background: #EAD9E0 !important;
+            background: #E1C8D2 !important;
         }
         div[data-testid="stPopoverBody"] {
-            border-color: #DFC7D0 !important;
+            border-color: #D6B6C1 !important;
             border-radius: 4px !important;
-            background: #F8EFF2 !important;
+            background: #F0E0E7 !important;
             box-shadow: none !important;
         }
         .stButton > button,
@@ -712,7 +712,7 @@ def inject_custom_styles() -> None:
         }
         div[data-testid="stDataFrame"],
         div[data-testid="stTable"] {
-            border: 1px solid #DFC7D0;
+            border: 1px solid #D6B6C1;
             border-radius: 2px;
             overflow: hidden;
         }
