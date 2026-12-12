@@ -38,7 +38,6 @@ from sample_data import generate_sample_ecommerce_data
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
-LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
@@ -66,7 +65,7 @@ st.set_page_config(
     page_title="SmartBundle | E-commerce Analytics & Bundling FP-Growth",
     page_icon=_page_icon,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 
@@ -468,36 +467,49 @@ def inject_custom_styles() -> None:
             padding-top: 1.5rem;
             padding-bottom: 3rem;
         }
-        section[data-testid="stSidebar"] {
-            background: #E7EFF3;
-            border-right: 1px solid #D3E1E6;
+        section[data-testid="stSidebar"],
+        [data-testid="stSidebarCollapsedControl"] {
+            display: none !important;
         }
-        section[data-testid="stSidebar"] .block-container {
-            padding: 1.25rem 1rem 2rem;
-        }
-        section[data-testid="stSidebar"] h3,
-        section[data-testid="stSidebar"] h4 {
+        .sb-navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
             color: #244A63;
-            font-size: 0.92rem;
+            font-size: 1rem;
             font-weight: 700;
-            letter-spacing: 0;
-            margin: 0.45rem 0 0.6rem;
+            white-space: nowrap;
         }
-        section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-        section[data-testid="stSidebar"] label {
-            color: #4F6873;
+        .sb-navbar-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
         }
-        .sb-sidebar-brand {
-            padding: 0.25rem 0.25rem 0.85rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid #D3E1E6;
+        .sb-nav-divider {
+            height: 1px;
+            background: #D3E1E6;
+            margin: 0.25rem 0 1.1rem;
         }
-        .sb-sidebar-brand img {
-            max-width: 145px;
+        div[data-testid="stPopover"] {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            z-index: 20;
+            width: auto !important;
         }
-        .sb-sidebar-caption {
-            color: #607781;
-            letter-spacing: 0;
+        div[data-testid="stPopover"] > button {
+            width: 100%;
+            border: 0 !important;
+            border-radius: 4px !important;
+            padding: 0.55rem 0.65rem !important;
+            background: transparent !important;
+            color: #244A63 !important;
+            box-shadow: none !important;
+            font-size: 0.86rem !important;
+            font-weight: 600 !important;
+        }
+        div[data-testid="stPopover"] > button:hover {
+            background: #E2EEF2 !important;
         }
         .sb-header {
             background: linear-gradient(112deg, #25546D 0%, #267F96 58%, #41ACB7 100%);
@@ -667,13 +679,14 @@ def inject_custom_styles() -> None:
             color: #244A63;
         }
         div[data-testid="stPopover"] > button {
-            background: #267B9B !important;
+            background: transparent !important;
+            color: #244A63 !important;
             border: 0 !important;
             border-radius: 4px !important;
             box-shadow: none !important;
         }
         div[data-testid="stPopover"] > button:hover {
-            background: #205F78 !important;
+            background: #E2EEF2 !important;
         }
         div[data-testid="stPopoverBody"] {
             border-color: #D3E1E6 !important;
@@ -1194,9 +1207,8 @@ def render_chatbot_bubble(
     min_lift: float,
     use_idr: bool,
     avg_order_value: float,
-    api_key: str,
 ) -> None:
-    """Render a floating Nav Bubble chatbot popover accessible from every tab."""
+    """Render the assistant popover in the top navigation."""
     st.session_state.setdefault(
         "smartbundle_chat_history",
         [
@@ -1210,12 +1222,22 @@ def render_chatbot_bubble(
         ],
     )
 
-    with st.popover("💬 Tanya AI SmartBundle"):
+    with st.popover("Asisten", use_container_width=True):
         st.markdown("**Asisten Analitik SmartBundle**")
+        user_gemini_key = st.text_input(
+            "Google Gemini API Key (Opsional)",
+            type="password",
+            placeholder="Kosongkan untuk Analis Lokal",
+            help="Isi jika ingin menggunakan Gemini AI.",
+            key="gemini_api_key",
+        )
+        secrets_obj = st.secrets if hasattr(st, "secrets") else None
+        api_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
+        st.caption("Gemini AI aktif." if api_key else "Mode Analis Lokal aktif.")
         mode_badge = (
-            "✨ Gemini AI (gemini-2.5-flash)"
+            "Gemini AI (gemini-2.5-flash)"
             if api_key
-            else "🧠 Analis Lokal Aktif (Tanpa API Key)"
+            else "Analis Lokal Aktif"
         )
         st.markdown(f"<span class='bubble-mode-pill'>{html.escape(mode_badge)}</span>", unsafe_allow_html=True)
 
@@ -1294,158 +1316,183 @@ def _init_threshold_state() -> None:
 def main() -> None:
     inject_custom_styles()
     _init_threshold_state()
-    logo_b64 = _load_logo_base64(str(LOGO_PATH))
+    icon_b64 = _load_logo_base64(str(ICON_PATH))
 
     # ------------------------------------------------------------------
-    # Sidebar: Brand Logo, Data Source, Column Mapping, Presets & Filters
+    # Top navigation: Data, Mapping, Analysis, Filters and Assistant
     # ------------------------------------------------------------------
-    with st.sidebar:
-        if logo_b64:
+    nav_columns = st.columns([1.25, 0.9, 0.9, 1, 0.8, 0.9], gap="small", vertical_alignment="center")
+    brand_nav, data_nav, mapping_nav, analysis_nav, filters_nav, assistant_nav = nav_columns
+
+    with brand_nav:
+        if icon_b64:
             st.markdown(
                 f"""
-                <div class="sb-sidebar-brand">
-                    <img src="data:image/png;base64,{logo_b64}" alt="SmartBundle Logo"/>
-                    <p class="sb-sidebar-caption">FP-Growth Bundling &amp; AOV Analytics</p>
+                <div class="sb-navbar-brand">
+                    <img src="data:image/png;base64,{icon_b64}" alt="SmartBundle"/>
+                    <span>SmartBundle</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
         else:
-            st.markdown("### 📦 SmartBundle")
+            st.markdown("### SmartBundle")
 
-        st.markdown("#### Sumber Data")
-        source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
-        if LOCAL_SAMPLE_XLSX.exists():
-            source_options.append("Dataset Lokal (dataset.xlsx)")
+    with data_nav:
+        with st.popover("Data", use_container_width=True):
+            st.markdown("#### Sumber Data")
+            source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
+            if LOCAL_SAMPLE_XLSX.exists():
+                source_options.append("Dataset Lokal (dataset.xlsx)")
 
-        data_source = st.radio(
-            "Pilih sumber data",
-            options=source_options,
-            index=0,
-            label_visibility="collapsed",
-        )
-
-        st.download_button(
-            label="📥 Unduh Template CSV",
-            data=generate_csv_template_bytes(),
-            file_name="template_transaksi_smartbundle.csv",
-            mime="text/csv",
-            width="stretch",
-            help="Acuan format kolom jika ingin mengunggah data transaksi toko Anda sendiri.",
-        )
-
-        raw_df: pd.DataFrame | None = None
-        source_label = "Dataset Sampel"
-
-        if data_source == "Dataset Sampel (Default)":
-            raw_df = get_sample_dataframe()
-        elif data_source == "Dataset Lokal (dataset.xlsx)":
-            raw_df = get_local_excel_dataframe(str(LOCAL_SAMPLE_XLSX))
-            source_label = "dataset.xlsx"
-        else:
-            uploaded_file = st.file_uploader(
-                "Unggah data transaksi (.csv / .xlsx)",
-                type=["csv", "xlsx", "xls"],
-                help="Minimal memiliki kolom ID Transaksi (InvoiceNo) dan Nama Produk.",
+            data_source = st.radio(
+                "Pilih sumber data",
+                options=source_options,
+                index=0,
+                label_visibility="collapsed",
+                key="data_source",
             )
-            if uploaded_file is not None:
-                try:
-                    raw_df = load_uploaded_file(uploaded_file)
-                    source_label = uploaded_file.name
-                except Exception as exc:  # noqa: BLE001
-                    st.error(f"Gagal memuat file: {exc}")
-                    st.stop()
+
+            st.download_button(
+                label="📥 Unduh Template CSV",
+                data=generate_csv_template_bytes(),
+                file_name="template_transaksi_smartbundle.csv",
+                mime="text/csv",
+                width="stretch",
+                help="Acuan format kolom jika ingin mengunggah data transaksi toko Anda sendiri.",
+                key="download_template_csv",
+            )
+
+            raw_df: pd.DataFrame | None = None
+            source_label = "Dataset Sampel"
+
+            if data_source == "Dataset Sampel (Default)":
+                raw_df = get_sample_dataframe()
+            elif data_source == "Dataset Lokal (dataset.xlsx)":
+                raw_df = get_local_excel_dataframe(str(LOCAL_SAMPLE_XLSX))
+                source_label = "dataset.xlsx"
             else:
-                st.info("Unggah file CSV/Excel atau pilih Dataset Sampel.")
+                uploaded_file = st.file_uploader(
+                    "Unggah data transaksi (.csv / .xlsx)",
+                    type=["csv", "xlsx", "xls"],
+                    help="Minimal memiliki kolom ID Transaksi (InvoiceNo) dan Nama Produk.",
+                    key="uploaded_transactions",
+                )
+                if uploaded_file is not None:
+                    try:
+                        raw_df = load_uploaded_file(uploaded_file)
+                        source_label = uploaded_file.name
+                    except Exception as exc:  # noqa: BLE001
+                        st.error(f"Gagal memuat file: {exc}")
+                        st.stop()
+                else:
+                    st.info("Unggah file CSV/Excel atau pilih Dataset Sampel.")
+                    st.stop()
+
+            if raw_df is None or raw_df.empty:
+                st.warning("Dataset kosong atau tidak memiliki baris data.")
                 st.stop()
 
-        if raw_df is None or raw_df.empty:
-            st.warning("Dataset kosong atau tidak memiliki baris data.")
-            st.stop()
+    cols = list(raw_df.columns)
+    guessed = guess_column_mapping(raw_df)
+    optional_cols = [NONE_OPTION] + cols
 
-        st.divider()
-        st.markdown("#### Pemetaan Kolom")
-        cols = list(raw_df.columns)
-        guessed = guess_column_mapping(raw_df)
-        optional_cols = [NONE_OPTION] + cols
+    with mapping_nav:
+        with st.popover("Pemetaan", use_container_width=True):
+            st.markdown("#### Pemetaan Kolom")
+            invoice_col = st.selectbox(
+                "Kolom InvoiceNo (ID Keranjang) *",
+                options=cols,
+                index=cols.index(guessed["invoice"]) if guessed["invoice"] in cols else 0,
+                key="invoice_column",
+            )
+            product_col = st.selectbox(
+                "Kolom Produk / Description *",
+                options=cols,
+                index=cols.index(guessed["product"]) if guessed["product"] in cols else min(1, len(cols) - 1),
+                key="product_column",
+            )
+            quantity_col = st.selectbox(
+                "Kolom Quantity (Opsional)",
+                options=optional_cols,
+                index=optional_cols.index(guessed["quantity"]) if guessed["quantity"] in optional_cols else 0,
+                key="quantity_column",
+            )
+            price_col = st.selectbox(
+                "Kolom UnitPrice / Harga (Opsional)",
+                options=optional_cols,
+                index=optional_cols.index(guessed["unit_price"]) if guessed["unit_price"] in optional_cols else 0,
+                key="price_column",
+            )
+            date_col = st.selectbox(
+                "Kolom InvoiceDate / Tanggal (Opsional)",
+                options=optional_cols,
+                index=optional_cols.index(guessed["invoice_date"]) if guessed["invoice_date"] in optional_cols else 0,
+                key="date_column",
+            )
 
-        invoice_col = st.selectbox(
-            "Kolom InvoiceNo (ID Keranjang) *",
-            options=cols,
-            index=cols.index(guessed["invoice"]) if guessed["invoice"] in cols else 0,
-        )
-        product_col = st.selectbox(
-            "Kolom Produk / Description *",
-            options=cols,
-            index=cols.index(guessed["product"]) if guessed["product"] in cols else min(1, len(cols) - 1),
-        )
-        quantity_col = st.selectbox(
-            "Kolom Quantity (Opsional)",
-            options=optional_cols,
-            index=optional_cols.index(guessed["quantity"]) if guessed["quantity"] in optional_cols else 0,
-        )
-        price_col = st.selectbox(
-            "Kolom UnitPrice / Harga (Opsional)",
-            options=optional_cols,
-            index=optional_cols.index(guessed["unit_price"]) if guessed["unit_price"] in optional_cols else 0,
-        )
-        date_col = st.selectbox(
-            "Kolom InvoiceDate / Tanggal (Opsional)",
-            options=optional_cols,
-            index=optional_cols.index(guessed["invoice_date"]) if guessed["invoice_date"] in optional_cols else 0,
-        )
+            with st.expander("Opsi Pembersihan Data", expanded=False):
+                remove_cancelled = st.checkbox(
+                    "Hapus invoice dibatalkan (awalan 'C')",
+                    value=True,
+                    key="remove_cancelled",
+                )
+                remove_non_positive = st.checkbox(
+                    "Hapus Quantity / Harga <= 0",
+                    value=True,
+                    key="remove_non_positive",
+                )
 
-        with st.expander("Opsi Pembersihan Data", expanded=False):
-            remove_cancelled = st.checkbox("Hapus invoice dibatalkan (awalan 'C')", value=True)
-            remove_non_positive = st.checkbox("Hapus Quantity / Harga <= 0", value=True)
+    with analysis_nav:
+        with st.popover("Analisis", use_container_width=True):
+            st.markdown("#### Parameter FP-Growth")
+            p1, p2, p3 = st.columns(3)
+            if p1.button("Longgar", width="stretch", help="Support 0.010, Conf 0.20, Lift 1.05"):
+                st.session_state["min_support_val"] = 0.010
+                st.session_state["min_confidence_val"] = 0.20
+                st.session_state["min_lift_val"] = 1.05
+            if p2.button("Seimbang", width="stretch", help="Support 0.020, Conf 0.30, Lift 1.20"):
+                st.session_state["min_support_val"] = 0.020
+                st.session_state["min_confidence_val"] = 0.30
+                st.session_state["min_lift_val"] = 1.20
+            if p3.button("Ketat", width="stretch", help="Support 0.040, Conf 0.50, Lift 1.80"):
+                st.session_state["min_support_val"] = 0.040
+                st.session_state["min_confidence_val"] = 0.50
+                st.session_state["min_lift_val"] = 1.80
 
-        st.divider()
-        st.markdown("#### Parameter Analisis")
-        p1, p2, p3 = st.columns(3)
-        if p1.button("Longgar", width="stretch", help="Support 0.010, Conf 0.20, Lift 1.05"):
-            st.session_state["min_support_val"] = 0.010
-            st.session_state["min_confidence_val"] = 0.20
-            st.session_state["min_lift_val"] = 1.05
-        if p2.button("Seimbang", width="stretch", help="Support 0.020, Conf 0.30, Lift 1.20"):
-            st.session_state["min_support_val"] = 0.020
-            st.session_state["min_confidence_val"] = 0.30
-            st.session_state["min_lift_val"] = 1.20
-        if p3.button("Ketat", width="stretch", help="Support 0.040, Conf 0.50, Lift 1.80"):
-            st.session_state["min_support_val"] = 0.040
-            st.session_state["min_confidence_val"] = 0.50
-            st.session_state["min_lift_val"] = 1.80
+            min_support = st.slider(
+                "Minimum Support",
+                min_value=0.005,
+                max_value=0.200,
+                step=0.005,
+                format="%.3f",
+                key="min_support_val",
+            )
+            min_confidence = st.slider(
+                "Minimum Confidence",
+                min_value=0.10,
+                max_value=0.90,
+                step=0.05,
+                format="%.2f",
+                key="min_confidence_val",
+            )
+            min_lift = st.slider(
+                "Minimum Lift",
+                min_value=1.00,
+                max_value=5.00,
+                step=0.10,
+                format="%.2f",
+                key="min_lift_val",
+            )
+            max_len = st.slider(
+                "Maksimum Item per Paket",
+                min_value=2,
+                max_value=4,
+                step=1,
+                key="max_len_val",
+            )
 
-        min_support = st.slider(
-            "Minimum Support",
-            min_value=0.005,
-            max_value=0.200,
-            step=0.005,
-            format="%.3f",
-            key="min_support_val",
-        )
-        min_confidence = st.slider(
-            "Minimum Confidence",
-            min_value=0.10,
-            max_value=0.90,
-            step=0.05,
-            format="%.2f",
-            key="min_confidence_val",
-        )
-        min_lift = st.slider(
-            "Minimum Lift",
-            min_value=1.00,
-            max_value=5.00,
-            step=0.10,
-            format="%.2f",
-            key="min_lift_val",
-        )
-        max_len = st.slider(
-            "Maksimum Item per Paket",
-            min_value=2,
-            max_value=4,
-            step=1,
-            key="max_len_val",
-        )
+    st.markdown("<div class='sb-nav-divider'></div>", unsafe_allow_html=True)
 
     # ------------------------------------------------------------------
     # Preprocessing & FP-Growth Execution
@@ -1468,7 +1515,7 @@ def main() -> None:
     if clean_df.empty or basket_df.empty:
         st.warning(
             "Tidak ada transaksi valid tersisa setelah pembersihan data. "
-            "Periksa pemetaan kolom atau matikan opsi pembersihan data di sidebar."
+            "Periksa pemetaan kolom atau matikan opsi pembersihan data pada menu Pemetaan."
         )
         st.stop()
 
@@ -1482,39 +1529,30 @@ def main() -> None:
             max_len=max_len,
         )
 
-    # Sidebar Section 4 & 5: Business Filters & Chatbot Settings
-    with st.sidebar:
-        st.divider()
-        st.markdown("#### Filter Hasil")
-        dedup_pairs = st.checkbox(
-            "1 arah terbaik per pasangan",
-            value=True,
-            help="Menghindari aturan bolak-balik (A->B dan B->A).",
-        )
-        available_products = sorted(str(p) for p in clean_df["Product"].dropna().unique())
-        selected_products = st.multiselect(
-            "Fokus Produk Tertentu",
-            options=available_products,
-            default=[],
-            placeholder="Semua produk...",
-        )
-        bundle_goal = st.radio(
-            "Tujuan Strategi Bundling",
-            options=[GOAL_ALL, GOAL_FLAGSHIP, GOAL_COMPANION],
-            index=0,
-        )
-
-        st.divider()
-        with st.expander("Pengaturan AI Chatbot (Opsional)", expanded=False):
-            user_gemini_key = st.text_input(
-                "Google Gemini API Key",
-                type="password",
-                placeholder="AIza... (opsional)",
-                help="Kosongkan untuk Analis Lokal gratis, atau isi Gemini API Key.",
+    # Fill the filters and assistant slots after analysis data is available.
+    with filters_nav:
+        with st.popover("Filter", use_container_width=True):
+            st.markdown("#### Filter Hasil")
+            dedup_pairs = st.checkbox(
+                "1 arah terbaik per pasangan",
+                value=True,
+                help="Menghindari aturan bolak-balik (A->B dan B->A).",
+                key="deduplicate_pairs",
             )
-            secrets_obj = st.secrets if hasattr(st, "secrets") else None
-            resolved_gemini_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
-            st.caption("Gemini API aktif." if resolved_gemini_key else "Mode Analis Lokal aktif.")
+            available_products = sorted(str(p) for p in clean_df["Product"].dropna().unique())
+            selected_products = st.multiselect(
+                "Fokus Produk Tertentu",
+                options=available_products,
+                default=[],
+                placeholder="Semua produk...",
+                key="focused_products",
+            )
+            bundle_goal = st.radio(
+                "Tujuan Strategi Bundling",
+                options=[GOAL_ALL, GOAL_FLAGSHIP, GOAL_COMPANION],
+                index=0,
+                key="bundle_goal",
+            )
 
     # Apply deduplication & business filters
     filtered_rules = deduplicate_symmetric_rules(rules_df) if (dedup_pairs and not rules_df.empty) else rules_df.copy()
@@ -1538,19 +1576,27 @@ def main() -> None:
         use_idr = median_price >= 500
         avg_order_value = float(clean_df.groupby("InvoiceNo")["LineTotal"].sum().mean())
 
+    with assistant_nav:
+        render_chatbot_bubble(
+            source_label=source_label,
+            stats=stats,
+            basket_profile=basket_profile,
+            product_stats=product_stats,
+            rules_df=filtered_rules,
+            min_support=min_support,
+            min_confidence=min_confidence,
+            min_lift=min_lift,
+            use_idr=use_idr,
+            avg_order_value=avg_order_value,
+        )
+
     # ------------------------------------------------------------------
-    # Compact Header (Logo + Title + Status Badges)
+    # Dashboard Hero
     # ------------------------------------------------------------------
-    logo_img_html = (
-        f"<img class='sb-header-logo' src='data:image/png;base64,{logo_b64}' alt='SmartBundle'/><div class='sb-header-divider'></div>"
-        if logo_b64
-        else ""
-    )
     st.markdown(
         f"""
         <div class="sb-header">
             <div class="sb-header-left">
-                {logo_img_html}
                 <div>
                     <h1 class="sb-header-title">Dashboard Strategi Bundling &amp; <span class="sb-header-highlight">Optimasi AOV</span></h1>
                     <p class="sb-header-sub">Analisis pola keranjang belanja berbasis FP-Growth untuk rekomendasi paket produk.</p>
@@ -1647,8 +1693,8 @@ def main() -> None:
             "### Belum Ada Aturan Asosiasi yang Lolos Threshold\n"
             f"Pengaturan saat ini (**Min. Support = {min_support:.3f}**, **Min. Confidence = {min_confidence:.2f}**, "
             f"**Min. Lift = {min_lift:.2f}**) menghasilkan **{len(frequent_itemsets)} frequent itemset**, namun **0 aturan bundling**.\n\n"
-            "**Panduan Penyesuaian Slider di Sidebar:**\n"
-            "- Klik tombol preset **Longgar** di sidebar, atau turunkan **Minimum Support** (mis. ke `0.010` atau `0.005`).\n"
+            "**Panduan Penyesuaian Slider:**\n"
+            "- Buka menu **Analisis** lalu pilih preset **Longgar**, atau turunkan **Minimum Support** (mis. ke `0.010` atau `0.005`).\n"
             "- Turunkan **Minimum Confidence** ke `0.15`–`0.25`.\n"
             "- Dekatkan **Minimum Lift** ke `1.00` agar pasangan dengan asosiasi positif moderat tetap muncul."
         )
@@ -1669,7 +1715,7 @@ def main() -> None:
         if filtered_rules.empty:
             st.info(
                 "Tidak ada aturan yang cocok dengan filter saat ini. "
-                "Pilih **Semua Rekomendasi** atau longgarkan threshold Support/Confidence/Lift di sidebar."
+                "Pilih **Semua Rekomendasi** atau longgarkan threshold Support/Confidence/Lift di menu **Analisis**."
             )
         else:
             st.markdown("<div class='section-heading'>Rekomendasi Paket Bundling Prioritas</div>", unsafe_allow_html=True)
@@ -1846,22 +1892,6 @@ def main() -> None:
 
         st.divider()
         render_dm2_metric_guide()
-
-    # Floating Nav Bubble Chatbot
-    render_chatbot_bubble(
-        source_label=source_label,
-        stats=stats,
-        basket_profile=basket_profile,
-        product_stats=product_stats,
-        rules_df=filtered_rules,
-        min_support=min_support,
-        min_confidence=min_confidence,
-        min_lift=min_lift,
-        use_idr=use_idr,
-        avg_order_value=avg_order_value,
-        api_key=resolved_gemini_key,
-    )
-
 
 if __name__ == "__main__":
     main()
