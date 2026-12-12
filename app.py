@@ -42,22 +42,22 @@ LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Warm, muted surfaces with olive and ochre accents.
-BG_CANVAS = "#F2EEE4"
-SURFACE_CARD = "#F7F3E9"
-SURFACE_PLOT = "#F3EFE5"
-BORDER_SUBTLE = "#D8D0C1"
-TEXT_PRIMARY = "#363B32"
-TEXT_MUTED = "#706F61"
-OLIVE_PRIMARY = "#687653"
-OCHRE_ACCENT = "#A58A54"
-MUTED_GREEN = "#70866A"
+# Soft peach surfaces with a brighter coral accent.
+BG_CANVAS = "#FFF1E8"
+SURFACE_CARD = "#FFF7F1"
+SURFACE_PLOT = "#FFF4EC"
+BORDER_SUBTLE = "#EFD3C2"
+TEXT_PRIMARY = "#4A3933"
+TEXT_MUTED = "#816B60"
+CORAL_PRIMARY = "#DD6A52"
+APRICOT_ACCENT = "#F09A6A"
+MUTED_ROSE = "#C76B61"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
-    (0.0, "#EEE6D3"),
-    (0.38, "#D6C79F"),
-    (0.72, "#A69868"),
-    (1.0, "#687653"),
+    (0.0, "#F9E8DA"),
+    (0.38, "#F8C7A9"),
+    (0.72, "#F29470"),
+    (1.0, "#D7614B"),
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -455,28 +455,28 @@ def inject_custom_styles() -> None:
             border: 1px solid #D8B4FE;
             margin-bottom: 0.45rem;
         }
-        /* Warm, flat refresh */
+        /* Light sky-blue refresh */
         html, body, [class*="css"] {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
         .stApp {
-            background: #F2EEE4;
-            color: #363B32;
+            background: #FFF1E8;
+            color: #4A3933;
         }
         .main .block-container {
             padding-top: 1.5rem;
             padding-bottom: 3rem;
         }
         section[data-testid="stSidebar"] {
-            background: #E8E2D6;
-            border-right: 1px solid #D8D0C1;
+            background: #FBE4D7;
+            border-right: 1px solid #EFD3C2;
         }
         section[data-testid="stSidebar"] .block-container {
             padding: 1.25rem 1rem 2rem;
         }
         section[data-testid="stSidebar"] h3,
         section[data-testid="stSidebar"] h4 {
-            color: #363B32;
+            color: #4A3933;
             font-size: 0.92rem;
             font-weight: 700;
             letter-spacing: 0;
@@ -484,40 +484,40 @@ def inject_custom_styles() -> None:
         }
         section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
         section[data-testid="stSidebar"] label {
-            color: #56584D;
+            color: #705B52;
         }
         .sb-sidebar-brand {
             padding: 0.25rem 0.25rem 0.85rem;
             margin-bottom: 1rem;
-            border-bottom: 1px solid #D0C8B9;
+            border-bottom: 1px solid #EFD3C2;
         }
         .sb-sidebar-brand img {
             max-width: 145px;
         }
         .sb-sidebar-caption {
-            color: #706F61;
+            color: #816B60;
             letter-spacing: 0;
         }
         .sb-header {
             background: transparent;
             border: 0;
-            border-bottom: 1px solid #D8D0C1;
+            border-bottom: 1px solid #EFD3C2;
             border-radius: 0;
             padding: 0.45rem 0 1.15rem;
             margin-bottom: 1.15rem;
             box-shadow: none;
         }
         .sb-header-title {
-            color: #363B32;
+            color: #4A3933;
             font-size: clamp(1.35rem, 2.2vw, 1.8rem);
             letter-spacing: -0.025em;
             line-height: 1.2;
         }
         .sb-header-sub {
-            color: #706F61;
+            color: #816B60;
         }
         .sb-header-divider {
-            background: #D8D0C1;
+            background: #EFD3C2;
         }
         .badge-emerald,
         .badge-plum {
@@ -526,31 +526,31 @@ def inject_custom_styles() -> None:
             font-weight: 500;
         }
         .badge-emerald {
-            color: #536247;
-            background: #E5E3D5;
+            color: #4F785B;
+            background: #E5F0E2;
             border: 0;
         }
         .badge-plum {
-            color: #66583D;
-            background: #EBE2CD;
+            color: #B95240;
+            background: #F9DDD0;
             border: 0;
         }
         div[data-testid="stMetric"] {
             background: transparent;
             border: 0;
-            border-left: 1px solid #D8D0C1;
+            border-left: 1px solid #EFD3C2;
             border-radius: 0;
             padding: 0.65rem 0.8rem;
             box-shadow: none;
         }
         div[data-testid="stMetricLabel"] {
-            color: #706F61;
+            color: #816B60;
             font-size: clamp(0.65rem, 0.75vw, 0.75rem);
             white-space: normal;
             line-height: 1.25;
         }
         div[data-testid="stMetricValue"] {
-            color: #363B32;
+            color: #4A3933;
             font-size: clamp(0.85rem, 1.25vw, 1.2rem);
         }
         div[data-testid="stMetricValue"] > div {
@@ -559,118 +559,118 @@ def inject_custom_styles() -> None:
             text-overflow: clip;
         }
         div[data-testid="stMetricDelta"] {
-            color: #687653;
+            color: #C75D47;
         }
         .insight-bar {
-            background: #E8E2D6;
+            background: #FBE3D6;
             border: 0;
-            border-left: 2px solid #A58A54;
+            border-left: 2px solid #DD6A52;
             border-radius: 0;
-            color: #4F5147;
+            color: #684D43;
             box-shadow: none;
         }
         .insight-tag {
             background: transparent;
-            color: #687653;
+            color: #C75D47;
             border: 0;
             border-radius: 0;
             padding-left: 0;
         }
         div[data-testid="stTabs"] [role="tablist"] {
             gap: 0.4rem;
-            border-bottom: 1px solid #D8D0C1;
+            border-bottom: 1px solid #EFD3C2;
         }
         div[data-testid="stTabs"] button[role="tab"] {
-            color: #706F61;
+            color: #816B60;
             border-radius: 0;
         }
         div[data-testid="stTabs"] button[role="tab"]:hover {
-            color: #363B32;
-            background: #E8E2D6;
+            color: #4A3933;
+            background: #FBE3D6;
         }
         div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-            color: #687653;
+            color: #C75D47;
             background: transparent;
-            border-bottom-color: #687653;
+            border-bottom-color: #DD6A52;
         }
         .bundle-card {
             background: transparent;
             border: 0;
-            border-top: 1px solid #D8D0C1;
+            border-top: 1px solid #EFD3C2;
             border-radius: 0;
             box-shadow: none;
             padding: 0.85rem 0.4rem;
         }
         .bundle-card.companion {
-            border-top-color: #AEB09A;
+            border-top-color: #F1B49A;
         }
         .tag-flagship,
         .lift-badge,
         .bubble-mode-pill {
-            background: #E7E1D2;
-            color: #5D694C;
+            background: #F9DDD0;
+            color: #B95240;
             border: 0;
             border-radius: 3px;
         }
         .tag-companion {
-            background: #E5E5D8;
-            color: #59674D;
+            background: #F7E5D6;
+            color: #9A674A;
             border: 0;
             border-radius: 3px;
         }
         .item-anchor,
         .bundle-price-row {
-            background: #EAE5DA;
+            background: #FBE9DE;
             border: 0;
             border-radius: 2px;
-            color: #363B32;
+            color: #4A3933;
         }
         .item-anchor {
-            border-left: 2px solid #687653;
+            border-left: 2px solid #DD6A52;
         }
         .item-target {
-            background: #E7E7DA;
+            background: #F7E5D6;
             border: 0;
-            border-left: 2px solid #829071;
+            border-left: 2px solid #F09A6A;
             border-radius: 2px;
-            color: #4F5D46;
+            color: #795840;
         }
         .conf-label,
         .bundle-action,
         .section-caption,
         .guide-desc {
-            color: #706F61;
+            color: #816B60;
         }
         .conf-track {
-            background: #DED8C9;
+            background: #F0D8C8;
         }
         .conf-fill {
-            background: #87916A;
+            background: #F09A6A;
         }
         .guide-card {
-            background: #E8E2D6;
+            background: #FBE4D7;
             border: 0;
-            border-left: 2px solid #A58A54;
+            border-left: 2px solid #F09A6A;
             border-radius: 0;
             box-shadow: none;
         }
         .guide-title,
         .section-heading {
-            color: #363B32;
+            color: #4A3933;
         }
         div[data-testid="stPopover"] > button {
-            background: #687653 !important;
+            background: #DD6A52 !important;
             border: 0 !important;
             border-radius: 4px !important;
             box-shadow: none !important;
         }
         div[data-testid="stPopover"] > button:hover {
-            background: #596747 !important;
+            background: #C75D47 !important;
         }
         div[data-testid="stPopoverBody"] {
-            border-color: #D8D0C1 !important;
+            border-color: #EFD3C2 !important;
             border-radius: 4px !important;
-            background: #F7F3E9 !important;
+            background: #FFF7F1 !important;
             box-shadow: none !important;
         }
         .stButton > button,
@@ -682,8 +682,8 @@ def inject_custom_styles() -> None:
         }
         .stButton > button:hover,
         .stDownloadButton > button:hover {
-            border-color: #687653;
-            color: #596747;
+            border-color: #DD6A52;
+            color: #B95240;
         }
         [data-baseweb="select"] > div,
         [data-baseweb="input"] > div,
@@ -692,7 +692,7 @@ def inject_custom_styles() -> None:
         }
         div[data-testid="stDataFrame"],
         div[data-testid="stTable"] {
-            border: 1px solid #D8D0C1;
+            border: 1px solid #EFD3C2;
             border-radius: 2px;
             overflow: hidden;
         }
@@ -916,7 +916,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         x1, y1 = pos[dst]
         lift_val = float(r["Lift"])
         width = min(max(1.4, lift_val * 0.42), 5.0)
-        edge_color = "rgba(112, 134, 106, 0.60)" if lift_val >= 3.0 else "rgba(104, 118, 83, 0.38)"
+        edge_color = "rgba(240, 154, 106, 0.62)" if lift_val >= 3.0 else "rgba(221, 106, 82, 0.42)"
         fig.add_trace(
             go.Scatter(
                 x=[x0, x1, None],
@@ -933,7 +933,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     node_y = [pos[n][1] for n in nodes]
     node_sizes = [18 + degree[n] * 4 for n in nodes]
     max_deg = max(degree.values()) if degree else 1
-    node_colors = [MUTED_GREEN if degree[n] >= max_deg * 0.65 else OLIVE_PRIMARY for n in nodes]
+    node_colors = [MUTED_ROSE if degree[n] >= max_deg * 0.65 else CORAL_PRIMARY for n in nodes]
     short_labels = [n if len(n) <= 20 else f"{n[:18]}.." for n in nodes]
     hover_texts = [f"<b>{n}</b><br>Terhubung ke {degree[n]} aturan utama" for n in nodes]
 
@@ -1009,7 +1009,7 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
                 price_html = (
                     f"<div class='bundle-price-row'>"
                     f"<span><b>Saran Paket:</b> {bundle_txt}</span>"
-                    f"<span style='color:#687653; font-weight:700;'>{uplift_txt}</span>"
+                    f"<span style='color:#C75D47; font-weight:700;'>{uplift_txt}</span>"
                     f"</div>"
                 )
 
@@ -1720,7 +1720,7 @@ def main() -> None:
                     x="Ukuran Keranjang",
                     y="Jumlah Transaksi",
                     text="Jumlah Transaksi",
-                    color_discrete_sequence=[OLIVE_PRIMARY],
+                    color_discrete_sequence=[CORAL_PRIMARY],
                     title="Distribusi Ukuran Keranjang (Basket Size)",
                 )
                 fig_size.update_traces(textposition="outside", marker_line_width=0)
@@ -1751,7 +1751,7 @@ def main() -> None:
                 daily_trend,
                 x="Tanggal",
                 y="Transaksi",
-                color_discrete_sequence=[OCHRE_ACCENT],
+                color_discrete_sequence=[APRICOT_ACCENT],
                 title="Tren Jumlah Transaksi Harian",
             )
             _apply_chart_theme(fig_trend, height=300)
