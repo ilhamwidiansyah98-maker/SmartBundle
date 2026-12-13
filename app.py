@@ -41,23 +41,29 @@ ASSETS_DIR = BASE_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Soft sage surfaces with teal accents.
-BG_CANVAS = "#E7F1EA"
-SURFACE_CARD = "#F0F7F2"
-SURFACE_PLOT = "#E4EFE8"
-BORDER_SUBTLE = "#C5D8CC"
-TEXT_PRIMARY = "#263B34"
-TEXT_MUTED = "#61766D"
-ROSE_PRIMARY = "#16856B"
-BLUSH_ACCENT = "#62B89A"
-PLUM_DARK = "#244F47"
+# Modern Light SaaS Palette (Clean Slate + Deep Navy + Emerald/Teal)
+BG_CANVAS = "#F8FAFC"
+SURFACE_CARD = "#FFFFFF"
+SURFACE_PLOT = "#FAFDFC"
+BORDER_SUBTLE = "#E2E8F0"
+TEXT_PRIMARY = "#0F172A"
+TEXT_MUTED = "#64748B"
+EMERALD_PRIMARY = "#10B981"
+EMERALD_DARK = "#059669"
+TEAL_DEEP = "#0F766E"
+NAVY_PRIMARY = "#0F172A"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
-    (0.0, "#DDEDE3"),
-    (0.38, "#A9D3BB"),
-    (0.72, "#55A985"),
-    (1.0, "#176B58"),
+    (0.0, "#D1FAE5"),
+    (0.38, "#34D399"),
+    (0.72, "#0D9488"),
+    (1.0, "#0F172A"),
 ]
+
+HERO_IMAGE_URL = (
+    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d"
+    "?auto=format&fit=crop&w=1600&q=80"
+)
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
 st.set_page_config(
@@ -77,775 +83,530 @@ def _load_logo_base64(path_str: str) -> str:
 
 
 def inject_custom_styles() -> None:
-    """Apply a calm neutral dashboard style with teal accents."""
+    """Apply modern SaaS light styling: sticky top navbar, hero overlay, glass badges, and FAB chat."""
     st.markdown(
-        """
+        f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-        html, body, [class*="css"] {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-        .stApp {
-            background-color: #F6F3FA;
-            color: #1E1B4B;
-        }
-        .main .block-container {
-            padding-top: 1.25rem;
-            padding-bottom: 3rem;
-            max-width: 1380px;
-        }
-        /* Sidebar — calm soft lilac */
-        section[data-testid="stSidebar"] {
-            background-color: #EFEAF8;
-            border-right: 1px solid #DDD6FE;
-        }
-        section[data-testid="stSidebar"] .block-container {
-            padding-top: 1rem;
-        }
-        .sb-sidebar-brand {
-            padding: 0.2rem 0.25rem 0.85rem 0.25rem;
-            margin-bottom: 0.75rem;
-            border-bottom: 1px solid #D8B4FE;
-            text-align: center;
-        }
-        .sb-sidebar-brand img {
-            max-width: 168px;
-            width: 100%;
-            height: auto;
-            display: block;
-            margin: 0 auto 0.35rem auto;
-        }
-        .sb-sidebar-caption {
-            font-size: 0.74rem;
-            color: #5B4B7A;
-            font-weight: 500;
-            margin: 0;
-        }
-        /* Compact Top Header */
-        .sb-header {
-            background-color: #FDFBFF;
-            border: 1px solid #DDD6FE;
-            border-radius: 12px;
-            padding: 0.9rem 1.25rem;
+        html, body, [class*="css"] {{
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }}
+        .stApp {{
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }}
+        .main .block-container {{
+            padding-top: 0.75rem;
+            padding-bottom: 5rem;
+            max-width: 1400px;
+        }}
+        /* Hide sidebar cleanly since navigation lives in the sticky top navbar */
+        section[data-testid="stSidebar"],
+        [data-testid="stSidebarCollapsedControl"] {{
+            display: none !important;
+        }}
+
+        /* ----------------------------------------------------------
+         * 1. Sticky Top Navigation Bar
+         * ---------------------------------------------------------- */
+        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) {{
+            position: sticky;
+            top: 0.5rem;
+            z-index: 950;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 0.45rem 0.95rem;
             margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            align-items: center;
+        }}
+        .sb-navbar-brand {{
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .sb-header-left {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .sb-header-logo {
-            height: 46px;
-            width: auto;
-            display: block;
-        }
-        .sb-header-divider {
-            width: 1px;
-            height: 36px;
-            background-color: #DDD6FE;
-        }
-        .sb-header-title {
-            font-size: 1.2rem;
+            gap: 0.55rem;
+            white-space: nowrap;
+        }}
+        .sb-navbar-brand img {{
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 8px;
+        }}
+        .sb-brand-name {{
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }}
+        .sb-brand-name span {{
+            color: #059669;
+        }}
+        .sb-version-badge {{
+            font-size: 0.68rem;
             font-weight: 700;
-            color: #1E1B4B;
-            margin: 0 0 0.12rem 0;
-            letter-spacing: -0.015em;
-            line-height: 1.25;
-        }
-        .sb-header-sub {
-            font-size: 0.84rem;
-            color: #5B4B7A;
-            margin: 0;
-            line-height: 1.35;
-        }
-        .sb-header-badges {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .badge-emerald {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.25rem 0.72rem;
+            padding: 0.14rem 0.48rem;
             border-radius: 999px;
             background-color: #ECFDF5;
             color: #059669;
             border: 1px solid #A7F3D0;
-            white-space: nowrap;
-        }
-        .badge-plum {
+        }}
+        /* Ghost / Pill Nav Dropdown Buttons inside Top Navbar */
+        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) div[data-testid="stPopover"] > button {{
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            border-radius: 999px !important;
+            color: #334155 !important;
+            font-weight: 600 !important;
+            font-size: 0.87rem !important;
+            padding: 0.42rem 0.85rem !important;
+            box-shadow: none !important;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) div[data-testid="stPopover"] > button:hover {{
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
+            border-color: #E2E8F0 !important;
+        }}
+        .sb-nav-status {{
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }}
+        .sb-status-pill {{
             display: inline-flex;
             align-items: center;
-            font-size: 0.75rem;
+            gap: 0.4rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            padding: 0.25rem 0.72rem;
+            color: #0F172A;
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
             border-radius: 999px;
-            background-color: #EDE9FE;
-            color: #6D28D9;
-            border: 1px solid #D8B4FE;
+            padding: 0.34rem 0.78rem;
             white-space: nowrap;
-        }
-        /* KPI Metric Cards — crisp, proportional, anti-ellipsis */
-        div[data-testid="stMetric"] {
-            background-color: #FDFBFF;
-            border: 1px solid #DDD6FE;
-            border-top: 3px solid #6D28D9;
-            border-radius: 10px;
-            padding: 0.75rem 0.85rem;
-        }
-        div[data-testid="stMetricLabel"] {
-            font-size: clamp(0.68rem, 0.82vw, 0.74rem);
-            color: #5B4B7A;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        div[data-testid="stMetricValue"] {
-            font-size: clamp(1.02rem, 1.35vw, 1.3rem);
-            color: #1E1B4B;
+        }}
+        .sb-status-dot {{
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #10B981;
+            display: inline-block;
+        }}
+
+        /* ----------------------------------------------------------
+         * 2. Full-Width Hero Header with E-Commerce Image + Dark Overlay
+         * ---------------------------------------------------------- */
+        .sb-hero {{
+            position: relative;
+            border-radius: 18px;
+            padding: 2rem 2.1rem;
+            margin-bottom: 1.25rem;
+            background:
+                linear-gradient(118deg, rgba(15, 23, 42, 0.90) 0%, rgba(6, 78, 59, 0.84) 60%, rgba(15, 118, 110, 0.78) 100%),
+                url("{HERO_IMAGE_URL}") center/cover no-repeat;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+            overflow: hidden;
+            color: #FFFFFF;
+        }}
+        .sb-hero-content {{
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }}
+        .sb-hero-eyebrow {{
+            display: inline-block;
+            font-size: 0.72rem;
             font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #A7F3D0;
+            margin-bottom: 0.5rem;
+        }}
+        h1.sb-hero-title {{
+            font-size: clamp(1.5rem, 2.3vw, 2rem);
+            font-weight: 800;
+            color: #FFFFFF !important;
+            margin: 0 0 0.45rem 0;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }}
+        .sb-hero-highlight {{
+            color: #34D399;
+        }}
+        .sb-hero-sub {{
+            font-size: 0.94rem;
+            color: #E2E8F0;
+            margin: 0;
+            max-width: 660px;
+            line-height: 1.55;
+        }}
+        .sb-hero-glass-group {{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }}
+        .glass-badge {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 999px;
+            padding: 0.34rem 0.9rem;
+            white-space: nowrap;
+        }}
+        .glass-dot {{
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #34D399;
+            box-shadow: 0 0 8px #34D399;
+        }}
+
+        /* ----------------------------------------------------------
+         * 3. Uniform Elevated KPI Cards & Modern Summary Banner
+         * ---------------------------------------------------------- */
+        div[data-testid="stMetric"] {{
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #10B981;
+            border-radius: 14px;
+            padding: 0.95rem 1.05rem;
+            min-height: 112px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }}
+        div[data-testid="stMetric"]:hover {{
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            border-color: #CBD5E1;
+        }}
+        div[data-testid="stMetricLabel"] {{
+            font-size: 0.75rem;
+            color: #64748B;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.2rem;
+        }}
+        div[data-testid="stMetricValue"] {{
+            font-size: clamp(1.12rem, 1.45vw, 1.42rem);
+            color: #0F172A;
+            font-weight: 800;
             line-height: 1.25;
-        }
-        div[data-testid="stMetricValue"] > div {
+        }}
+        div[data-testid="stMetricValue"] > div {{
             overflow: visible;
             text-overflow: clip;
             white-space: nowrap;
-        }
-        /* Compact Insight Callout */
-        .insight-bar {
-            background-color: #FDFBFF;
-            border: 1px solid #DDD6FE;
-            border-left: 4px solid #7C3AED;
-            border-radius: 8px;
-            padding: 0.72rem 1rem;
-            margin: 0.75rem 0 1rem 0;
-            font-size: 0.86rem;
-            color: #3B0764;
-            line-height: 1.45;
-        }
-        .insight-tag {
-            display: inline-block;
-            background-color: #EDE9FE;
-            color: #6D28D9;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.12rem 0.5rem;
-            border-radius: 4px;
-            margin-right: 0.45rem;
-            border: 1px solid #D8B4FE;
-        }
-        /* Clean Analytical Tabs */
-        div[data-testid="stTabs"] [role="tablist"] {
-            border-bottom: 1px solid #DDD6FE;
-            gap: 0.25rem;
-            margin-bottom: 0.75rem;
-        }
-        div[data-testid="stTabs"] button[role="tab"] {
-            padding: 0.5rem 0.9rem;
+        }}
+        div[data-testid="stMetricDelta"] {{
+            font-size: 0.79rem;
             font-weight: 600;
+            margin-top: 0.25rem;
+        }}
+
+        /* Modern Summary Alert Banner */
+        .insight-bar {{
+            background: linear-gradient(90deg, #FFFFFF 0%, #F0FDF4 100%);
+            border: 1px solid #D1FAE5;
+            border-left: 4px solid #10B981;
+            border-radius: 12px;
+            padding: 0.85rem 1.15rem;
+            margin: 0.9rem 0 1.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
             font-size: 0.88rem;
-            color: #5B4B7A;
-            border-radius: 8px 8px 0 0;
-        }
-        div[data-testid="stTabs"] button[role="tab"]:hover {
-            color: #1E1B4B;
-            background-color: #EDE7F6;
-        }
-        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-            color: #6D28D9;
+            color: #1E293B;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+        }}
+        .insight-tag {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: #ECFDF5;
+            color: #059669;
             font-weight: 700;
-            background-color: #FDFBFF;
-            border-bottom: 2px solid #7C3AED;
-        }
-        /* Bundle Recommendation Cards */
-        .bundle-card {
-            background-color: #FDFBFF;
-            border: 1px solid #DDD6FE;
-            border-radius: 10px;
-            padding: 0.95rem 1.05rem;
+            font-size: 0.73rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid #A7F3D0;
+            letter-spacing: 0.02em;
+        }}
+
+        /* Analytical Tabs */
+        div[data-testid="stTabs"] [role="tablist"] {{
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.3rem;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }}
+        div[data-testid="stTabs"] button[role="tab"] {{
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            font-size: 0.87rem;
+            color: #64748B;
+            border-radius: 9px;
+            border: none;
+        }}
+        div[data-testid="stTabs"] button[role="tab"]:hover {{
+            color: #0F172A;
+            background-color: #F1F5F9;
+        }}
+        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{
+            color: #FFFFFF;
+            font-weight: 700;
+            background-color: #0F766E;
+            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
+        }}
+
+        /* Bundle Cards */
+        .bundle-card {{
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #0F766E;
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
             height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            margin-bottom: 0.75rem;
-            border-top: 3px solid #6D28D9;
-        }
-        .bundle-card.companion {
-            border-top-color: #059669;
-        }
-        .bundle-top {
+            margin-bottom: 0.85rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }}
+        .bundle-card:hover {{
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }}
+        .bundle-card.companion {{
+            border-top-color: #10B981;
+        }}
+        .bundle-top {{
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.4rem;
-            margin-bottom: 0.55rem;
-        }
-        .tag-flagship {
+            margin-bottom: 0.6rem;
+        }}
+        .tag-flagship {{
             font-size: 0.71rem;
-            font-weight: 600;
-            padding: 0.16rem 0.52rem;
+            font-weight: 700;
+            padding: 0.18rem 0.58rem;
             border-radius: 999px;
-            background-color: #EDE9FE;
-            color: #6D28D9;
-            border: 1px solid #D8B4FE;
-        }
-        .tag-companion {
+            background-color: #F0FDFA;
+            color: #0F766E;
+            border: 1px solid #99F6E4;
+        }}
+        .tag-companion {{
             font-size: 0.71rem;
-            font-weight: 600;
-            padding: 0.16rem 0.52rem;
+            font-weight: 700;
+            padding: 0.18rem 0.58rem;
             border-radius: 999px;
             background-color: #ECFDF5;
             color: #059669;
             border: 1px solid #A7F3D0;
-        }
-        .lift-badge {
+        }}
+        .lift-badge {{
             font-size: 0.72rem;
             font-weight: 700;
-            color: #3B0764;
-            background-color: #F3EEFA;
-            padding: 0.16rem 0.5rem;
+            color: #0F172A;
+            background-color: #F1F5F9;
+            padding: 0.18rem 0.52rem;
             border-radius: 6px;
-        }
-        .bundle-flow {
+        }}
+        .bundle-flow {{
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
-            margin-bottom: 0.55rem;
-        }
-        .item-anchor {
-            background-color: #F6F3FA;
-            border: 1px solid #E9D5FF;
-            border-left: 3px solid #6D28D9;
-            border-radius: 6px;
-            padding: 0.3rem 0.55rem;
+            gap: 0.3rem;
+            margin-bottom: 0.6rem;
+        }}
+        .item-anchor {{
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-left: 3px solid #0F172A;
+            border-radius: 7px;
+            padding: 0.34rem 0.6rem;
             font-size: 0.84rem;
             font-weight: 600;
-            color: #1E1B4B;
-        }
-        .item-target {
-            background-color: #F0FDF4;
-            border: 1px solid #DCFCE7;
+            color: #0F172A;
+        }}
+        .item-target {{
+            background-color: #ECFDF5;
+            border: 1px solid #D1FAE5;
             border-left: 3px solid #10B981;
-            border-radius: 6px;
-            padding: 0.3rem 0.55rem;
+            border-radius: 7px;
+            padding: 0.34rem 0.6rem;
             font-size: 0.84rem;
             font-weight: 600;
             color: #065F46;
-        }
-        .conf-wrap {
+        }}
+        .conf-wrap {{
             margin: 0.45rem 0;
-        }
-        .conf-label {
+        }}
+        .conf-label {{
             display: flex;
             justify-content: space-between;
             font-size: 0.74rem;
-            color: #5B4B7A;
+            color: #64748B;
             font-weight: 600;
-            margin-bottom: 0.2rem;
-        }
-        .conf-track {
+            margin-bottom: 0.22rem;
+        }}
+        .conf-track {{
             width: 100%;
             height: 6px;
-            background-color: #EDE9FE;
+            background-color: #E2E8F0;
             border-radius: 999px;
             overflow: hidden;
-        }
-        .conf-fill {
+        }}
+        .conf-fill {{
             height: 100%;
-            background: linear-gradient(90deg, #6D28D9, #A855F7);
+            background: linear-gradient(90deg, #0F766E, #10B981);
             border-radius: 999px;
-        }
-        .bundle-price-row {
-            background-color: #F6F3FA;
-            border: 1px solid #DDD6FE;
-            border-radius: 6px;
-            padding: 0.42rem 0.65rem;
-            font-size: 0.79rem;
-            color: #1E1B4B;
+        }}
+        .bundle-price-row {{
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0.44rem 0.68rem;
+            font-size: 0.8rem;
+            color: #0F172A;
             margin: 0.45rem 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-        .bundle-action {
-            font-size: 0.79rem;
-            color: #5B4B7A;
+        }}
+        .bundle-action {{
+            font-size: 0.8rem;
+            color: #64748B;
             margin: 0.25rem 0 0 0;
-        }
-        /* Metric Guide Cards */
-        .guide-card {
-            background-color: #FDFBFF;
-            border: 1px solid #DDD6FE;
-            border-left: 3px solid #6D28D9;
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
+        }}
+
+        /* Guide Cards */
+        .guide-card {{
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-left: 3px solid #10B981;
+            border-radius: 10px;
+            padding: 0.9rem 1.05rem;
             height: 100%;
-            margin-bottom: 0.6rem;
-        }
-        .guide-title {
-            font-size: 0.88rem;
+            margin-bottom: 0.65rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }}
+        .guide-title {{
+            font-size: 0.89rem;
             font-weight: 700;
-            color: #3B0764;
-            margin-bottom: 0.22rem;
-        }
-        .guide-desc {
+            color: #0F172A;
+            margin-bottom: 0.24rem;
+        }}
+        .guide-desc {{
             font-size: 0.81rem;
-            color: #5B4B7A;
+            color: #64748B;
             line-height: 1.45;
             margin: 0;
-        }
-        .section-heading {
-            font-size: 1.05rem;
+        }}
+        .section-heading {{
+            font-size: 1.06rem;
             font-weight: 700;
-            color: #1E1B4B;
-            margin: 0.2rem 0 0.1rem 0;
-        }
-        .section-caption {
-            font-size: 0.83rem;
-            color: #5B4B7A;
-            margin-bottom: 0.75rem;
-        }
-        /* Floating Nav Bubble Chatbot */
-        div[data-testid="stPopover"] {
-            position: fixed;
-            bottom: 22px;
-            right: 26px;
-            z-index: 9999;
+            color: #0F172A;
+            margin: 0.25rem 0 0.1rem 0;
+        }}
+        .section-caption {{
+            font-size: 0.84rem;
+            color: #64748B;
+            margin-bottom: 0.8rem;
+        }}
+
+        /* ----------------------------------------------------------
+         * 4. Floating AI Chatbot Action Button (FAB) — Bottom Right
+         * ---------------------------------------------------------- */
+        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"],
+        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] {{
+            position: fixed !important;
+            bottom: 24px !important;
+            right: 24px !important;
+            z-index: 9999 !important;
             width: auto !important;
-        }
-        div[data-testid="stPopover"] > button {
+        }}
+        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"] > button,
+        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] > button {{
             border-radius: 999px !important;
-            padding: 0.6rem 1.15rem !important;
-            background-color: #6D28D9 !important;
+            padding: 0.72rem 1.35rem !important;
+            background: linear-gradient(135deg, #0D9488 0%, #10B981 100%) !important;
             color: #FFFFFF !important;
-            border: 2px solid #FDFBFF !important;
-            font-weight: 600 !important;
-            font-size: 0.86rem !important;
-            box-shadow: 0 6px 18px rgba(59, 7, 100, 0.22) !important;
-        }
-        div[data-testid="stPopover"] > button:hover {
-            background-color: #7C3AED !important;
-        }
-        div[data-testid="stPopoverBody"] {
-            width: min(410px, 92vw) !important;
-            border-radius: 12px !important;
-            border: 1px solid #DDD6FE !important;
-            background-color: #FDFBFF !important;
-            box-shadow: 0 12px 32px rgba(59, 7, 100, 0.14) !important;
-        }
-        .bubble-mode-pill {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 600;
-            padding: 0.15rem 0.55rem;
-            border-radius: 999px;
-            background-color: #EDE9FE;
-            color: #6D28D9;
-            border: 1px solid #D8B4FE;
-            margin-bottom: 0.45rem;
-        }
-        /* Muted rose with berry and plum accents */
-        html, body, [class*="css"] {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-        .stApp {
-            background: #E8CDD6;
-            color: #40313A;
-        }
-        .main .block-container {
-            padding-top: 1.5rem;
-            padding-bottom: 3rem;
-        }
-        section[data-testid="stSidebar"],
-        [data-testid="stSidebarCollapsedControl"] {
-            display: none !important;
-        }
-        .sb-navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: #674257;
-            font-size: 1rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-        .sb-navbar-brand img {
-            width: 38px;
-            height: 38px;
-            object-fit: contain;
-        }
-        .sb-nav-divider {
-            height: 1px;
-            background: #D6B6C1;
-            margin: 0.25rem 0 1.1rem;
-        }
-        div[data-testid="stPopover"] {
-            position: relative;
-            bottom: auto;
-            right: auto;
-            z-index: 20;
-            width: auto !important;
-        }
-        div[data-testid="stPopover"] > button {
-            width: 100%;
-            border: 0 !important;
-            border-radius: 4px !important;
-            padding: 0.55rem 0.65rem !important;
-            background: transparent !important;
-            color: #674257 !important;
-            box-shadow: none !important;
-            font-size: 0.86rem !important;
-            font-weight: 600 !important;
-        }
-        div[data-testid="stPopover"] > button:hover {
-            background: #E1C8D2 !important;
-        }
-        .sb-header {
-            background: linear-gradient(112deg, #674257 0%, #89506A 58%, #A95773 100%);
-            border: 0;
-            border-radius: 8px;
-            padding: 1.3rem 1.5rem;
-            margin-bottom: 1.15rem;
-            box-shadow: none;
-        }
-        h1.sb-header-title {
-            color: #FFFFFF !important;
-            font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-        }
-        .sb-header-highlight {
-            color: #F0C7BD;
-        }
-        .sb-header-sub {
-            color: #F3E4E9;
-        }
-        .sb-header-divider {
-            background: rgba(255, 255, 255, 0.35);
-        }
-        .sb-header-logo {
-            background: rgba(241, 222, 230, 0.95);
-            padding: 0.2rem;
-            border-radius: 4px;
-        }
-        .badge-emerald,
-        .badge-plum {
-            padding: 0.25rem 0.55rem;
-            border-radius: 3px;
-            font-weight: 500;
-        }
-        .badge-emerald {
-            color: #F9E8ED;
-            background: rgba(215, 131, 156, 0.2);
-            border: 1px solid rgba(249, 218, 228, 0.38);
-        }
-        .badge-plum {
-            color: #F5DCCF;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        div[data-testid="stMetric"] {
-            background: transparent;
-            border: 0;
-            border-left: 1px solid #D6B6C1;
-            border-radius: 0;
-            padding: 0.65rem 0.8rem;
-            box-shadow: none;
-        }
-        div[data-testid="stMetricLabel"] {
-            color: #796771;
-            font-size: clamp(0.65rem, 0.75vw, 0.75rem);
-            white-space: normal;
-            line-height: 1.25;
-        }
-        div[data-testid="stMetricValue"] {
-            color: #674257;
-            font-size: clamp(0.85rem, 1.25vw, 1.2rem);
-        }
-        div[data-testid="stMetricValue"] > div {
-            white-space: normal;
-            overflow-wrap: anywhere;
-            text-overflow: clip;
-        }
-        div[data-testid="stMetricDelta"] {
-            color: #A44D6B;
-        }
-        .insight-bar {
-            background: #E0C6D0;
-            border: 0;
-            border-left: 2px solid #E8B89A;
-            border-radius: 0;
-            color: #59434D;
-            box-shadow: none;
-        }
-        .insight-tag {
-            background: transparent;
-            color: #A44D6B;
-            border: 0;
-            border-radius: 0;
-            padding-left: 0;
-        }
-        div[data-testid="stTabs"] [role="tablist"] {
-            gap: 0.4rem;
-            border-bottom: 1px solid #D6B6C1;
-        }
-        div[data-testid="stTabs"] button[role="tab"] {
-            color: #796771;
-            border-radius: 0;
-        }
-        div[data-testid="stTabs"] button[role="tab"]:hover {
-            color: #674257;
-            background: #E1C8D2;
-        }
-        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-            color: #A44D6B;
-            background: transparent;
-            border-bottom-color: #D7839C;
-        }
-        .bundle-card {
-            background: transparent;
-            border: 0;
-            border-top: 1px solid #D6B6C1;
-            border-radius: 0;
-            box-shadow: none;
-            padding: 0.85rem 0.4rem;
-        }
-        .bundle-card.companion {
-            border-top-color: #E7B8C6;
-        }
-        .tag-flagship,
-        .lift-badge,
-        .bubble-mode-pill {
-            background: #E1C8D2;
-            color: #674257;
-            border: 0;
-            border-radius: 3px;
-        }
-        .tag-companion {
-            background: #F1E1DA;
-            color: #80594F;
-            border: 0;
-            border-radius: 3px;
-        }
-        .item-anchor,
-        .bundle-price-row {
-            background: #EAD5DE;
-            border: 0;
-            border-radius: 2px;
-            color: #674257;
-        }
-        .item-anchor {
-            border-left: 2px solid #A44D6B;
-        }
-        .item-target {
-            background: #EAD2DC;
-            border: 0;
-            border-left: 2px solid #D7839C;
-            border-radius: 2px;
-            color: #774657;
-        }
-        .conf-label,
-        .bundle-action,
-        .section-caption,
-        .guide-desc {
-            color: #796771;
-        }
-        .conf-track {
-            background: #E7D1D9;
-        }
-        .conf-fill {
-            background: #D7839C;
-        }
-        .guide-card {
-            background: #EAD5DE;
-            border: 0;
-            border-left: 2px solid #E8B89A;
-            border-radius: 0;
-            box-shadow: none;
-        }
-        .guide-title,
-        .section-heading {
-            color: #674257;
-        }
-        div[data-testid="stPopover"] > button {
-            background: transparent !important;
-            color: #674257 !important;
-            border: 0 !important;
-            border-radius: 4px !important;
-            box-shadow: none !important;
-        }
-        div[data-testid="stPopover"] > button:hover {
-            background: #E1C8D2 !important;
-        }
-        div[data-testid="stPopoverBody"] {
-            border-color: #D6B6C1 !important;
-            border-radius: 4px !important;
-            background: #F0E0E7 !important;
-            box-shadow: none !important;
-        }
-        .stButton > button,
-        .stDownloadButton > button,
-        [data-testid="stFormSubmitButton"] > button {
-            border-radius: 4px;
-            font-weight: 600;
-            transition: border-color 120ms ease, background-color 120ms ease;
-        }
-        .stButton > button:hover,
-        .stDownloadButton > button:hover {
-            border-color: #A44D6B;
-            color: #783D55;
-        }
-        [data-baseweb="select"] > div,
-        [data-baseweb="input"] > div,
-        [data-baseweb="textarea"] > div {
-            border-radius: 4px;
-        }
-        div[data-testid="stDataFrame"],
-        div[data-testid="stTable"] {
-            border: 1px solid #D6B6C1;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        /* Textured sage canvas with tinted surfaces and teal accents. */
-        .stApp {
-            background:
-                radial-gradient(ellipse at 8% 8%, rgba(116, 173, 143, 0.30), transparent 34%),
-                radial-gradient(ellipse at 92% 18%, rgba(91, 157, 132, 0.22), transparent 31%),
-                linear-gradient(135deg, #E7F1EA 0%, #DDEBE2 52%, #EAF2ED 100%);
-            background-attachment: fixed;
-            color: #263B34;
-        }
-        .main .block-container {
-            position: relative;
-            z-index: 1;
-        }
-        .sb-navbar-brand,
-        .guide-title,
-        .section-heading {
-            color: #244F47;
-        }
-        .sb-nav-divider,
-        div[data-testid="stTabs"] [role="tablist"] {
-            border-color: #C5D8CC;
-        }
-        .sb-nav-divider {
-            background: #C5D8CC;
-        }
-        .sb-header {
-            background: linear-gradient(112deg, #244F47 0%, #187B65 58%, #249477 100%);
-            box-shadow: 0 12px 30px rgba(36, 79, 71, 0.16);
-        }
-        div[data-testid="stMetric"],
-        .bundle-card,
-        .guide-card,
-        div[data-testid="stPopoverBody"] {
-            background-color: rgba(240, 247, 242, 0.88) !important;
-            border-color: #C5D8CC !important;
-        }
-        div[data-testid="stMetric"] {
-            border: 1px solid #C5D8CC;
-            border-top: 3px solid #16856B;
+            border: 2px solid #FFFFFF !important;
+            font-weight: 700 !important;
+            font-size: 0.9rem !important;
+            box-shadow: 0 10px 26px rgba(13, 148, 136, 0.36) !important;
+            transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+        }}
+        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"] > button:hover,
+        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] > button:hover {{
+            transform: translateY(-2px) scale(1.03) !important;
+            box-shadow: 0 14px 32px rgba(13, 148, 136, 0.46) !important;
+        }}
+        div[data-testid="stPopoverBody"] {{
+            width: min(415px, 92vw) !important;
+            border-radius: 16px !important;
+            border: 1px solid #E2E8F0 !important;
+            background-color: #FFFFFF !important;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16) !important;
+        }}
+        .fab-chat-header {{
+            background: linear-gradient(120deg, #0F172A 0%, #065F46 100%);
+            color: #FFFFFF;
             border-radius: 10px;
-            box-shadow: 0 5px 16px rgba(36, 79, 71, 0.06);
-        }
-        div[data-testid="stMetricValue"],
-        div[data-testid="stMetricLabel"],
-        .section-caption,
-        .conf-label,
-        .bundle-action,
-        .guide-desc {
-            color: #61766D;
-        }
-        div[data-testid="stMetricValue"] {
-            color: #244F47;
-        }
-        .insight-bar,
-        .item-anchor,
-        .bundle-price-row,
-        .guide-card {
-            background: #E4EFE8;
-            border-color: #C5D8CC;
-        }
-        .insight-bar {
-            border-left-color: #16856B;
-            color: #31574A;
-        }
-        .insight-tag,
-        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-            color: #14765F;
-        }
-        .item-anchor {
-            border-left-color: #16856B;
-            color: #244F47;
-        }
-        .item-target {
-            background: #E0F0E6;
-            border-left-color: #55A985;
-            color: #315F4D;
-        }
-        .tag-flagship,
-        .lift-badge,
-        .bubble-mode-pill {
-            background: #DCECE2;
-            color: #28644F;
-        }
-        .tag-companion {
-            background: #E4EFE8;
-            color: #315F4D;
-        }
-        .conf-track {
-            background: #D6E8DC;
-        }
-        .conf-fill {
-            background: linear-gradient(90deg, #16856B, #62B89A);
-        }
-        div[data-testid="stTabs"] button[role="tab"]:hover,
-        div[data-testid="stPopover"] > button:hover {
-            background: #DCECE2;
-        }
-        div[data-testid="stPopover"] > button {
-            color: #315F4D !important;
-        }
-        .stButton > button:hover,
-        .stDownloadButton > button:hover {
-            border-color: #16856B;
-            color: #176B58;
-        }
-        div[data-testid="stDataFrame"],
-        div[data-testid="stTable"] {
-            border-color: #C5D8CC;
-        }
-        @media (max-width: 768px) {
-            .main .block-container {
-                padding: 1rem 1rem 2rem;
-            }
-            .sb-header {
-                padding: 1rem;
-            }
-            .sb-header-left {
+            padding: 0.65rem 0.85rem;
+            margin-bottom: 0.6rem;
+        }}
+        .fab-chat-title {{
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin: 0 0 0.12rem 0;
+        }}
+        .fab-chat-sub {{
+            font-size: 0.74rem;
+            color: #A7F3D0;
+            margin: 0;
+        }}
+        .bubble-mode-pill {{
+            display: inline-block;
+            font-size: 0.71rem;
+            font-weight: 600;
+            padding: 0.14rem 0.52rem;
+            border-radius: 999px;
+            background-color: #ECFDF5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+            margin-bottom: 0.45rem;
+        }}
+        @media (max-width: 768px) {{
+            .sb-hero {{
+                padding: 1.35rem 1.2rem;
+            }}
+            .sb-hero-glass-group {{
                 align-items: flex-start;
-                gap: 0.7rem;
-            }
-            .sb-header-logo {
-                height: 38px;
-            }
-            .sb-header-badges {
-                width: 100%;
-            }
-            div[data-testid="stMetric"] {
-                padding: 0.55rem 0.4rem;
-            }
-        }
+            }}
+            .sb-nav-status {{
+                justify-content: flex-start;
+            }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -925,13 +686,13 @@ def _apply_chart_theme(fig: go.Figure, height: int = 385) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
         height=height,
-        font=dict(family="Inter, sans-serif", color=TEXT_PRIMARY, size=12),
+        font=dict(family="Plus Jakarta Sans, sans-serif", color=TEXT_PRIMARY, size=12),
         title_font=dict(size=14, color=TEXT_PRIMARY),
         paper_bgcolor=SURFACE_CARD,
         plot_bgcolor=SURFACE_PLOT,
         margin=dict(l=16, r=16, t=48, b=16),
-        xaxis=dict(gridcolor=BORDER_SUBTLE, zerolinecolor=BORDER_SUBTLE, tickfont=dict(color=TEXT_MUTED)),
-        yaxis=dict(gridcolor=BORDER_SUBTLE, zerolinecolor=BORDER_SUBTLE, tickfont=dict(color=TEXT_MUTED)),
+        xaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color=TEXT_MUTED)),
+        yaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color=TEXT_MUTED)),
     )
     return fig
 
@@ -963,7 +724,7 @@ def build_scatter_chart(rules_df: pd.DataFrame) -> go.Figure:
             "Lift: %{customdata[1]:.2f}x<br>"
             "Zhang's Metric: %{customdata[4]:.2f}<extra></extra>"
         ),
-        marker=dict(line=dict(width=1, color=TEXT_PRIMARY), opacity=0.86),
+        marker=dict(line=dict(width=1, color=TEXT_PRIMARY), opacity=0.88),
     )
     _apply_chart_theme(fig, height=385)
     fig.update_layout(
@@ -1045,7 +806,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         x1, y1 = pos[dst]
         lift_val = float(r["Lift"])
         width = min(max(1.4, lift_val * 0.42), 5.0)
-        edge_color = "rgba(82, 199, 211, 0.62)" if lift_val >= 3.0 else "rgba(36, 74, 99, 0.38)"
+        edge_color = "rgba(16, 185, 129, 0.60)" if lift_val >= 3.0 else "rgba(15, 118, 110, 0.34)"
         fig.add_trace(
             go.Scatter(
                 x=[x0, x1, None],
@@ -1062,7 +823,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     node_y = [pos[n][1] for n in nodes]
     node_sizes = [18 + degree[n] * 4 for n in nodes]
     max_deg = max(degree.values()) if degree else 1
-    node_colors = [BLUSH_ACCENT if degree[n] >= max_deg * 0.65 else PLUM_DARK for n in nodes]
+    node_colors = [EMERALD_PRIMARY if degree[n] >= max_deg * 0.65 else TEAL_DEEP for n in nodes]
     short_labels = [n if len(n) <= 20 else f"{n[:18]}.." for n in nodes]
     hover_texts = [f"<b>{n}</b><br>Terhubung ke {degree[n]} aturan utama" for n in nodes]
 
@@ -1079,7 +840,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
             marker=dict(
                 size=node_sizes,
                 color=node_colors,
-                line=dict(width=2, color=SURFACE_CARD),
+                line=dict(width=2, color="#FFFFFF"),
             ),
             showlegend=False,
         )
@@ -1138,7 +899,7 @@ def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: 
                 price_html = (
                     f"<div class='bundle-price-row'>"
                     f"<span><b>Saran Paket:</b> {bundle_txt}</span>"
-                    f"<span style='color:#A44D6B; font-weight:700;'>{uplift_txt}</span>"
+                    f"<span style='color:#059669; font-weight:700;'>{uplift_txt}</span>"
                     f"</div>"
                 )
 
@@ -1304,7 +1065,7 @@ def render_dm2_metric_guide() -> None:
                 )
 
 
-def render_chatbot_bubble(
+def render_floating_chatbot_fab(
     source_label: str,
     stats: Any,
     basket_profile: dict[str, Any],
@@ -1316,102 +1077,115 @@ def render_chatbot_bubble(
     use_idr: bool,
     avg_order_value: float,
 ) -> None:
-    """Render the assistant popover in the top navigation."""
+    """Render Floating Action Button (FAB) chatbot in bottom-right corner."""
     st.session_state.setdefault(
         "smartbundle_chat_history",
         [
             {
                 "role": "assistant",
                 "content": (
-                    "Halo! Saya **Asisten SmartBundle**. Tanya rekomendasi bundle, produk terlaris, "
-                    "atau arti metrik FP-Growth langsung dari data aktif Anda."
+                    "Halo! Saya **Asisten AI SmartBundle**. Tanya rekomendasi paket bundling, "
+                    "produk terlaris, atau arti metrik FP-Growth langsung dari data aktif Anda."
                 ),
             }
         ],
     )
 
-    with st.popover("Asisten", use_container_width=True):
-        st.markdown("**Asisten Analitik SmartBundle**")
-        user_gemini_key = st.text_input(
-            "Google Gemini API Key (Opsional)",
-            type="password",
-            placeholder="Kosongkan untuk Analis Lokal",
-            help="Isi jika ingin menggunakan Gemini AI.",
-            key="gemini_api_key",
-        )
-        secrets_obj = st.secrets if hasattr(st, "secrets") else None
-        api_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
-        st.caption("Gemini AI aktif." if api_key else "Mode Analis Lokal aktif.")
-        mode_badge = (
-            "Gemini AI (gemini-2.5-flash)"
-            if api_key
-            else "Analis Lokal Aktif"
-        )
-        st.markdown(f"<span class='bubble-mode-pill'>{html.escape(mode_badge)}</span>", unsafe_allow_html=True)
-
-        quick_prompts = [
-            ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
-            ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
-            ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
-            ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
-        ]
-        triggered_prompt: str | None = None
-        row1_c1, row1_c2 = st.columns(2)
-        if row1_c1.button(quick_prompts[0][0], width="stretch", key="qp_top_bundle"):
-            triggered_prompt = quick_prompts[0][1]
-        if row1_c2.button(quick_prompts[1][0], width="stretch", key="qp_stok"):
-            triggered_prompt = quick_prompts[1][1]
-
-        row2_c1, row2_c2 = st.columns(2)
-        if row2_c1.button(quick_prompts[2][0], width="stretch", key="qp_laris"):
-            triggered_prompt = quick_prompts[2][1]
-        if row2_c2.button(quick_prompts[3][0], width="stretch", key="qp_metrik"):
-            triggered_prompt = quick_prompts[3][1]
-
-        with st.form("smartbundle_bubble_form", clear_on_submit=True):
-            f_c1, f_c2 = st.columns([0.74, 0.26])
-            typed_question = f_c1.text_input(
-                "Tanya SmartBundle",
-                placeholder="Ketik pertanyaan atau nama produk...",
-                label_visibility="collapsed",
+    with st.container():
+        st.markdown("<div class='sb-fab-anchor'></div>", unsafe_allow_html=True)
+        with st.popover("✨ Tanya AI"):
+            st.markdown(
+                """
+                <div class="fab-chat-header">
+                    <div class="fab-chat-title">✨ Asisten AI SmartBundle</div>
+                    <div class="fab-chat-sub">Konsultasi strategi bundling &amp; data transaksi aktif</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
-            submitted = f_c2.form_submit_button("Kirim", width="stretch")
 
-        active_question = triggered_prompt or (typed_question.strip() if submitted and typed_question.strip() else None)
-        if active_question:
-            history_before = list(st.session_state["smartbundle_chat_history"])
-            st.session_state["smartbundle_chat_history"].append({"role": "user", "content": active_question})
-            reply_text, used_mode = generate_chat_reply(
-                question=active_question,
-                history=history_before,
-                source_label=source_label,
-                stats=stats,
-                basket_profile=basket_profile,
-                product_stats=product_stats,
-                rules_df=rules_df,
-                min_support=min_support,
-                min_confidence=min_confidence,
-                min_lift=min_lift,
-                use_idr=use_idr,
-                avg_order_value=avg_order_value,
-                api_key=api_key,
-            )
-            full_reply = f"{reply_text}\n\n*Sumber: {used_mode}*"
-            st.session_state["smartbundle_chat_history"].append({"role": "assistant", "content": full_reply})
+            with st.expander("Pengaturan Gemini API Key (Opsional)", expanded=False):
+                user_gemini_key = st.text_input(
+                    "Google Gemini API Key",
+                    type="password",
+                    placeholder="Kosongkan untuk Analis Lokal gratis",
+                    help="Isi API Key Google Gemini jika ingin jawaban AI generatif.",
+                    key="gemini_api_key",
+                )
+            secrets_obj = st.secrets if hasattr(st, "secrets") else None
+            api_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
 
-        with st.container(height=275):
-            for msg in st.session_state["smartbundle_chat_history"]:
-                with st.chat_message(msg["role"]):
-                    st.markdown(msg["content"])
+            mode_badge = "✨ Gemini AI (gemini-2.5-flash)" if api_key else "🧠 Analis Lokal Aktif"
+            st.markdown(f"<span class='bubble-mode-pill'>{html.escape(mode_badge)}</span>", unsafe_allow_html=True)
 
-        if st.button("Reset Percakapan", width="stretch", key="reset_bubble_chat_btn"):
-            st.session_state["smartbundle_chat_history"] = [
-                {
-                    "role": "assistant",
-                    "content": "Riwayat percakapan direset. Silakan ajukan pertanyaan baru.",
-                }
+            quick_prompts = [
+                ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
+                ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
+                ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
+                ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
             ]
-            st.rerun()
+            triggered_prompt: str | None = None
+            row1_c1, row1_c2 = st.columns(2)
+            if row1_c1.button(quick_prompts[0][0], width="stretch", key="qp_top_bundle"):
+                triggered_prompt = quick_prompts[0][1]
+            if row1_c2.button(quick_prompts[1][0], width="stretch", key="qp_stok"):
+                triggered_prompt = quick_prompts[1][1]
+
+            row2_c1, row2_c2 = st.columns(2)
+            if row2_c1.button(quick_prompts[2][0], width="stretch", key="qp_laris"):
+                triggered_prompt = quick_prompts[2][1]
+            if row2_c2.button(quick_prompts[3][0], width="stretch", key="qp_metrik"):
+                triggered_prompt = quick_prompts[3][1]
+
+            with st.container(height=260):
+                chat_placeholder = st.empty()
+
+            with st.form("smartbundle_bubble_form", clear_on_submit=True):
+                f_c1, f_c2 = st.columns([0.74, 0.26])
+                typed_question = f_c1.text_input(
+                    "Tanya SmartBundle",
+                    placeholder="Ketik pertanyaan atau nama produk...",
+                    label_visibility="collapsed",
+                )
+                submitted = f_c2.form_submit_button("Kirim", width="stretch")
+
+            active_question = triggered_prompt or (
+                typed_question.strip() if submitted and typed_question.strip() else None
+            )
+            if active_question:
+                history_before = list(st.session_state["smartbundle_chat_history"])
+                st.session_state["smartbundle_chat_history"].append({"role": "user", "content": active_question})
+                reply_text, used_mode = generate_chat_reply(
+                    question=active_question,
+                    history=history_before,
+                    source_label=source_label,
+                    stats=stats,
+                    basket_profile=basket_profile,
+                    product_stats=product_stats,
+                    rules_df=rules_df,
+                    min_support=min_support,
+                    min_confidence=min_confidence,
+                    min_lift=min_lift,
+                    use_idr=use_idr,
+                    avg_order_value=avg_order_value,
+                    api_key=api_key,
+                )
+                full_reply = f"{reply_text}\n\n*Sumber: {used_mode}*"
+                st.session_state["smartbundle_chat_history"].append({"role": "assistant", "content": full_reply})
+
+            with chat_placeholder.container():
+                for msg in st.session_state["smartbundle_chat_history"]:
+                    with st.chat_message(msg["role"]):
+                        st.markdown(msg["content"])
+
+            if st.button("Reset Percakapan", width="stretch", key="reset_bubble_chat_btn"):
+                st.session_state["smartbundle_chat_history"] = [
+                    {
+                        "role": "assistant",
+                        "content": "Riwayat percakapan direset. Silakan ajukan pertanyaan baru.",
+                    }
+                ]
+                st.rerun()
 
 
 def _init_threshold_state() -> None:
@@ -1427,10 +1201,10 @@ def main() -> None:
     icon_b64 = _load_logo_base64(str(ICON_PATH))
 
     # ------------------------------------------------------------------
-    # Top navigation: Data, Mapping, Analysis, Filters and Assistant
+    # 1. Sticky Top Navigation Bar (Brand | Data, Pemetaan, Analisis, Filter | Status)
     # ------------------------------------------------------------------
-    nav_columns = st.columns([1.25, 0.9, 0.9, 1, 0.8, 0.9], gap="small", vertical_alignment="center")
-    brand_nav, data_nav, mapping_nav, analysis_nav, filters_nav, assistant_nav = nav_columns
+    nav_columns = st.columns([1.45, 0.72, 0.82, 0.78, 0.72, 1.55], gap="small", vertical_alignment="center")
+    brand_nav, data_nav, mapping_nav, analysis_nav, filters_nav, status_nav = nav_columns
 
     with brand_nav:
         if icon_b64:
@@ -1438,17 +1212,22 @@ def main() -> None:
                 f"""
                 <div class="sb-navbar-brand">
                     <img src="data:image/png;base64,{icon_b64}" alt="SmartBundle"/>
-                    <span>SmartBundle</span>
+                    <span class="sb-brand-name">Smart<span>Bundle</span></span>
+                    <span class="sb-version-badge">v2.0</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
         else:
-            st.markdown("### SmartBundle")
+            st.markdown(
+                "<div class='sb-navbar-brand'><span class='sb-brand-name'>Smart<span>Bundle</span></span>"
+                "<span class='sb-version-badge'>v2.0</span></div>",
+                unsafe_allow_html=True,
+            )
 
     with data_nav:
         with st.popover("Data", use_container_width=True):
-            st.markdown("#### Sumber Data")
+            st.markdown("#### Sumber Data Transaksi")
             source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
             if LOCAL_SAMPLE_XLSX.exists():
                 source_options.append("Dataset Lokal (dataset.xlsx)")
@@ -1600,8 +1379,6 @@ def main() -> None:
                 key="max_len_val",
             )
 
-    st.markdown("<div class='sb-nav-divider'></div>", unsafe_allow_html=True)
-
     # ------------------------------------------------------------------
     # Preprocessing & FP-Growth Execution
     # ------------------------------------------------------------------
@@ -1637,7 +1414,6 @@ def main() -> None:
             max_len=max_len,
         )
 
-    # Fill the filters and assistant slots after analysis data is available.
     with filters_nav:
         with st.popover("Filter", use_container_width=True):
             st.markdown("#### Filter Hasil")
@@ -1662,6 +1438,19 @@ def main() -> None:
                 key="bundle_goal",
             )
 
+    with status_nav:
+        st.markdown(
+            f"""
+            <div class="sb-nav-status">
+                <span class="sb-status-pill">
+                    <span class="sb-status-dot"></span>
+                    {html.escape(source_label)} &bull; {stats.unique_invoices:,} invoice
+                </span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     # Apply deduplication & business filters
     filtered_rules = deduplicate_symmetric_rules(rules_df) if (dedup_pairs and not rules_df.empty) else rules_df.copy()
     if not filtered_rules.empty:
@@ -1684,35 +1473,26 @@ def main() -> None:
         use_idr = median_price >= 500
         avg_order_value = float(clean_df.groupby("InvoiceNo")["LineTotal"].sum().mean())
 
-    with assistant_nav:
-        render_chatbot_bubble(
-            source_label=source_label,
-            stats=stats,
-            basket_profile=basket_profile,
-            product_stats=product_stats,
-            rules_df=filtered_rules,
-            min_support=min_support,
-            min_confidence=min_confidence,
-            min_lift=min_lift,
-            use_idr=use_idr,
-            avg_order_value=avg_order_value,
-        )
-
     # ------------------------------------------------------------------
-    # Dashboard Hero
+    # 2. Full-Width Hero Section with Background Image & Dark Overlay
     # ------------------------------------------------------------------
+    clean_rows_fmt = f"{stats.clean_rows:,}".replace(",", ".")
     st.markdown(
         f"""
-        <div class="sb-header">
-            <div class="sb-header-left">
+        <div class="sb-hero">
+            <div class="sb-hero-content">
                 <div>
-                    <h1 class="sb-header-title">Dashboard Strategi Bundling &amp; <span class="sb-header-highlight">Optimasi AOV</span></h1>
-                    <p class="sb-header-sub">Analisis pola keranjang belanja berbasis FP-Growth untuk rekomendasi paket produk.</p>
+                    <span class="sb-hero-eyebrow">E-Commerce Market Basket Intelligence</span>
+                    <h1 class="sb-hero-title">Dashboard Strategi Bundling &amp; <span class="sb-hero-highlight">Optimasi AOV</span></h1>
+                    <p class="sb-hero-sub">
+                        Temukan kombinasi produk bernilai tinggi secara otomatis menggunakan algoritma <b>FP-Growth</b>
+                        untuk meningkatkan Average Order Value dan mempercepat perputaran stok toko Anda.
+                    </p>
                 </div>
-            </div>
-            <div class="sb-header-badges">
-                <span class="badge-emerald">&#9679; FP-Growth Aktif</span>
-                <span class="badge-plum">{html.escape(source_label)} &bull; {stats.clean_rows:,} baris</span>
+                <div class="sb-hero-glass-group">
+                    <span class="glass-badge"><span class="glass-dot"></span> FP-Growth Aktif</span>
+                    <span class="glass-badge">{html.escape(source_label)} &bull; {clean_rows_fmt} baris</span>
+                </div>
             </div>
         </div>
         """,
@@ -1726,7 +1506,7 @@ def main() -> None:
         )
 
     # ------------------------------------------------------------------
-    # KPI Summary Row
+    # 3. Uniform KPI Summary Row & Modern Ringkasan Alert Bar
     # ------------------------------------------------------------------
     kpi_cols = st.columns(5 if stats.has_price else 4, gap="small")
     with kpi_cols[0]:
@@ -1773,9 +1553,6 @@ def main() -> None:
                 delta_color="normal" if pd.notna(avg_uplift) else "off",
             )
 
-    # ------------------------------------------------------------------
-    # Compact Auto-Insight Bar
-    # ------------------------------------------------------------------
     if not filtered_rules.empty:
         best_rule = filtered_rules.iloc[0]
         top_prod_name = str(product_stats.iloc[0]["Product"]) if not product_stats.empty else "-"
@@ -1783,26 +1560,26 @@ def main() -> None:
         st.markdown(
             f"""
             <div class="insight-bar">
-                <span class="insight-tag">RINGKASAN</span>
-                <b>{basket_profile['multi_item_pct']:.0f}%</b> transaksi berisi ≥2 item &bull;
-                Produk terlaris: <b>{html.escape(top_prod_name)}</b> ({top_prod_supp:.0f}%) &bull;
-                Pasangan terkuat: <b>{html.escape(str(best_rule['Produk Awal']))} + {html.escape(str(best_rule['Produk Rekomendasi']))}</b>
-                (Lift {best_rule['Lift']:.1f}x, Conf {best_rule['Confidence']*100:.0f}%).
+                <span class="insight-tag">✨ RINGKASAN</span>
+                <span>
+                    <b>{basket_profile['multi_item_pct']:.0f}%</b> transaksi berisi ≥2 item &bull;
+                    Produk terlaris: <b>{html.escape(top_prod_name)}</b> ({top_prod_supp:.0f}%) &bull;
+                    Pasangan terkuat: <b>{html.escape(str(best_rule['Produk Awal']))} + {html.escape(str(best_rule['Produk Rekomendasi']))}</b>
+                    (Lift <b>{best_rule['Lift']:.1f}x</b>, Conf <b>{best_rule['Confidence']*100:.0f}%</b>).
+                </span>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    # ------------------------------------------------------------------
     # Graceful Empty-State Handling when Rules == 0
-    # ------------------------------------------------------------------
     if rules_df.empty:
         st.warning(
             "### Belum Ada Aturan Asosiasi yang Lolos Threshold\n"
             f"Pengaturan saat ini (**Min. Support = {min_support:.3f}**, **Min. Confidence = {min_confidence:.2f}**, "
             f"**Min. Lift = {min_lift:.2f}**) menghasilkan **{len(frequent_itemsets)} frequent itemset**, namun **0 aturan bundling**.\n\n"
             "**Panduan Penyesuaian Slider:**\n"
-            "- Buka menu **Analisis** lalu pilih preset **Longgar**, atau turunkan **Minimum Support** (mis. ke `0.010` atau `0.005`).\n"
+            "- Buka menu **Analisis** di navbar lalu pilih preset **Longgar**, atau turunkan **Minimum Support** (mis. ke `0.010` atau `0.005`).\n"
             "- Turunkan **Minimum Confidence** ke `0.15`–`0.25`.\n"
             "- Dekatkan **Minimum Lift** ke `1.00` agar pasangan dengan asosiasi positif moderat tetap muncul."
         )
@@ -1823,7 +1600,7 @@ def main() -> None:
         if filtered_rules.empty:
             st.info(
                 "Tidak ada aturan yang cocok dengan filter saat ini. "
-                "Pilih **Semua Rekomendasi** atau longgarkan threshold Support/Confidence/Lift di menu **Analisis**."
+                "Pilih **Semua Rekomendasi** di menu **Filter** atau longgarkan threshold di menu **Analisis**."
             )
         else:
             st.markdown("<div class='section-heading'>Rekomendasi Paket Bundling Prioritas</div>", unsafe_allow_html=True)
@@ -1882,7 +1659,7 @@ def main() -> None:
                     x="Ukuran Keranjang",
                     y="Jumlah Transaksi",
                     text="Jumlah Transaksi",
-                    color_discrete_sequence=[ROSE_PRIMARY],
+                    color_discrete_sequence=[TEAL_DEEP],
                     title="Distribusi Ukuran Keranjang (Basket Size)",
                 )
                 fig_size.update_traces(textposition="outside", marker_line_width=0)
@@ -1913,7 +1690,7 @@ def main() -> None:
                 daily_trend,
                 x="Tanggal",
                 y="Transaksi",
-                color_discrete_sequence=[BLUSH_ACCENT],
+                color_discrete_sequence=[EMERALD_PRIMARY],
                 title="Tren Jumlah Transaksi Harian",
             )
             _apply_chart_theme(fig_trend, height=300)
@@ -2000,6 +1777,23 @@ def main() -> None:
 
         st.divider()
         render_dm2_metric_guide()
+
+    # ------------------------------------------------------------------
+    # 4. Floating AI Chatbot FAB (Bottom-Right Corner)
+    # ------------------------------------------------------------------
+    render_floating_chatbot_fab(
+        source_label=source_label,
+        stats=stats,
+        basket_profile=basket_profile,
+        product_stats=product_stats,
+        rules_df=filtered_rules,
+        min_support=min_support,
+        min_confidence=min_confidence,
+        min_lift=min_lift,
+        use_idr=use_idr,
+        avg_order_value=avg_order_value,
+    )
+
 
 if __name__ == "__main__":
     main()

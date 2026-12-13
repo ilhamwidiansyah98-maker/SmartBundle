@@ -1,9 +1,9 @@
 [theme]
 base = "light"
-primaryColor = "#16856B"
-backgroundColor = "#E7F1EA"
-secondaryBackgroundColor = "#E4EFE8"
-textColor = "#263B34"
+primaryColor = "#10B981"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
 font = "sans serif"
 
 [browser]
