@@ -39,6 +39,7 @@ from sample_data import generate_sample_ecommerce_data
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
+BG_SVG_PATH = ASSETS_DIR / "smartbundle_bg.svg"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
 # Spatial Frosted Bento Palette (inspired by modern VisionOS glass dashboard)
@@ -76,23 +77,23 @@ def _load_logo_base64(path_str: str) -> str:
 
 
 def inject_custom_styles() -> None:
-    """Apply Spatial Frosted Bento Glass styling inspired by modern Apple-style dashboards."""
-    st.markdown(
-        """
+    """Apply Spatial Frosted Bento Glass styling with custom SmartBundle origami backdrop."""
+    bg_b64 = _load_logo_base64(str(BG_SVG_PATH))
+    app_bg_css = (
+        f'url("data:image/svg+xml;base64,{bg_b64}") center/cover fixed no-repeat'
+        if bg_b64
+        else "linear-gradient(135deg, #D8EAFA 0%, #E7EFF8 52%, #F2ECE4 100%)"
+    )
+    css = """
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         html, body, [class*="css"] {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-        /* Warm ambient spatial backdrop */
+        /* Custom SmartBundle 3D/origami spatial backdrop */
         .stApp {
-            background:
-                radial-gradient(circle at 12% 18%, rgba(251, 146, 60, 0.18) 0%, transparent 38%),
-                radial-gradient(circle at 86% 14%, rgba(59, 130, 246, 0.14) 0%, transparent 35%),
-                radial-gradient(circle at 75% 85%, rgba(34, 197, 94, 0.14) 0%, transparent 38%),
-                linear-gradient(135deg, #DED7CE 0%, #D2C9BE 52%, #E1DBD3 100%);
-            background-attachment: fixed;
+            background: __APP_BG__;
             color: #1E293B;
         }
         .main .block-container {
@@ -678,9 +679,8 @@ def inject_custom_styles() -> None:
             }
         }
         </style>
-        """,
-        unsafe_allow_html=True,
-    )
+        """
+    st.markdown(css.replace("__APP_BG__", app_bg_css), unsafe_allow_html=True)
 
 
 def format_currency(value: float | int, use_idr: bool) -> str:

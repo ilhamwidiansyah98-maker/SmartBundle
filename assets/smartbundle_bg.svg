@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8EAFA"/>
+      <stop offset="45%" stop-color="#E7EFF8"/>
+      <stop offset="100%" stop-color="#F2ECE4"/>
+    </linearGradient>
+    <linearGradient id="hillLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#CBD9E8" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="hillRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D3E4DC" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="orangeBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="emeraldArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="navyBag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft sky-to-warm-stone atmospheric backdrop -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+
+  <!-- Ambient sunlit glow -->
+  <circle cx="1580" cy="210" r="340" fill="#FED7AA" opacity="0.28"/>
+  <circle cx="280" cy="180" r="280" fill="#BAE6FD" opacity="0.35"/>
+
+  <!-- Soft geometric clouds -->
+  <g fill="#FFFFFF" opacity="0.65">
+    <ellipse cx="260" cy="210" rx="150" ry="42"/>
+    <ellipse cx="340" cy="190" rx="100" ry="34"/>
+    <ellipse cx="1520" cy="160" rx="170" ry="44"/>
+    <ellipse cx="1630" cy="180" rx="110" ry="32"/>
+  </g>
+
+  <!-- Low-poly origami hills (bottom-left & bottom-right framing) -->
+  <polygon points="0,1080 0,720 260,640 520,840 760,1080" fill="url(#hillLeft)"/>
+  <polygon points="0,720 260,640 190,910" fill="#E2ECF5" opacity="0.8"/>
+  <polygon points="260,640 520,840 190,910" fill="#FFFFFF" opacity="0.7"/>
+  <polygon points="190,910 520,840 760,1080 0,1080" fill="#D5E3EF" opacity="0.75"/>
+
+  <polygon points="1180,1080 1440,810 1710,610 1920,690 1920,1080" fill="url(#hillRight)"/>
+  <polygon points="1440,810 1710,610 1650,900" fill="#FFFFFF" opacity="0.75"/>
+  <polygon points="1710,610 1920,690 1650,900" fill="#CBE3D9" opacity="0.8"/>
+  <polygon points="1440,810 1650,900 1920,1080 1180,1080" fill="#DCECE4" opacity="0.8"/>
+
+  <!-- Dotted curved trajectory lines (echoing travel/growth motion) -->
+  <path d="M 110 540 Q 220 380 350 420 T 520 260" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="9 9" opacity="0.85"/>
+  <path d="M 1420 520 Q 1580 430 1640 310 T 1790 170" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="9 9" opacity="0.85"/>
+
+  <!-- Origami 3D Shopping Bag (left framing) -->
+  <g transform="translate(95, 420) rotate(-10)">
+    <path d="M28 0 C28 -26, 72 -26, 72 0" fill="none" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="10,0 90,0 100,110 0,110" fill="url(#navyBag)" opacity="0.9"/>
+    <polygon points="50,0 90,0 100,110 50,110" fill="#172554" opacity="0.45"/>
+    <polygon points="10,0 50,24 90,0" fill="#3B82F6" opacity="0.35"/>
+  </g>
+
+  <!-- Origami 3D Gift/Bundle Box (bottom-left) -->
+  <g transform="translate(210, 760) rotate(8)">
+    <polygon points="0,30 55,0 110,30 55,60" fill="#FDBA74"/>
+    <polygon points="0,30 55,60 55,115 0,85" fill="url(#orangeBox)"/>
+    <polygon points="55,60 110,30 110,85 55,115" fill="#C2410C"/>
+    <polygon points="48,4 62,4 62,111 48,111" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+
+  <!-- Stylized Rising Growth Arrow (top-right framing, matching SmartBundle logo) -->
+  <g transform="translate(1680, 110) rotate(-12)">
+    <polygon points="0,120 70,50 105,85 170,15 140,0 205,0 205,65 190,35 105,120 70,85 15,135" fill="url(#emeraldArrow)" opacity="0.92"/>
+  </g>
+
+  <!-- Floating Origami Parcel (top-left) -->
+  <g transform="translate(160, 120) rotate(-14)">
+    <polygon points="0,25 45,0 90,25 45,50" fill="#FFFFFF"/>
+    <polygon points="0,25 45,50 45,95 0,70" fill="#BAE6FD"/>
+    <polygon points="45,50 90,25 90,70 45,95" fill="#7DD3FC"/>
+  </g>
+
+  <!-- Floating Emerald Cube (right-middle) -->
+  <g transform="translate(1740, 490) rotate(15)">
+    <polygon points="0,24 42,0 84,24 42,48" fill="#A7F3D0"/>
+    <polygon points="0,24 42,48 42,92 0,68" fill="#10B981"/>
+    <polygon points="42,48 84,24 84,68 42,92" fill="#059669"/>
+  </g>
+</svg>
