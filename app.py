@@ -39,35 +39,31 @@ from sample_data import generate_sample_ecommerce_data
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
+LOGO_PATH = ASSETS_DIR / "smartbundle_logo.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Modern Light SaaS Palette (Clean Slate + Deep Navy + Emerald/Teal)
-BG_CANVAS = "#F8FAFC"
+# Warm Editorial Analytics Palette (aligned with SmartBundle Navy + Emerald logo)
+BG_CANVAS = "#F7F6F2"
 SURFACE_CARD = "#FFFFFF"
-SURFACE_PLOT = "#FAFDFC"
-BORDER_SUBTLE = "#E2E8F0"
-TEXT_PRIMARY = "#0F172A"
-TEXT_MUTED = "#64748B"
-EMERALD_PRIMARY = "#10B981"
-EMERALD_DARK = "#059669"
-TEAL_DEEP = "#0F766E"
-NAVY_PRIMARY = "#0F172A"
+SURFACE_PLOT = "#FCFCFA"
+BORDER_SUBTLE = "#E6E4DD"
+TEXT_PRIMARY = "#1C2430"
+TEXT_MUTED = "#5F6B7A"
+NAVY_PRIMARY = "#1A2E4C"
+SLATE_BLUE = "#3B6E8C"
+EMERALD_PRIMARY = "#0E9F6E"
+EMERALD_DARK = "#057A55"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
-    (0.0, "#D1FAE5"),
-    (0.38, "#34D399"),
-    (0.72, "#0D9488"),
-    (1.0, "#0F172A"),
+    (0.0, "#D9EFE6"),
+    (0.38, "#6BC2A4"),
+    (0.72, "#1A7F64"),
+    (1.0, "#1A2E4C"),
 ]
-
-HERO_IMAGE_URL = (
-    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d"
-    "?auto=format&fit=crop&w=1600&q=80"
-)
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
 st.set_page_config(
-    page_title="SmartBundle | E-commerce Analytics & Bundling FP-Growth",
+    page_title="SmartBundle | Strategi Bundling & Analitik E-Commerce",
     page_icon=_page_icon,
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -83,530 +79,417 @@ def _load_logo_base64(path_str: str) -> str:
 
 
 def inject_custom_styles() -> None:
-    """Apply modern SaaS light styling: sticky top navbar, hero overlay, glass badges, and FAB chat."""
+    """Apply clean, warm editorial product-analytics styling without generic AI templates."""
     st.markdown(
-        f"""
+        """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
-        html, body, [class*="css"] {{
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }}
-        .stApp {{
-            background-color: #F8FAFC;
-            color: #0F172A;
-        }}
-        .main .block-container {{
+        html, body, [class*="css"] {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .stApp {
+            background-color: #F7F6F2;
+            color: #1C2430;
+        }
+        .main .block-container {
             padding-top: 0.75rem;
-            padding-bottom: 5rem;
-            max-width: 1400px;
-        }}
-        /* Hide sidebar cleanly since navigation lives in the sticky top navbar */
+            padding-bottom: 5.5rem;
+            max-width: 1360px;
+        }
         section[data-testid="stSidebar"],
-        [data-testid="stSidebarCollapsedControl"] {{
+        [data-testid="stSidebarCollapsedControl"] {
             display: none !important;
-        }}
+        }
 
         /* ----------------------------------------------------------
-         * 1. Sticky Top Navigation Bar
+         * 1. Isolated Sticky Top Navbar (.st-key-sb_topnav)
          * ---------------------------------------------------------- */
-        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) {{
+        .st-key-sb_topnav {
             position: sticky;
             top: 0.5rem;
-            z-index: 950;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 0.45rem 0.95rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-            align-items: center;
-        }}
-        .sb-navbar-brand {{
+            z-index: 900;
+            background-color: #FFFFFF;
+            border: 1px solid #E6E4DD;
+            border-radius: 12px;
+            padding: 0.35rem 0.9rem;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 2px 10px rgba(28, 36, 48, 0.05);
+        }
+        .sb-navbar-brand {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.6rem;
             white-space: nowrap;
-        }}
-        .sb-navbar-brand img {{
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-            border-radius: 8px;
-        }}
-        .sb-brand-name {{
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #0F172A;
-            letter-spacing: -0.02em;
-        }}
-        .sb-brand-name span {{
-            color: #059669;
-        }}
-        .sb-version-badge {{
-            font-size: 0.68rem;
+        }
+        .sb-navbar-brand img {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+        .sb-brand-title {
+            font-size: 1.02rem;
             font-weight: 700;
-            padding: 0.14rem 0.48rem;
-            border-radius: 999px;
-            background-color: #ECFDF5;
-            color: #059669;
-            border: 1px solid #A7F3D0;
-        }}
-        /* Ghost / Pill Nav Dropdown Buttons inside Top Navbar */
-        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) div[data-testid="stPopover"] > button {{
+            color: #1A2E4C;
+            letter-spacing: -0.02em;
+        }
+        .sb-brand-title span {
+            color: #0E9F6E;
+        }
+        .st-key-sb_topnav div[data-testid="stPopover"] > button {
             background: transparent !important;
             border: 1px solid transparent !important;
-            border-radius: 999px !important;
-            color: #334155 !important;
+            border-radius: 8px !important;
+            color: #374151 !important;
             font-weight: 600 !important;
             font-size: 0.87rem !important;
-            padding: 0.42rem 0.85rem !important;
+            padding: 0.4rem 0.75rem !important;
             box-shadow: none !important;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-        }}
-        div[data-testid="stHorizontalBlock"]:has(.sb-navbar-brand) div[data-testid="stPopover"] > button:hover {{
-            background-color: #F1F5F9 !important;
-            color: #0F172A !important;
-            border-color: #E2E8F0 !important;
-        }}
-        .sb-nav-status {{
+            transition: background-color 0.14s ease, color 0.14s ease !important;
+        }
+        .st-key-sb_topnav div[data-testid="stPopover"] > button:hover {
+            background-color: #F3F2ED !important;
+            color: #1A2E4C !important;
+        }
+        .sb-nav-status {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-        }}
-        .sb-status-pill {{
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #0F172A;
-            background-color: #F1F5F9;
-            border: 1px solid #E2E8F0;
-            border-radius: 999px;
-            padding: 0.34rem 0.78rem;
-            white-space: nowrap;
-        }}
-        .sb-status-dot {{
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: #10B981;
-            display: inline-block;
-        }}
-
-        /* ----------------------------------------------------------
-         * 2. Full-Width Hero Header with E-Commerce Image + Dark Overlay
-         * ---------------------------------------------------------- */
-        .sb-hero {{
-            position: relative;
-            border-radius: 18px;
-            padding: 2rem 2.1rem;
-            margin-bottom: 1.25rem;
-            background:
-                linear-gradient(118deg, rgba(15, 23, 42, 0.90) 0%, rgba(6, 78, 59, 0.84) 60%, rgba(15, 118, 110, 0.78) 100%),
-                url("{HERO_IMAGE_URL}") center/cover no-repeat;
-            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
-            overflow: hidden;
-            color: #FFFFFF;
-        }}
-        .sb-hero-content {{
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }}
-        .sb-hero-eyebrow {{
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #A7F3D0;
-            margin-bottom: 0.5rem;
-        }}
-        h1.sb-hero-title {{
-            font-size: clamp(1.5rem, 2.3vw, 2rem);
-            font-weight: 800;
-            color: #FFFFFF !important;
-            margin: 0 0 0.45rem 0;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-        }}
-        .sb-hero-highlight {{
-            color: #34D399;
-        }}
-        .sb-hero-sub {{
-            font-size: 0.94rem;
-            color: #E2E8F0;
-            margin: 0;
-            max-width: 660px;
-            line-height: 1.55;
-        }}
-        .sb-hero-glass-group {{
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.5rem;
-        }}
-        .glass-badge {{
+        }
+        .sb-status-text {
             display: inline-flex;
             align-items: center;
             gap: 0.42rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.13);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.26);
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: #4B5563;
+            background-color: #F7F6F2;
+            border: 1px solid #E6E4DD;
             border-radius: 999px;
-            padding: 0.34rem 0.9rem;
+            padding: 0.3rem 0.75rem;
             white-space: nowrap;
-        }}
-        .glass-dot {{
-            width: 8px;
-            height: 8px;
+        }
+        .sb-status-dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background-color: #34D399;
-            box-shadow: 0 0 8px #34D399;
-        }}
+            background-color: #0E9F6E;
+            display: inline-block;
+        }
 
         /* ----------------------------------------------------------
-         * 3. Uniform Elevated KPI Cards & Modern Summary Banner
+         * 2. Clean Editorial Page Header (No generic AI hero banner)
          * ---------------------------------------------------------- */
-        div[data-testid="stMetric"] {{
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-top: 3px solid #10B981;
-            border-radius: 14px;
-            padding: 0.95rem 1.05rem;
-            min-height: 112px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-        }}
-        div[data-testid="stMetric"]:hover {{
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-            border-color: #CBD5E1;
-        }}
-        div[data-testid="stMetricLabel"] {{
-            font-size: 0.75rem;
-            color: #64748B;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.2rem;
-        }}
-        div[data-testid="stMetricValue"] {{
-            font-size: clamp(1.12rem, 1.45vw, 1.42rem);
-            color: #0F172A;
-            font-weight: 800;
-            line-height: 1.25;
-        }}
-        div[data-testid="stMetricValue"] > div {{
-            overflow: visible;
-            text-overflow: clip;
-            white-space: nowrap;
-        }}
-        div[data-testid="stMetricDelta"] {{
-            font-size: 0.79rem;
+        .sb-page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding: 0.2rem 0.1rem 1rem 0.1rem;
+            border-bottom: 1px solid #E6E4DD;
+            margin-bottom: 1.15rem;
+        }
+        .sb-page-kicker {
+            font-size: 0.76rem;
             font-weight: 600;
-            margin-top: 0.25rem;
-        }}
-
-        /* Modern Summary Alert Banner */
-        .insight-bar {{
-            background: linear-gradient(90deg, #FFFFFF 0%, #F0FDF4 100%);
-            border: 1px solid #D1FAE5;
-            border-left: 4px solid #10B981;
-            border-radius: 12px;
-            padding: 0.85rem 1.15rem;
-            margin: 0.9rem 0 1.25rem 0;
+            color: #057A55;
+            margin: 0 0 0.25rem 0;
+        }
+        h1.sb-page-title {
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+            font-weight: 700;
+            color: #1A2E4C !important;
+            margin: 0 0 0.3rem 0;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+        .sb-page-desc {
+            font-size: 0.91rem;
+            color: #5F6B7A;
+            margin: 0;
+            max-width: 680px;
+            line-height: 1.5;
+        }
+        .sb-head-meta {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            flex-wrap: wrap;
-            font-size: 0.88rem;
-            color: #1E293B;
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
-        }}
-        .insight-tag {{
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background-color: #ECFDF5;
-            color: #059669;
-            font-weight: 700;
-            font-size: 0.73rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            border: 1px solid #A7F3D0;
-            letter-spacing: 0.02em;
-        }}
+            font-size: 0.81rem;
+            color: #5F6B7A;
+            white-space: nowrap;
+        }
+        .sb-head-meta strong {
+            color: #1C2430;
+        }
 
-        /* Analytical Tabs */
-        div[data-testid="stTabs"] [role="tablist"] {{
+        /* ----------------------------------------------------------
+         * 3. Unified KPI Strip (.st-key-sb_kpi_strip)
+         * ---------------------------------------------------------- */
+        .st-key-sb_kpi_strip {
             background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
+            border: 1px solid #E6E4DD;
             border-radius: 12px;
-            padding: 0.3rem;
-            gap: 0.3rem;
-            margin-bottom: 1rem;
-        }}
-        div[data-testid="stTabs"] button[role="tab"] {{
-            padding: 0.5rem 1rem;
-            font-weight: 600;
-            font-size: 0.87rem;
-            color: #64748B;
-            border-radius: 9px;
+            padding: 0.45rem 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+        .st-key-sb_kpi_strip div[data-testid="column"]:not(:first-child) div[data-testid="stMetric"] {
+            border-left: 1px solid #ECEAE3;
+            padding-left: 1rem;
+        }
+        div[data-testid="stMetric"] {
+            background: transparent;
             border: none;
-        }}
-        div[data-testid="stTabs"] button[role="tab"]:hover {{
-            color: #0F172A;
-            background-color: #F1F5F9;
-        }}
-        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{
-            color: #FFFFFF;
+            padding: 0.45rem 0.35rem;
+            box-shadow: none;
+        }
+        div[data-testid="stMetricLabel"] {
+            font-size: 0.78rem;
+            color: #5F6B7A;
+            font-weight: 500;
+            margin-bottom: 0.15rem;
+        }
+        div[data-testid="stMetricValue"] {
+            font-size: clamp(1.12rem, 1.45vw, 1.42rem);
+            color: #1C2430;
             font-weight: 700;
-            background-color: #0F766E;
-            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
-        }}
+            font-variant-numeric: tabular-nums;
+            line-height: 1.25;
+        }
+        div[data-testid="stMetricValue"] > div {
+            overflow: visible;
+            text-overflow: clip;
+            white-space: nowrap;
+        }
+        div[data-testid="stMetricDelta"] {
+            font-size: 0.77rem;
+            font-weight: 500;
+        }
 
-        /* Bundle Cards */
-        .bundle-card {{
+        /* Quiet Natural Summary Note */
+        .sb-summary-note {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            padding: 0.55rem 0.85rem;
+            background-color: #F1EFE9;
+            border-radius: 8px;
+            margin-bottom: 1.15rem;
+            font-size: 0.86rem;
+            color: #374151;
+            line-height: 1.45;
+        }
+        .sb-summary-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #0E9F6E;
+            flex-shrink: 0;
+            position: relative;
+            top: -1px;
+        }
+
+        /* Clean Underline Tabs */
+        div[data-testid="stTabs"] [role="tablist"] {
+            background: transparent;
+            border-bottom: 1px solid #E6E4DD;
+            gap: 0.5rem;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+        div[data-testid="stTabs"] button[role="tab"] {
+            padding: 0.55rem 0.85rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #5F6B7A;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+        }
+        div[data-testid="stTabs"] button[role="tab"]:hover {
+            color: #1A2E4C;
+        }
+        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+            color: #1A2E4C;
+            font-weight: 700;
+            background: transparent;
+            border-bottom: 2px solid #0E9F6E;
+        }
+
+        /* Editorial Bundle Cards */
+        .bundle-card {
             background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-top: 3px solid #0F766E;
-            border-radius: 14px;
+            border: 1px solid #E6E4DD;
+            border-radius: 10px;
             padding: 1rem 1.1rem;
             height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             margin-bottom: 0.85rem;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }}
-        .bundle-card:hover {{
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-        }}
-        .bundle-card.companion {{
-            border-top-color: #10B981;
-        }}
-        .bundle-top {{
+            transition: border-color 0.15s ease;
+        }
+        .bundle-card:hover {
+            border-color: #9CA3AF;
+        }
+        .bundle-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.4rem;
-            margin-bottom: 0.6rem;
-        }}
-        .tag-flagship {{
-            font-size: 0.71rem;
-            font-weight: 700;
-            padding: 0.18rem 0.58rem;
-            border-radius: 999px;
-            background-color: #F0FDFA;
-            color: #0F766E;
-            border: 1px solid #99F6E4;
-        }}
-        .tag-companion {{
-            font-size: 0.71rem;
-            font-weight: 700;
-            padding: 0.18rem 0.58rem;
-            border-radius: 999px;
-            background-color: #ECFDF5;
-            color: #059669;
-            border: 1px solid #A7F3D0;
-        }}
-        .lift-badge {{
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #0F172A;
-            background-color: #F1F5F9;
-            padding: 0.18rem 0.52rem;
-            border-radius: 6px;
-        }}
-        .bundle-flow {{
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            margin-bottom: 0.6rem;
-        }}
-        .item-anchor {{
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-left: 3px solid #0F172A;
-            border-radius: 7px;
-            padding: 0.34rem 0.6rem;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: #0F172A;
-        }}
-        .item-target {{
-            background-color: #ECFDF5;
-            border: 1px solid #D1FAE5;
-            border-left: 3px solid #10B981;
-            border-radius: 7px;
-            padding: 0.34rem 0.6rem;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: #065F46;
-        }}
-        .conf-wrap {{
-            margin: 0.45rem 0;
-        }}
-        .conf-label {{
-            display: flex;
-            justify-content: space-between;
+            margin-bottom: 0.65rem;
+        }
+        .bundle-rank {
             font-size: 0.74rem;
-            color: #64748B;
+            font-weight: 700;
+            color: #5F6B7A;
+        }
+        .tag-flagship {
+            font-size: 0.72rem;
             font-weight: 600;
-            margin-bottom: 0.22rem;
-        }}
-        .conf-track {{
-            width: 100%;
-            height: 6px;
-            background-color: #E2E8F0;
-            border-radius: 999px;
-            overflow: hidden;
-        }}
-        .conf-fill {{
-            height: 100%;
-            background: linear-gradient(90deg, #0F766E, #10B981);
-            border-radius: 999px;
-        }}
-        .bundle-price-row {{
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            padding: 0.44rem 0.68rem;
-            font-size: 0.8rem;
-            color: #0F172A;
-            margin: 0.45rem 0;
+            padding: 0.14rem 0.5rem;
+            border-radius: 6px;
+            background-color: #EEF2F7;
+            color: #1A2E4C;
+        }
+        .tag-companion {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.14rem 0.5rem;
+            border-radius: 6px;
+            background-color: #ECFDF5;
+            color: #057A55;
+        }
+        .bundle-pair-title {
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: #1C2430;
+            line-height: 1.4;
+            margin-bottom: 0.65rem;
+        }
+        .bundle-plus {
+            color: #0E9F6E;
+            font-weight: 700;
+            margin: 0 0.25rem;
+        }
+        .bundle-stats-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-        }}
-        .bundle-action {{
-            font-size: 0.8rem;
-            color: #64748B;
-            margin: 0.25rem 0 0 0;
-        }}
+            padding: 0.5rem 0;
+            border-top: 1px solid #F1EFE9;
+            border-bottom: 1px solid #F1EFE9;
+            margin-bottom: 0.55rem;
+            font-size: 0.79rem;
+        }
+        .bstat-label {
+            color: #6B7280;
+            display: block;
+            font-size: 0.71rem;
+        }
+        .bstat-val {
+            color: #1C2430;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .bstat-val.green {
+            color: #057A55;
+        }
+        .bundle-action {
+            font-size: 0.79rem;
+            color: #5F6B7A;
+            margin: 0;
+        }
 
         /* Guide Cards */
-        .guide-card {{
+        .guide-card {
             background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-left: 3px solid #10B981;
+            border: 1px solid #E6E4DD;
             border-radius: 10px;
-            padding: 0.9rem 1.05rem;
+            padding: 0.9rem 1rem;
             height: 100%;
             margin-bottom: 0.65rem;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-        }}
-        .guide-title {{
-            font-size: 0.89rem;
+        }
+        .guide-title {
+            font-size: 0.88rem;
             font-weight: 700;
-            color: #0F172A;
-            margin-bottom: 0.24rem;
-        }}
-        .guide-desc {{
+            color: #1A2E4C;
+            margin-bottom: 0.22rem;
+        }
+        .guide-desc {
             font-size: 0.81rem;
-            color: #64748B;
+            color: #5F6B7A;
             line-height: 1.45;
             margin: 0;
-        }}
-        .section-heading {{
-            font-size: 1.06rem;
+        }
+        .section-heading {
+            font-size: 1.05rem;
             font-weight: 700;
-            color: #0F172A;
+            color: #1A2E4C;
             margin: 0.25rem 0 0.1rem 0;
-        }}
-        .section-caption {{
+        }
+        .section-caption {
             font-size: 0.84rem;
-            color: #64748B;
+            color: #5F6B7A;
             margin-bottom: 0.8rem;
-        }}
+        }
 
         /* ----------------------------------------------------------
-         * 4. Floating AI Chatbot Action Button (FAB) — Bottom Right
+         * 4. Isolated Floating AI Chatbot FAB (.st-key-sb_fab_chat)
+         *    Positioned above Streamlit Cloud's bottom-right Manage App bar
          * ---------------------------------------------------------- */
-        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"],
-        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] {{
+        .st-key-sb_fab_chat {
             position: fixed !important;
-            bottom: 24px !important;
+            bottom: 66px !important;
             right: 24px !important;
             z-index: 9999 !important;
             width: auto !important;
-        }}
-        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"] > button,
-        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] > button {{
+        }
+        .st-key-sb_fab_chat div[data-testid="stPopover"] > button {
             border-radius: 999px !important;
-            padding: 0.72rem 1.35rem !important;
-            background: linear-gradient(135deg, #0D9488 0%, #10B981 100%) !important;
+            padding: 0.62rem 1.2rem !important;
+            background-color: #1A2E4C !important;
             color: #FFFFFF !important;
-            border: 2px solid #FFFFFF !important;
-            font-weight: 700 !important;
-            font-size: 0.9rem !important;
-            box-shadow: 0 10px 26px rgba(13, 148, 136, 0.36) !important;
-            transition: transform 0.16s ease, box-shadow 0.16s ease !important;
-        }}
-        div[data-testid="stElementContainer"]:has(.sb-fab-anchor) + div[data-testid="stElementContainer"] div[data-testid="stPopover"] > button:hover,
-        div[data-testid="stVerticalBlock"]:has(> div .sb-fab-anchor) div[data-testid="stPopover"] > button:hover {{
-            transform: translateY(-2px) scale(1.03) !important;
-            box-shadow: 0 14px 32px rgba(13, 148, 136, 0.46) !important;
-        }}
-        div[data-testid="stPopoverBody"] {{
-            width: min(415px, 92vw) !important;
-            border-radius: 16px !important;
-            border: 1px solid #E2E8F0 !important;
+            border: 1px solid #0F172A !important;
+            font-weight: 600 !important;
+            font-size: 0.86rem !important;
+            box-shadow: 0 8px 22px rgba(26, 46, 76, 0.26) !important;
+        }
+        .st-key-sb_fab_chat div[data-testid="stPopover"] > button:hover {
+            background-color: #0E9F6E !important;
+            border-color: #057A55 !important;
+        }
+        div[data-testid="stPopoverBody"] {
+            width: min(410px, 92vw) !important;
+            border-radius: 12px !important;
+            border: 1px solid #E6E4DD !important;
             background-color: #FFFFFF !important;
-            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16) !important;
-        }}
-        .fab-chat-header {{
-            background: linear-gradient(120deg, #0F172A 0%, #065F46 100%);
-            color: #FFFFFF;
-            border-radius: 10px;
-            padding: 0.65rem 0.85rem;
-            margin-bottom: 0.6rem;
-        }}
-        .fab-chat-title {{
+            box-shadow: 0 14px 36px rgba(28, 36, 48, 0.16) !important;
+        }
+        .fab-chat-header {
+            border-bottom: 1px solid #E6E4DD;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+        .fab-chat-title {
             font-size: 0.92rem;
             font-weight: 700;
-            margin: 0 0 0.12rem 0;
-        }}
-        .fab-chat-sub {{
-            font-size: 0.74rem;
-            color: #A7F3D0;
+            color: #1A2E4C;
+            margin: 0 0 0.1rem 0;
+        }
+        .fab-chat-sub {
+            font-size: 0.75rem;
+            color: #5F6B7A;
             margin: 0;
-        }}
-        .bubble-mode-pill {{
-            display: inline-block;
-            font-size: 0.71rem;
-            font-weight: 600;
-            padding: 0.14rem 0.52rem;
-            border-radius: 999px;
-            background-color: #ECFDF5;
-            color: #059669;
-            border: 1px solid #A7F3D0;
-            margin-bottom: 0.45rem;
-        }}
-        @media (max-width: 768px) {{
-            .sb-hero {{
-                padding: 1.35rem 1.2rem;
-            }}
-            .sb-hero-glass-group {{
-                align-items: flex-start;
-            }}
-            .sb-nav-status {{
+        }
+        @media (max-width: 768px) {
+            .st-key-sb_kpi_strip div[data-testid="column"]:not(:first-child) div[data-testid="stMetric"] {
+                border-left: none;
+                padding-left: 0.35rem;
+            }
+            .sb-nav-status {
                 justify-content: flex-start;
-            }}
-        }}
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -686,13 +569,13 @@ def _apply_chart_theme(fig: go.Figure, height: int = 385) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
         height=height,
-        font=dict(family="Plus Jakarta Sans, sans-serif", color=TEXT_PRIMARY, size=12),
-        title_font=dict(size=14, color=TEXT_PRIMARY),
+        font=dict(family="DM Sans, sans-serif", color=TEXT_PRIMARY, size=12),
+        title_font=dict(size=14, color=NAVY_PRIMARY),
         paper_bgcolor=SURFACE_CARD,
         plot_bgcolor=SURFACE_PLOT,
         margin=dict(l=16, r=16, t=48, b=16),
-        xaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color=TEXT_MUTED)),
-        yaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1", tickfont=dict(color=TEXT_MUTED)),
+        xaxis=dict(gridcolor="#EFECE6", zerolinecolor="#E6E4DD", tickfont=dict(color=TEXT_MUTED)),
+        yaxis=dict(gridcolor="#EFECE6", zerolinecolor="#E6E4DD", tickfont=dict(color=TEXT_MUTED)),
     )
     return fig
 
@@ -713,7 +596,7 @@ def build_scatter_chart(rules_df: pd.DataFrame) -> go.Figure:
         custom_data=["Kategori Strategi", "Lift", "Support (%)", "Confidence (%)", "Zhang Metric"],
         color_continuous_scale=BRAND_COLORSCALE,
         size_max=24,
-        title="Peta Kekuatan Aturan: Support vs. Confidence (Ukuran & Warna = Lift)",
+        title="Peta Kekuatan Aturan: Support vs. Confidence",
     )
     fig.update_traces(
         hovertemplate=(
@@ -724,12 +607,12 @@ def build_scatter_chart(rules_df: pd.DataFrame) -> go.Figure:
             "Lift: %{customdata[1]:.2f}x<br>"
             "Zhang's Metric: %{customdata[4]:.2f}<extra></extra>"
         ),
-        marker=dict(line=dict(width=1, color=TEXT_PRIMARY), opacity=0.88),
+        marker=dict(line=dict(width=1, color=NAVY_PRIMARY), opacity=0.86),
     )
     _apply_chart_theme(fig, height=385)
     fig.update_layout(
-        xaxis_title="Support (% Keranjang Mengandung Kombinasi)",
-        yaxis_title="Confidence (% Peluang Pembelian Lanjutan)",
+        xaxis_title="Support (% Keranjang)",
+        yaxis_title="Confidence (% Peluang Beli Lanjutan)",
         coloraxis_colorbar=dict(title="Lift"),
     )
     return fig
@@ -765,7 +648,7 @@ def build_top_lift_bar_chart(rules_df: pd.DataFrame, top_n: int = 10) -> go.Figu
     )
     _apply_chart_theme(fig, height=385)
     fig.update_layout(
-        xaxis_title="Nilai Lift (Semakin Tinggi = Asosiasi Semakin Kuat)",
+        xaxis_title="Nilai Lift",
         yaxis_title="",
         coloraxis_colorbar=dict(title="Conf (%)"),
     )
@@ -782,7 +665,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     if pair_rules.empty:
         _apply_chart_theme(fig, height=420)
         fig.update_layout(
-            title="Peta Jaringan Asosiasi Produk (Memerlukan aturan 1-ke-1)",
+            title="Jaringan Asosiasi Produk (Memerlukan aturan 1-ke-1)",
             annotations=[dict(text="Tidak ada aturan 1-ke-1 untuk ditampilkan.", showarrow=False, font=dict(color=TEXT_MUTED))],
         )
         return fig
@@ -806,7 +689,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
         x1, y1 = pos[dst]
         lift_val = float(r["Lift"])
         width = min(max(1.4, lift_val * 0.42), 5.0)
-        edge_color = "rgba(16, 185, 129, 0.60)" if lift_val >= 3.0 else "rgba(15, 118, 110, 0.34)"
+        edge_color = "rgba(14, 159, 110, 0.56)" if lift_val >= 3.0 else "rgba(26, 46, 76, 0.28)"
         fig.add_trace(
             go.Scatter(
                 x=[x0, x1, None],
@@ -823,7 +706,7 @@ def build_network_graph(rules_df: pd.DataFrame, max_edges: int = 24) -> go.Figur
     node_y = [pos[n][1] for n in nodes]
     node_sizes = [18 + degree[n] * 4 for n in nodes]
     max_deg = max(degree.values()) if degree else 1
-    node_colors = [EMERALD_PRIMARY if degree[n] >= max_deg * 0.65 else TEAL_DEEP for n in nodes]
+    node_colors = [EMERALD_PRIMARY if degree[n] >= max_deg * 0.65 else NAVY_PRIMARY for n in nodes]
     short_labels = [n if len(n) <= 20 else f"{n[:18]}.." for n in nodes]
     hover_texts = [f"<b>{n}</b><br>Terhubung ke {degree[n]} aturan utama" for n in nodes]
 
@@ -868,64 +751,61 @@ def build_affinity_heatmap(matrix: pd.DataFrame) -> go.Figure:
 
 
 def render_bundle_cards(filtered_rules: pd.DataFrame, has_price: bool, use_idr: bool) -> None:
-    """Render clean, scannable bundle cards in a responsive 3-column grid."""
+    """Render clean, editorial bundle recommendation cards in a 3-column grid."""
     top_bundles = filtered_rules.head(6)
     cols_per_row = 3
 
     for start_idx in range(0, len(top_bundles), cols_per_row):
         chunk = top_bundles.iloc[start_idx : start_idx + cols_per_row]
         cols = st.columns(cols_per_row)
-        for col, (_, row) in zip(cols, chunk.iterrows()):
+        for offset, (col, (_, row)) in enumerate(zip(cols, chunk.iterrows()), start=1):
+            rank_num = start_idx + offset
             goal = str(row["Kategori Strategi"])
             is_flagship = goal == GOAL_FLAGSHIP
-            short_goal = "Produk Unggulan" if is_flagship else "Perputaran Stok"
+            short_goal = "Flagship" if is_flagship else "Stok Pendamping"
             tag_cls = "tag-flagship" if is_flagship else "tag-companion"
-            card_cls = "bundle-card" if is_flagship else "bundle-card companion"
 
             ant_safe = html.escape(str(row["Produk Awal"]))
             cons_safe = html.escape(str(row["Produk Rekomendasi"]))
             conf_pct = float(row["Confidence"]) * 100
             action_cue = (
-                "Jadikan SKU Paket Hemat utama"
+                "Jadikan paket promo utama di etalase."
                 if is_flagship
-                else "Pasang sebagai add-on di checkout"
+                else "Tawarkan sebagai add-on di keranjang."
             )
 
-            price_html = ""
+            price_block = ""
             if has_price and pd.notna(row["Saran Harga Bundle"]):
                 bundle_txt = format_currency(row["Saran Harga Bundle"], use_idr)
                 uplift_pct = row["Potensi Kenaikan AOV (%)"]
-                uplift_txt = f"+{uplift_pct:.0f}% AOV" if pd.notna(uplift_pct) else ""
-                price_html = (
-                    f"<div class='bundle-price-row'>"
-                    f"<span><b>Saran Paket:</b> {bundle_txt}</span>"
-                    f"<span style='color:#059669; font-weight:700;'>{uplift_txt}</span>"
-                    f"</div>"
+                uplift_txt = f"+{uplift_pct:.0f}%" if pd.notna(uplift_pct) else "-"
+                price_block = (
+                    f"<div><span class='bstat-label'>Harga Paket</span>"
+                    f"<span class='bstat-val green'>{bundle_txt} ({uplift_txt})</span></div>"
+                )
+            else:
+                price_block = (
+                    f"<div><span class='bstat-label'>Support</span>"
+                    f"<span class='bstat-val'>{row['Support'] * 100:.1f}%</span></div>"
                 )
 
             with col:
                 st.markdown(
                     f"""
-                    <div class="{card_cls}">
+                    <div class="bundle-card">
                         <div>
                             <div class="bundle-top">
+                                <span class="bundle-rank">Rekomendasi #{rank_num}</span>
                                 <span class="{tag_cls}">{short_goal}</span>
-                                <span class="lift-badge">Lift {row['Lift']:.1f}x</span>
                             </div>
-                            <div class="bundle-flow">
-                                <div class="item-anchor">{ant_safe}</div>
-                                <div class="item-target">+ {cons_safe}</div>
+                            <div class="bundle-pair-title">
+                                {ant_safe}<span class="bundle-plus">+</span>{cons_safe}
                             </div>
-                            <div class="conf-wrap">
-                                <div class="conf-label">
-                                    <span>Peluang Beli Bersama</span>
-                                    <span>{conf_pct:.0f}%</span>
-                                </div>
-                                <div class="conf-track">
-                                    <div class="conf-fill" style="width:{min(conf_pct, 100.0):.1f}%;"></div>
-                                </div>
+                            <div class="bundle-stats-row">
+                                <div><span class="bstat-label">Peluang</span><span class="bstat-val">{conf_pct:.0f}%</span></div>
+                                <div><span class="bstat-label">Lift</span><span class="bstat-val">{row['Lift']:.1f}x</span></div>
+                                {price_block}
                             </div>
-                            {price_html}
                         </div>
                         <p class="bundle-action">{action_cue}</p>
                     </div>
@@ -941,9 +821,9 @@ def render_bundle_simulator(
     use_idr: bool,
 ) -> None:
     """Interactive simulator allowing visitors to build & evaluate custom bundles for any product."""
-    st.markdown("<div class='section-heading'>Simulator Buat Paket Bundling Sendiri</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-heading'>Simulator Paket Bundling</div>", unsafe_allow_html=True)
     st.markdown(
-        "<div class='section-caption'>Pilih produk utama, tentukan pendamping dan diskon untuk menghitung estimasi kenaikan omzet.</div>",
+        "<div class='section-caption'>Pilih produk utama, pendamping, dan diskon untuk memperkirakan tambahan omzet bulanan.</div>",
         unsafe_allow_html=True,
     )
 
@@ -1077,28 +957,27 @@ def render_floating_chatbot_fab(
     use_idr: bool,
     avg_order_value: float,
 ) -> None:
-    """Render Floating Action Button (FAB) chatbot in bottom-right corner."""
+    """Render isolated Floating Action Button (FAB) chatbot in bottom-right corner."""
     st.session_state.setdefault(
         "smartbundle_chat_history",
         [
             {
                 "role": "assistant",
                 "content": (
-                    "Halo! Saya **Asisten AI SmartBundle**. Tanya rekomendasi paket bundling, "
+                    "Halo! Saya **Asisten SmartBundle**. Tanya rekomendasi paket bundling, "
                     "produk terlaris, atau arti metrik FP-Growth langsung dari data aktif Anda."
                 ),
             }
         ],
     )
 
-    with st.container():
-        st.markdown("<div class='sb-fab-anchor'></div>", unsafe_allow_html=True)
-        with st.popover("✨ Tanya AI"):
+    with st.container(key="sb_fab_chat"):
+        with st.popover("💬 Tanya AI"):
             st.markdown(
                 """
                 <div class="fab-chat-header">
-                    <div class="fab-chat-title">✨ Asisten AI SmartBundle</div>
-                    <div class="fab-chat-sub">Konsultasi strategi bundling &amp; data transaksi aktif</div>
+                    <div class="fab-chat-title">Asisten Analitik SmartBundle</div>
+                    <div class="fab-chat-sub">Konsultasi strategi bundling &amp; data aktif</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -1114,15 +993,13 @@ def render_floating_chatbot_fab(
                 )
             secrets_obj = st.secrets if hasattr(st, "secrets") else None
             api_key = get_configured_gemini_key(user_gemini_key, secrets_obj)
-
-            mode_badge = "✨ Gemini AI (gemini-2.5-flash)" if api_key else "🧠 Analis Lokal Aktif"
-            st.markdown(f"<span class='bubble-mode-pill'>{html.escape(mode_badge)}</span>", unsafe_allow_html=True)
+            st.caption("Mode: Gemini AI (gemini-2.5-flash)" if api_key else "Mode: Analis Lokal (Gratis Tanpa API Key)")
 
             quick_prompts = [
-                ("🏆 Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
-                ("📦 Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
-                ("🔥 Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
-                ("📐 Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
+                ("Top 5 Bundle", "Apa 5 rekomendasi bundling terbaik untuk menaikkan AOV?"),
+                ("Perputaran Stok", "Paket apa yang cocok untuk mempercepat perputaran stok?"),
+                ("Produk Terlaris", "Produk apa yang paling laris di dataset ini?"),
+                ("Arti Metrik", "Jelaskan arti Lift, Confidence, dan Zhang's Metric"),
             ]
             triggered_prompt: str | None = None
             row1_c1, row1_c2 = st.columns(2)
@@ -1137,7 +1014,7 @@ def render_floating_chatbot_fab(
             if row2_c2.button(quick_prompts[3][0], width="stretch", key="qp_metrik"):
                 triggered_prompt = quick_prompts[3][1]
 
-            with st.container(height=260):
+            with st.container(height=250):
                 chat_placeholder = st.empty()
 
             with st.form("smartbundle_bubble_form", clear_on_submit=True):
@@ -1201,183 +1078,182 @@ def main() -> None:
     icon_b64 = _load_logo_base64(str(ICON_PATH))
 
     # ------------------------------------------------------------------
-    # 1. Sticky Top Navigation Bar (Brand | Data, Pemetaan, Analisis, Filter | Status)
+    # 1. Isolated Sticky Top Navigation Bar
     # ------------------------------------------------------------------
-    nav_columns = st.columns([1.45, 0.72, 0.82, 0.78, 0.72, 1.55], gap="small", vertical_alignment="center")
-    brand_nav, data_nav, mapping_nav, analysis_nav, filters_nav, status_nav = nav_columns
+    with st.container(key="sb_topnav"):
+        nav_columns = st.columns([1.45, 0.72, 0.82, 0.78, 0.72, 1.55], gap="small", vertical_alignment="center")
+        brand_nav, data_nav, mapping_nav, analysis_nav, filters_nav, status_nav = nav_columns
 
-    with brand_nav:
-        if icon_b64:
-            st.markdown(
-                f"""
-                <div class="sb-navbar-brand">
-                    <img src="data:image/png;base64,{icon_b64}" alt="SmartBundle"/>
-                    <span class="sb-brand-name">Smart<span>Bundle</span></span>
-                    <span class="sb-version-badge">v2.0</span>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                "<div class='sb-navbar-brand'><span class='sb-brand-name'>Smart<span>Bundle</span></span>"
-                "<span class='sb-version-badge'>v2.0</span></div>",
-                unsafe_allow_html=True,
-            )
-
-    with data_nav:
-        with st.popover("Data", use_container_width=True):
-            st.markdown("#### Sumber Data Transaksi")
-            source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
-            if LOCAL_SAMPLE_XLSX.exists():
-                source_options.append("Dataset Lokal (dataset.xlsx)")
-
-            data_source = st.radio(
-                "Pilih sumber data",
-                options=source_options,
-                index=0,
-                label_visibility="collapsed",
-                key="data_source",
-            )
-
-            st.download_button(
-                label="📥 Unduh Template CSV",
-                data=generate_csv_template_bytes(),
-                file_name="template_transaksi_smartbundle.csv",
-                mime="text/csv",
-                width="stretch",
-                help="Acuan format kolom jika ingin mengunggah data transaksi toko Anda sendiri.",
-                key="download_template_csv",
-            )
-
-            raw_df: pd.DataFrame | None = None
-            source_label = "Dataset Sampel"
-
-            if data_source == "Dataset Sampel (Default)":
-                raw_df = get_sample_dataframe()
-            elif data_source == "Dataset Lokal (dataset.xlsx)":
-                raw_df = get_local_excel_dataframe(str(LOCAL_SAMPLE_XLSX))
-                source_label = "dataset.xlsx"
-            else:
-                uploaded_file = st.file_uploader(
-                    "Unggah data transaksi (.csv / .xlsx)",
-                    type=["csv", "xlsx", "xls"],
-                    help="Minimal memiliki kolom ID Transaksi (InvoiceNo) dan Nama Produk.",
-                    key="uploaded_transactions",
+        with brand_nav:
+            if icon_b64:
+                st.markdown(
+                    f"""
+                    <div class="sb-navbar-brand">
+                        <img src="data:image/png;base64,{icon_b64}" alt="SmartBundle"/>
+                        <span class="sb-brand-title">Smart<span>Bundle</span></span>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
-                if uploaded_file is not None:
-                    try:
-                        raw_df = load_uploaded_file(uploaded_file)
-                        source_label = uploaded_file.name
-                    except Exception as exc:  # noqa: BLE001
-                        st.error(f"Gagal memuat file: {exc}")
-                        st.stop()
+            else:
+                st.markdown(
+                    "<div class='sb-navbar-brand'><span class='sb-brand-title'>Smart<span>Bundle</span></span></div>",
+                    unsafe_allow_html=True,
+                )
+
+        with data_nav:
+            with st.popover("Data", use_container_width=True):
+                st.markdown("#### Sumber Data Transaksi")
+                source_options = ["Dataset Sampel (Default)", "Upload File CSV / Excel"]
+                if LOCAL_SAMPLE_XLSX.exists():
+                    source_options.append("Dataset Lokal (dataset.xlsx)")
+
+                data_source = st.radio(
+                    "Pilih sumber data",
+                    options=source_options,
+                    index=0,
+                    label_visibility="collapsed",
+                    key="data_source",
+                )
+
+                st.download_button(
+                    label="Unduh Template CSV",
+                    data=generate_csv_template_bytes(),
+                    file_name="template_transaksi_smartbundle.csv",
+                    mime="text/csv",
+                    width="stretch",
+                    help="Acuan format kolom jika ingin mengunggah data transaksi toko Anda sendiri.",
+                    key="download_template_csv",
+                )
+
+                raw_df: pd.DataFrame | None = None
+                source_label = "Dataset Sampel"
+
+                if data_source == "Dataset Sampel (Default)":
+                    raw_df = get_sample_dataframe()
+                elif data_source == "Dataset Lokal (dataset.xlsx)":
+                    raw_df = get_local_excel_dataframe(str(LOCAL_SAMPLE_XLSX))
+                    source_label = "dataset.xlsx"
                 else:
-                    st.info("Unggah file CSV/Excel atau pilih Dataset Sampel.")
+                    uploaded_file = st.file_uploader(
+                        "Unggah data transaksi (.csv / .xlsx)",
+                        type=["csv", "xlsx", "xls"],
+                        help="Minimal memiliki kolom ID Transaksi (InvoiceNo) dan Nama Produk.",
+                        key="uploaded_transactions",
+                    )
+                    if uploaded_file is not None:
+                        try:
+                            raw_df = load_uploaded_file(uploaded_file)
+                            source_label = uploaded_file.name
+                        except Exception as exc:  # noqa: BLE001
+                            st.error(f"Gagal memuat file: {exc}")
+                            st.stop()
+                    else:
+                        st.info("Unggah file CSV/Excel atau pilih Dataset Sampel.")
+                        st.stop()
+
+                if raw_df is None or raw_df.empty:
+                    st.warning("Dataset kosong atau tidak memiliki baris data.")
                     st.stop()
 
-            if raw_df is None or raw_df.empty:
-                st.warning("Dataset kosong atau tidak memiliki baris data.")
-                st.stop()
+        cols = list(raw_df.columns)
+        guessed = guess_column_mapping(raw_df)
+        optional_cols = [NONE_OPTION] + cols
 
-    cols = list(raw_df.columns)
-    guessed = guess_column_mapping(raw_df)
-    optional_cols = [NONE_OPTION] + cols
-
-    with mapping_nav:
-        with st.popover("Pemetaan", use_container_width=True):
-            st.markdown("#### Pemetaan Kolom")
-            invoice_col = st.selectbox(
-                "Kolom InvoiceNo (ID Keranjang) *",
-                options=cols,
-                index=cols.index(guessed["invoice"]) if guessed["invoice"] in cols else 0,
-                key="invoice_column",
-            )
-            product_col = st.selectbox(
-                "Kolom Produk / Description *",
-                options=cols,
-                index=cols.index(guessed["product"]) if guessed["product"] in cols else min(1, len(cols) - 1),
-                key="product_column",
-            )
-            quantity_col = st.selectbox(
-                "Kolom Quantity (Opsional)",
-                options=optional_cols,
-                index=optional_cols.index(guessed["quantity"]) if guessed["quantity"] in optional_cols else 0,
-                key="quantity_column",
-            )
-            price_col = st.selectbox(
-                "Kolom UnitPrice / Harga (Opsional)",
-                options=optional_cols,
-                index=optional_cols.index(guessed["unit_price"]) if guessed["unit_price"] in optional_cols else 0,
-                key="price_column",
-            )
-            date_col = st.selectbox(
-                "Kolom InvoiceDate / Tanggal (Opsional)",
-                options=optional_cols,
-                index=optional_cols.index(guessed["invoice_date"]) if guessed["invoice_date"] in optional_cols else 0,
-                key="date_column",
-            )
-
-            with st.expander("Opsi Pembersihan Data", expanded=False):
-                remove_cancelled = st.checkbox(
-                    "Hapus invoice dibatalkan (awalan 'C')",
-                    value=True,
-                    key="remove_cancelled",
+        with mapping_nav:
+            with st.popover("Pemetaan", use_container_width=True):
+                st.markdown("#### Pemetaan Kolom")
+                invoice_col = st.selectbox(
+                    "Kolom InvoiceNo (ID Keranjang) *",
+                    options=cols,
+                    index=cols.index(guessed["invoice"]) if guessed["invoice"] in cols else 0,
+                    key="invoice_column",
                 )
-                remove_non_positive = st.checkbox(
-                    "Hapus Quantity / Harga <= 0",
-                    value=True,
-                    key="remove_non_positive",
+                product_col = st.selectbox(
+                    "Kolom Produk / Description *",
+                    options=cols,
+                    index=cols.index(guessed["product"]) if guessed["product"] in cols else min(1, len(cols) - 1),
+                    key="product_column",
+                )
+                quantity_col = st.selectbox(
+                    "Kolom Quantity (Opsional)",
+                    options=optional_cols,
+                    index=optional_cols.index(guessed["quantity"]) if guessed["quantity"] in optional_cols else 0,
+                    key="quantity_column",
+                )
+                price_col = st.selectbox(
+                    "Kolom UnitPrice / Harga (Opsional)",
+                    options=optional_cols,
+                    index=optional_cols.index(guessed["unit_price"]) if guessed["unit_price"] in optional_cols else 0,
+                    key="price_column",
+                )
+                date_col = st.selectbox(
+                    "Kolom InvoiceDate / Tanggal (Opsional)",
+                    options=optional_cols,
+                    index=optional_cols.index(guessed["invoice_date"]) if guessed["invoice_date"] in optional_cols else 0,
+                    key="date_column",
                 )
 
-    with analysis_nav:
-        with st.popover("Analisis", use_container_width=True):
-            st.markdown("#### Parameter FP-Growth")
-            p1, p2, p3 = st.columns(3)
-            if p1.button("Longgar", width="stretch", help="Support 0.010, Conf 0.20, Lift 1.05"):
-                st.session_state["min_support_val"] = 0.010
-                st.session_state["min_confidence_val"] = 0.20
-                st.session_state["min_lift_val"] = 1.05
-            if p2.button("Seimbang", width="stretch", help="Support 0.020, Conf 0.30, Lift 1.20"):
-                st.session_state["min_support_val"] = 0.020
-                st.session_state["min_confidence_val"] = 0.30
-                st.session_state["min_lift_val"] = 1.20
-            if p3.button("Ketat", width="stretch", help="Support 0.040, Conf 0.50, Lift 1.80"):
-                st.session_state["min_support_val"] = 0.040
-                st.session_state["min_confidence_val"] = 0.50
-                st.session_state["min_lift_val"] = 1.80
+                with st.expander("Opsi Pembersihan Data", expanded=False):
+                    remove_cancelled = st.checkbox(
+                        "Hapus invoice dibatalkan (awalan 'C')",
+                        value=True,
+                        key="remove_cancelled",
+                    )
+                    remove_non_positive = st.checkbox(
+                        "Hapus Quantity / Harga <= 0",
+                        value=True,
+                        key="remove_non_positive",
+                    )
 
-            min_support = st.slider(
-                "Minimum Support",
-                min_value=0.005,
-                max_value=0.200,
-                step=0.005,
-                format="%.3f",
-                key="min_support_val",
-            )
-            min_confidence = st.slider(
-                "Minimum Confidence",
-                min_value=0.10,
-                max_value=0.90,
-                step=0.05,
-                format="%.2f",
-                key="min_confidence_val",
-            )
-            min_lift = st.slider(
-                "Minimum Lift",
-                min_value=1.00,
-                max_value=5.00,
-                step=0.10,
-                format="%.2f",
-                key="min_lift_val",
-            )
-            max_len = st.slider(
-                "Maksimum Item per Paket",
-                min_value=2,
-                max_value=4,
-                step=1,
-                key="max_len_val",
-            )
+        with analysis_nav:
+            with st.popover("Analisis", use_container_width=True):
+                st.markdown("#### Parameter FP-Growth")
+                p1, p2, p3 = st.columns(3)
+                if p1.button("Longgar", width="stretch", help="Support 0.010, Conf 0.20, Lift 1.05"):
+                    st.session_state["min_support_val"] = 0.010
+                    st.session_state["min_confidence_val"] = 0.20
+                    st.session_state["min_lift_val"] = 1.05
+                if p2.button("Seimbang", width="stretch", help="Support 0.020, Conf 0.30, Lift 1.20"):
+                    st.session_state["min_support_val"] = 0.020
+                    st.session_state["min_confidence_val"] = 0.30
+                    st.session_state["min_lift_val"] = 1.20
+                if p3.button("Ketat", width="stretch", help="Support 0.040, Conf 0.50, Lift 1.80"):
+                    st.session_state["min_support_val"] = 0.040
+                    st.session_state["min_confidence_val"] = 0.50
+                    st.session_state["min_lift_val"] = 1.80
+
+                min_support = st.slider(
+                    "Minimum Support",
+                    min_value=0.005,
+                    max_value=0.200,
+                    step=0.005,
+                    format="%.3f",
+                    key="min_support_val",
+                )
+                min_confidence = st.slider(
+                    "Minimum Confidence",
+                    min_value=0.10,
+                    max_value=0.90,
+                    step=0.05,
+                    format="%.2f",
+                    key="min_confidence_val",
+                )
+                min_lift = st.slider(
+                    "Minimum Lift",
+                    min_value=1.00,
+                    max_value=5.00,
+                    step=0.10,
+                    format="%.2f",
+                    key="min_lift_val",
+                )
+                max_len = st.slider(
+                    "Maksimum Item per Paket",
+                    min_value=2,
+                    max_value=4,
+                    step=1,
+                    key="max_len_val",
+                )
 
     # ------------------------------------------------------------------
     # Preprocessing & FP-Growth Execution
@@ -1442,7 +1318,7 @@ def main() -> None:
         st.markdown(
             f"""
             <div class="sb-nav-status">
-                <span class="sb-status-pill">
+                <span class="sb-status-text">
                     <span class="sb-status-dot"></span>
                     {html.escape(source_label)} &bull; {stats.unique_invoices:,} invoice
                 </span>
@@ -1474,25 +1350,24 @@ def main() -> None:
         avg_order_value = float(clean_df.groupby("InvoiceNo")["LineTotal"].sum().mean())
 
     # ------------------------------------------------------------------
-    # 2. Full-Width Hero Section with Background Image & Dark Overlay
+    # 2. Clean Editorial Page Header
     # ------------------------------------------------------------------
     clean_rows_fmt = f"{stats.clean_rows:,}".replace(",", ".")
     st.markdown(
         f"""
-        <div class="sb-hero">
-            <div class="sb-hero-content">
-                <div>
-                    <span class="sb-hero-eyebrow">E-Commerce Market Basket Intelligence</span>
-                    <h1 class="sb-hero-title">Dashboard Strategi Bundling &amp; <span class="sb-hero-highlight">Optimasi AOV</span></h1>
-                    <p class="sb-hero-sub">
-                        Temukan kombinasi produk bernilai tinggi secara otomatis menggunakan algoritma <b>FP-Growth</b>
-                        untuk meningkatkan Average Order Value dan mempercepat perputaran stok toko Anda.
-                    </p>
-                </div>
-                <div class="sb-hero-glass-group">
-                    <span class="glass-badge"><span class="glass-dot"></span> FP-Growth Aktif</span>
-                    <span class="glass-badge">{html.escape(source_label)} &bull; {clean_rows_fmt} baris</span>
-                </div>
+        <div class="sb-page-head">
+            <div>
+                <div class="sb-page-kicker">Analitik Keranjang Belanja &bull; FP-Growth</div>
+                <h1 class="sb-page-title">Strategi Bundling &amp; Optimasi AOV</h1>
+                <p class="sb-page-desc">
+                    Identifikasi pasangan produk yang sering dibeli bersamaan untuk menyusun paket promo
+                    dan mempercepat perputaran stok.
+                </p>
+            </div>
+            <div class="sb-head-meta">
+                <span>Sumber: <strong>{html.escape(source_label)}</strong></span>
+                <span>&bull;</span>
+                <span><strong>{clean_rows_fmt}</strong> baris bersih</span>
             </div>
         </div>
         """,
@@ -1506,52 +1381,53 @@ def main() -> None:
         )
 
     # ------------------------------------------------------------------
-    # 3. Uniform KPI Summary Row & Modern Ringkasan Alert Bar
+    # 3. Unified KPI Strip (.st-key-sb_kpi_strip)
     # ------------------------------------------------------------------
-    kpi_cols = st.columns(5 if stats.has_price else 4, gap="small")
-    with kpi_cols[0]:
-        st.metric(
-            label="Total Transaksi",
-            value=f"{stats.unique_invoices:,}",
-            delta=f"{basket_profile['multi_item_pct']:.0f}% ≥2 item",
-            delta_color="off",
-        )
-    with kpi_cols[1]:
-        st.metric(
-            label="Produk Unik Dianalisis",
-            value=f"{basket_df.shape[1]:,}",
-            delta=f"{stats.unique_products:,} SKU bersih",
-            delta_color="off",
-        )
-    with kpi_cols[2]:
-        st.metric(
-            label="Aturan Asosiasi",
-            value=f"{len(filtered_rules):,}",
-            delta=f"dari {len(rules_df):,} aturan" if len(filtered_rules) != len(rules_df) else "lolos filter",
-            delta_color="off",
-        )
-    with kpi_cols[3]:
-        avg_lift = float(filtered_rules["Lift"].mean()) if not filtered_rules.empty else 0.0
-        max_lift = float(filtered_rules["Lift"].max()) if not filtered_rules.empty else 0.0
-        st.metric(
-            label="Rata-rata Lift",
-            value=f"{avg_lift:.2f}x" if not filtered_rules.empty else "-",
-            delta=f"Maks {max_lift:.2f}x" if not filtered_rules.empty else "0 aturan",
-            delta_color="off",
-        )
-    if stats.has_price:
-        with kpi_cols[4]:
-            avg_uplift = (
-                float(filtered_rules["Potensi Kenaikan AOV (%)"].mean())
-                if (not filtered_rules.empty and filtered_rules["Potensi Kenaikan AOV (%)"].notna().any())
-                else np.nan
-            )
+    with st.container(key="sb_kpi_strip"):
+        kpi_cols = st.columns(5 if stats.has_price else 4, gap="small")
+        with kpi_cols[0]:
             st.metric(
-                label="Rata-rata AOV",
-                value=format_currency(avg_order_value, use_idr),
-                delta=f"+{avg_uplift:.0f}% / bundle" if pd.notna(avg_uplift) else "Sesuaikan filter",
-                delta_color="normal" if pd.notna(avg_uplift) else "off",
+                label="Total Transaksi",
+                value=f"{stats.unique_invoices:,}",
+                delta=f"{basket_profile['multi_item_pct']:.0f}% ≥2 item",
+                delta_color="off",
             )
+        with kpi_cols[1]:
+            st.metric(
+                label="Produk Unik Dianalisis",
+                value=f"{basket_df.shape[1]:,}",
+                delta=f"{stats.unique_products:,} SKU bersih",
+                delta_color="off",
+            )
+        with kpi_cols[2]:
+            st.metric(
+                label="Aturan Asosiasi",
+                value=f"{len(filtered_rules):,}",
+                delta=f"dari {len(rules_df):,} aturan" if len(filtered_rules) != len(rules_df) else "lolos filter",
+                delta_color="off",
+            )
+        with kpi_cols[3]:
+            avg_lift = float(filtered_rules["Lift"].mean()) if not filtered_rules.empty else 0.0
+            max_lift = float(filtered_rules["Lift"].max()) if not filtered_rules.empty else 0.0
+            st.metric(
+                label="Rata-rata Lift",
+                value=f"{avg_lift:.2f}x" if not filtered_rules.empty else "-",
+                delta=f"Maks {max_lift:.2f}x" if not filtered_rules.empty else "0 aturan",
+                delta_color="off",
+            )
+        if stats.has_price:
+            with kpi_cols[4]:
+                avg_uplift = (
+                    float(filtered_rules["Potensi Kenaikan AOV (%)"].mean())
+                    if (not filtered_rules.empty and filtered_rules["Potensi Kenaikan AOV (%)"].notna().any())
+                    else np.nan
+                )
+                st.metric(
+                    label="Rata-rata AOV",
+                    value=format_currency(avg_order_value, use_idr),
+                    delta=f"+{avg_uplift:.0f}% / bundle" if pd.notna(avg_uplift) else "Sesuaikan filter",
+                    delta_color="normal" if pd.notna(avg_uplift) else "off",
+                )
 
     if not filtered_rules.empty:
         best_rule = filtered_rules.iloc[0]
@@ -1559,13 +1435,13 @@ def main() -> None:
         top_prod_supp = float(product_stats.iloc[0]["support_pct"]) if not product_stats.empty else 0.0
         st.markdown(
             f"""
-            <div class="insight-bar">
-                <span class="insight-tag">✨ RINGKASAN</span>
+            <div class="sb-summary-note">
+                <span class="sb-summary-dot"></span>
                 <span>
-                    <b>{basket_profile['multi_item_pct']:.0f}%</b> transaksi berisi ≥2 item &bull;
-                    Produk terlaris: <b>{html.escape(top_prod_name)}</b> ({top_prod_supp:.0f}%) &bull;
-                    Pasangan terkuat: <b>{html.escape(str(best_rule['Produk Awal']))} + {html.escape(str(best_rule['Produk Rekomendasi']))}</b>
-                    (Lift <b>{best_rule['Lift']:.1f}x</b>, Conf <b>{best_rule['Confidence']*100:.0f}%</b>).
+                    Sebanyak <strong>{basket_profile['multi_item_pct']:.0f}%</strong> transaksi memuat lebih dari satu item.
+                    Produk paling sering dibeli adalah <strong>{html.escape(top_prod_name)}</strong> ({top_prod_supp:.0f}%),
+                    dengan pasangan terkuat <strong>{html.escape(str(best_rule['Produk Awal']))} + {html.escape(str(best_rule['Produk Rekomendasi']))}</strong>
+                    (Lift {best_rule['Lift']:.1f}x, peluang {best_rule['Confidence']*100:.0f}%).
                 </span>
             </div>
             """,
@@ -1659,7 +1535,7 @@ def main() -> None:
                     x="Ukuran Keranjang",
                     y="Jumlah Transaksi",
                     text="Jumlah Transaksi",
-                    color_discrete_sequence=[TEAL_DEEP],
+                    color_discrete_sequence=[NAVY_PRIMARY],
                     title="Distribusi Ukuran Keranjang (Basket Size)",
                 )
                 fig_size.update_traces(textposition="outside", marker_line_width=0)
@@ -1741,7 +1617,7 @@ def main() -> None:
                 csv_text = table_df[ordered_cols].to_csv(index=False) or ""
                 csv_bytes = csv_text.encode("utf-8-sig")
                 st.download_button(
-                    label="📥 Unduh Aturan (.csv)",
+                    label="Unduh Aturan (.csv)",
                     data=csv_bytes,
                     file_name="smartbundle_association_rules.csv",
                     mime="text/csv",
@@ -1779,7 +1655,7 @@ def main() -> None:
         render_dm2_metric_guide()
 
     # ------------------------------------------------------------------
-    # 4. Floating AI Chatbot FAB (Bottom-Right Corner)
+    # 4. Isolated Floating AI Chatbot FAB (Bottom-Right Corner)
     # ------------------------------------------------------------------
     render_floating_chatbot_fab(
         source_label=source_label,
