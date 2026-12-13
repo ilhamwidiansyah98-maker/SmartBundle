@@ -41,22 +41,22 @@ ASSETS_DIR = BASE_DIR / "assets"
 ICON_PATH = ASSETS_DIR / "smartbundle_icon.png"
 LOCAL_SAMPLE_XLSX = BASE_DIR / "dataset.xlsx"
 
-# Soft rose surfaces with berry and plum accents.
-BG_CANVAS = "#E8CDD6"
-SURFACE_CARD = "#F0E0E7"
-SURFACE_PLOT = "#EEDCE3"
-BORDER_SUBTLE = "#D6B6C1"
-TEXT_PRIMARY = "#40313A"
-TEXT_MUTED = "#796771"
-ROSE_PRIMARY = "#A44D6B"
-BLUSH_ACCENT = "#D7839C"
-PLUM_DARK = "#674257"
+# Soft sage surfaces with teal accents.
+BG_CANVAS = "#E7F1EA"
+SURFACE_CARD = "#F0F7F2"
+SURFACE_PLOT = "#E4EFE8"
+BORDER_SUBTLE = "#C5D8CC"
+TEXT_PRIMARY = "#263B34"
+TEXT_MUTED = "#61766D"
+ROSE_PRIMARY = "#16856B"
+BLUSH_ACCENT = "#62B89A"
+PLUM_DARK = "#244F47"
 
 BRAND_COLORSCALE: list[tuple[float, str]] = [
-    (0.0, "#F2DEE5"),
-    (0.38, "#DFAABD"),
-    (0.72, "#BE6F8A"),
-    (1.0, "#8E435F"),
+    (0.0, "#DDEDE3"),
+    (0.38, "#A9D3BB"),
+    (0.72, "#55A985"),
+    (1.0, "#176B58"),
 ]
 
 _page_icon = str(ICON_PATH) if ICON_PATH.exists() else "📦"
@@ -715,6 +715,115 @@ def inject_custom_styles() -> None:
             border: 1px solid #D6B6C1;
             border-radius: 2px;
             overflow: hidden;
+        }
+        /* Textured sage canvas with tinted surfaces and teal accents. */
+        .stApp {
+            background:
+                radial-gradient(ellipse at 8% 8%, rgba(116, 173, 143, 0.30), transparent 34%),
+                radial-gradient(ellipse at 92% 18%, rgba(91, 157, 132, 0.22), transparent 31%),
+                linear-gradient(135deg, #E7F1EA 0%, #DDEBE2 52%, #EAF2ED 100%);
+            background-attachment: fixed;
+            color: #263B34;
+        }
+        .main .block-container {
+            position: relative;
+            z-index: 1;
+        }
+        .sb-navbar-brand,
+        .guide-title,
+        .section-heading {
+            color: #244F47;
+        }
+        .sb-nav-divider,
+        div[data-testid="stTabs"] [role="tablist"] {
+            border-color: #C5D8CC;
+        }
+        .sb-nav-divider {
+            background: #C5D8CC;
+        }
+        .sb-header {
+            background: linear-gradient(112deg, #244F47 0%, #187B65 58%, #249477 100%);
+            box-shadow: 0 12px 30px rgba(36, 79, 71, 0.16);
+        }
+        div[data-testid="stMetric"],
+        .bundle-card,
+        .guide-card,
+        div[data-testid="stPopoverBody"] {
+            background-color: rgba(240, 247, 242, 0.88) !important;
+            border-color: #C5D8CC !important;
+        }
+        div[data-testid="stMetric"] {
+            border: 1px solid #C5D8CC;
+            border-top: 3px solid #16856B;
+            border-radius: 10px;
+            box-shadow: 0 5px 16px rgba(36, 79, 71, 0.06);
+        }
+        div[data-testid="stMetricValue"],
+        div[data-testid="stMetricLabel"],
+        .section-caption,
+        .conf-label,
+        .bundle-action,
+        .guide-desc {
+            color: #61766D;
+        }
+        div[data-testid="stMetricValue"] {
+            color: #244F47;
+        }
+        .insight-bar,
+        .item-anchor,
+        .bundle-price-row,
+        .guide-card {
+            background: #E4EFE8;
+            border-color: #C5D8CC;
+        }
+        .insight-bar {
+            border-left-color: #16856B;
+            color: #31574A;
+        }
+        .insight-tag,
+        div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+            color: #14765F;
+        }
+        .item-anchor {
+            border-left-color: #16856B;
+            color: #244F47;
+        }
+        .item-target {
+            background: #E0F0E6;
+            border-left-color: #55A985;
+            color: #315F4D;
+        }
+        .tag-flagship,
+        .lift-badge,
+        .bubble-mode-pill {
+            background: #DCECE2;
+            color: #28644F;
+        }
+        .tag-companion {
+            background: #E4EFE8;
+            color: #315F4D;
+        }
+        .conf-track {
+            background: #D6E8DC;
+        }
+        .conf-fill {
+            background: linear-gradient(90deg, #16856B, #62B89A);
+        }
+        div[data-testid="stTabs"] button[role="tab"]:hover,
+        div[data-testid="stPopover"] > button:hover {
+            background: #DCECE2;
+        }
+        div[data-testid="stPopover"] > button {
+            color: #315F4D !important;
+        }
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {
+            border-color: #16856B;
+            color: #176B58;
+        }
+        div[data-testid="stDataFrame"],
+        div[data-testid="stTable"] {
+            border-color: #C5D8CC;
         }
         @media (max-width: 768px) {
             .main .block-container {
